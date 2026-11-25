@@ -134,13 +134,15 @@ sequenceDiagram
     autonumber
     actor U as Usuario/Cliente
     participant R as Routes<br/>(web.php)
+    participant Mi as Middleware<br/>(kernel.php)
     participant C as Controller
     participant M as Model<br/>(Eloquent)
     participant DB as Database
     participant V as View<br/>(Blade)
 
     U->>R: HTTP Request
-    R->>C: Llama al método del controlador
+    R->>Mi: Revisa petición en middleware
+    Mi->>C: Llama al método del controlador
     C->>M: Lee/Escribe datos
     M->>DB: Consulta SQL (Eloquent ORM)
     DB-->>M: Resultados
@@ -707,6 +709,132 @@ class RespuestaController extends Controller
 {{-- Incluir cuando condición --}}
 @includeWhen($usuario->esAdmin(), 'partials.admin-menu')
 </code></pre>
+<h3>4.7. Integración de assets (imágenes, CSS, JS)</h3>
+      <p>Si deseamos integrar assets (elementos estáticos en la web, permanentes), como imágenes (ej: icono de la cabecera, logotipo de la aplicación, elementos interactivos visuales como el corazón de Instagram), CSS, JS, etc., <strong>deberemos almacenarlos en la carpeta <code>public</code></strong> de nuestro proyecto.</p>
+
+      <div class="diagram">
+                <a href="https://pub.dev/">
+                    <img src="../assets/laravel_asset.png" style="max-width:100%;" alt="Laravel asset">
+                </a>
+            </div>  
+      <h4>Estructura de carpetas recomendada:</h4>
+      <pre><code class="language-plaintext">
+public/
+├── css/
+│   ├── app.css
+│   └── estilo.css
+├── js/
+│   ├── app.js
+│   └── funciones.js
+├── img/
+│   ├── logo.png
+│   ├── header-icon.png
+│   ├── heart-red.jpg
+│   └── heart-black.jpg
+└── index.php
+</code></pre>
+
+      <h4>Usar imágenes en Blade con el helper <code>asset()</code>:</h4>
+      <pre><code class="language-html">
+{{-- Forma correcta: usar el helper asset() --}}
+&lt;img src="{{ asset('img/logo.png') }}" alt="Logo"&gt;
+
+{{-- Con condicional (ejemplo: like en Instagram) --}}
+@if($user_like)
+    &lt;img src="{{ asset('img/heart-red.jpg') }}" alt="Me gusta"&gt;
+@else
+    &lt;img src="{{ asset('img/heart-black.jpg') }}" alt="No me gusta"&gt;
+@endif
+
+{{-- Atributos adicionales --}}
+&lt;img 
+    src="{{ asset('img/header-icon.png') }}" 
+    alt="Icono" 
+    class="header-icon"
+    width="32"
+    height="32"
+&gt;
+</code></pre>
+
+      <h4>Usar archivos CSS y JS:</h4>
+      <pre><code class="language-html">
+{{-- En el layout (layouts/app.blade.php) --}}
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;@yield('titulo', 'Mi Sitio')&lt;/title&gt;
+    
+    {{-- CSS con asset() --}}
+    &lt;link rel="stylesheet" href="{{ asset('css/app.css') }}"&gt;
+    &lt;link rel="stylesheet" href="{{ asset('css/estilo.css') }}"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;img src="{{ asset('img/logo.png') }}" alt="Logo"&gt;
+        &lt;h1&gt;Mi Aplicación&lt;/h1&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        @yield('contenido')
+    &lt;/main&gt;
+    
+    {{-- JS con asset() --}}
+    &lt;script src="{{ asset('js/app.js') }}"&gt;&lt;/script&gt;
+    &lt;script src="{{ asset('js/funciones.js') }}"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+      <h4>Notas importantes:</h4>
+      <ul>
+        <li><strong>Siempre usar <code>asset()</code>:</strong> Este helper genera la URL correcta automáticamente</li>
+        <li><strong>Nunca usar rutas hardcodeadas:</strong> Evita rutas como <code>src="/img/logo.png"</code></li>
+        <li><strong>Carpeta public es pública:</strong> Todo lo que está aquí es accesible desde el navegador</li>
+        <li><strong>El helper <code>asset()</code> respeta la configuración:</strong> Si cambias el URL base de la aplicación, las imágenes seguirán funcionando</li>
+      </ul>
+
+      <h4>Ejemplo completo en vista Blade:</h4>
+      <pre><code class="language-html">
+{{-- resources/views/posts/show.blade.php --}}
+@extends('layouts.app')
+
+@section('contenido')
+    &lt;div class="post"&gt;
+        &lt;h2&gt;{{ $post->titulo }}&lt;/h2&gt;
+        
+        &lt;div class="post-header"&gt;
+            &lt;img 
+                src="{{ asset('img/header-icon.png') }}" 
+                alt="Icono"
+                class="post-icon"
+            &gt;
+        &lt;/div&gt;
+        
+        &lt;p&gt;{{ $post->contenido }}&lt;/p&gt;
+        
+        &lt;div class="post-actions"&gt;
+            @if($post->liked_by_user)
+                &lt;img 
+                    src="{{ asset('img/heart-red.jpg') }}" 
+                    alt="Me gusta"
+                    class="heart-icon"
+                    onclick="unlikePost({{ $post->id }})"
+                &gt;
+            @else
+                &lt;img 
+                    src="{{ asset('img/heart-black.jpg') }}" 
+                    alt="No me gusta"
+                    class="heart-icon"
+                    onclick="likePost({{ $post->id }})"
+                &gt;
+            @endif
+        &lt;/div&gt;
+    &lt;/div&gt;
+@endsection
+</code></pre>
+
+
+
     </section>
 
     <!-- SECCIÓN 5: FORMULARIOS Y COMUNICACIÓN CON CONTROLADOR -->
@@ -1156,7 +1284,7 @@ public function enviarContacto(Request $request)
     return redirect()->back()->with('success', 'Mensaje enviado');
 }
 ?&gt;
-</code></pre>
+</code></pre>      
     </section>
 
     <!-- SECCIÓN 6: MIDDLEWARE -->
