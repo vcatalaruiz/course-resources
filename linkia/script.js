@@ -8,6 +8,7 @@
         location.hash = `#${slides[idx].id}`;
     }
     document.addEventListener('keydown', (e) => {
+        if (e.target instanceof Element && e.target.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
         if (['ArrowRight', 'PageDown', 'ArrowDown', ' '].includes(e.key)) { e.preventDefault(); scrollTo(idx + 1); }
         if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); scrollTo(idx - 1); }
         if (e.key === 'Home') { e.preventDefault(); scrollTo(0); }

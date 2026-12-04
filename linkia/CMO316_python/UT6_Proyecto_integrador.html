@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UT6 · Proyecto integrador en Python · LinkiaFP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script>document.addEventListener("DOMContentLoaded", () => hljs.highlightAll());</script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../script.js" defer></script>
+    <style>
+        .ut6-deck section.slide:not(.cover) {
+            border-top: 4px solid var(--magenta);
+            text-align: left;
+        }
+
+        .ut6-deck section.slide h2 {
+            color: #5a2868;
+        }
+
+        .ut6-deck section.slide h3 {
+            color: #7a2d68;
+        }
+
+        .ut6-deck section.slide p,
+        .ut6-deck section.slide li {
+            line-height: 1.55;
+        }
+
+        .ut6-deck section.slide li {
+            margin: 8px 0;
+        }
+
+        .ut6-deck pre {
+            max-height: 520px;
+            overflow: auto;
+            border: 1px solid #293247;
+            border-radius: 10px;
+        }
+
+        .activity-tag {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #c00078;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .phase-card {
+            min-height: 150px;
+            padding: 16px;
+            border: 1px solid #ead1e2;
+            border-radius: 12px;
+            background: #fff8fc;
+        }
+
+        .phase-card strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #c00078;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="deck ut6-deck">
+
+        <section class="slide cover" id="slide-1">
+            <div style="max-width: 60%;">
+                <div>
+                    <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP" />
+                </div>
+                <div class="title">UT6 · Proyecto integrador en Python</div>
+                <div class="subtitle">CMO-316 · DAM · Vicente Català Ruiz</div>
+            </div>
+            <div class="logo-first-page">
+                <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="Proyecto integrador" />
+            </div>
+        </section>
+
+        <section class="slide" id="objetivo-ut6">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>¿Qué es el proyecto integrador?</h2>
+            <p>
+                La unidad final permite reunir los conocimientos trabajados en las unidades anteriores:
+                variables, estructuras de datos, estructuras de control, funciones, POO, archivos y control de errores.
+                No consiste solo en escribir un programa que funcione: hay que demostrar una planificación,
+                una estructura clara y una validación documentada.
+            </p>
+            <div class="phase-grid">
+                <div class="phase-card"><strong>1. Diseñar</strong>Analizar necesidades, requisitos y módulos.</div>
+                <div class="phase-card"><strong>2. Desarrollar</strong>Implementar funciones, clases y persistencia.</div>
+                <div class="phase-card"><strong>3. Validar</strong>Probar, corregir y revisar el código.</div>
+                <div class="phase-card"><strong>4. Presentar</strong>Explicar el trabajo y reflexionar.</div>
+            </div>
+        </section>
+
+        <section class="slide" id="proyecto-guiado">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>Proyecto modelo: gestor de préstamos de una biblioteca</h2>
+            <p>Usaremos este ejemplo durante toda la unidad. Cada alumno puede adaptar la temática,
+                pero debe conservar la misma estructura técnica.</p>
+            <ul>
+                <li><strong>Usuarios:</strong> bibliotecario y usuario registrado.</li>
+                <li><strong>Funcionalidad:</strong> registrar libros, consultar catálogo, prestar y devolver.</li>
+                <li><strong>Datos:</strong> nombres, títulos, identificadores y fechas en archivos CSV o JSON.</li>
+                <li><strong>Entradas:</strong> menú, opciones y datos introducidos por teclado.</li>
+                <li><strong>Salidas:</strong> mensajes, listados y registro de resultados.</li>
+            </ul>
+            <div class="success-box">
+                <strong>Problema resuelto:</strong> el programa reduce errores manuales y permite consultar
+                rápidamente qué ejemplares están disponibles.
+            </div>
+        </section>
+
+        <section class="slide" id="analisis-necesidades">
+            <span class="activity-tag">Actividad 1 · Diseño funcional</span>
+            <h2>1.1 Análisis de necesidades</h2>
+            <p>El análisis responde a cuatro preguntas básicas:</p>
+            <ul>
+                <li>¿Qué objetivo tiene el programa?</li>
+                <li>¿Qué usuario lo utilizará?</li>
+                <li>¿Qué información recibe y devuelve?</li>
+                <li>¿Qué problema concreto resuelve?</li>
+            </ul>
+            <table>
+                <tr><th>Elemento</th><th>Ejemplo del proyecto biblioteca</th></tr>
+                <tr><td>Usuario</td><td>Personal de la biblioteca y alumnado</td></tr>
+                <tr><td>Entrada</td><td>ISBN, título, nombre de usuario y fecha</td></tr>
+                <tr><td>Proceso</td><td>Comprobar disponibilidad y registrar la operación</td></tr>
+                <tr><td>Salida</td><td>Confirmación, lista de libros y mensajes de error</td></tr>
+            </table>
+        </section>
+
+        <section class="slide" id="requisitos">
+            <span class="activity-tag">Actividad 1 · Diseño funcional</span>
+            <h2>1.2 Requisitos funcionales y no funcionales</h2>
+            <div class="two-col">
+                <div>
+                    <h3>Funcionales: ¿qué hace?</h3>
+                    <ul>
+                        <li>RF1. Registrar nuevos libros.</li>
+                        <li>RF2. Buscar por título o ISBN.</li>
+                        <li>RF3. Registrar préstamos.</li>
+                        <li>RF4. Permitir devoluciones.</li>
+                        <li>RF5. Mostrar el estado de un ejemplar.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>No funcionales: ¿cómo lo hace?</h3>
+                    <ul>
+                        <li>RNF1. Menú claro y legible.</li>
+                        <li>RNF2. Evitar que un libro prestado pueda prestarse otra vez.</li>
+                        <li>RNF3. Datos persistentes entre ejecuciones.</li>
+                        <li>RNF4. Errores comprensibles.</li>
+                        <li>RNF5. Compatibilidad con Python 3.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="warning-box">
+                “El programa será rápido” es una idea demasiado vaga. Una buena especificación sería:
+                “El catálogo de hasta 10 000 libros debe aparecer en menos de dos segundos”.
+            </div>
+        </section>
+
+        <section class="slide" id="planificacion">
+            <span class="activity-tag">Actividad 1 · Diseño funcional</span>
+            <h2>1.3 Planificación del proyecto</h2>
+            <p>Antes de programar se descomponen las tareas, se estiman horas y se establece un orden.</p>
+            <table>
+                <tr><th>Tarea</th><th>Duración</th><th>Dependencia</th><th>Entregable</th></tr>
+                <tr><td>Análisis y requisitos</td><td>2 h</td><td>—</td><td>Documento de análisis</td></tr>
+                <tr><td>Diseño modular</td><td>2 h</td><td>Análisis</td><td>Diagrama y estructura</td></tr>
+                <tr><td>Modelo y datos</td><td>3 h</td><td>Diseño</td><td>Clases y archivos</td></tr>
+                <tr><td>Funciones principales</td><td>5 h</td><td>Modelo</td><td>Alta, búsqueda y préstamos</td></tr>
+                <tr><td>Pruebas y corrección</td><td>4 h</td><td>Implementación</td><td>Informe de pruebas</td></tr>
+                <tr><td>Documentación y presentación</td><td>2 h</td><td>Pruebas</td><td>Vídeo o presentación</td></tr>
+            </table>
+            <p>En Git, una planificación puede mantenerse mediante issues o commits ordenados por funcionalidad.
+                El último porcentaje de cada módulo debe incluir revisión y pruebas.</p>
+        </section>
+
+        <section class="slide" id="estructura-modular">
+            <span class="activity-tag">Actividad 2 · Arquitectura</span>
+            <h2>2.1 Estructura modular del código</h2>
+            <p>La modularidad divide el programa en partes con responsabilidades claras.</p>
+            <pre><code>proyecto_biblioteca/
+├── main.py              # menú y coordinación
+├── biblioteca.py        # reglas de negocio
+├── usuario.py           # clase Usuario
+├── libro.py             # clase Libro
+├── almacenamiento.py    # lectura y escritura de datos
+├── utilidades.py        # validaciones comunes
+├── datos/
+│   └── libros.json
+└── pruebas/
+    └── test_biblioteca.py</code></pre>
+            <div class="info-box">
+                <strong>Regla práctica:</strong> una función debe realizar una responsabilidad reconocible
+                y el nombre debe describir qué hace.
+            </div>
+        </section>
+
+        <section class="slide" id="diagrama-modulos">
+            <span class="activity-tag">Actividad 2 · Arquitectura</span>
+            <h2>2.2 Relaciones entre módulos</h2>
+            <table>
+                <tr><th>Módulo</th><th>Responsabilidad</th><th>Depende de</th></tr>
+                <tr><td><code>main.py</code></td><td>Interacción con el usuario y selección de opciones</td><td><code>biblioteca</code>, <code>utilidades</code></td></tr>
+                <tr><td><code>libro.py</code></td><td>Representar un libro y su estado</td><td>—</td></tr>
+                <tr><td><code>usuario.py</code></td><td>Representar y validar usuarios</td><td>—</td></tr>
+                <tr><td><code>biblioteca.py</code></td><td>Prestamos, devoluciones y búsquedas</td><td><code>libro</code>, <code>usuario</code></td></tr>
+                <tr><td><code>almacenamiento.py</code></td><td>Leer y guardar archivos</td><td><code>json</code></td></tr>
+                <tr><td><code>utilidades.py</code></td><td>Validar fechas, textos y opciones</td><td>—</td></tr>
+            </table>
+            <pre><code>main.py → biblioteca.py → libro.py
+                    ↓
+              usuario.py
+main.py → almacenamiento.py</code></pre>
+        </section>
+
+        <section class="slide" id="ejemplo-clases">
+            <span class="activity-tag">Actividad 2 · Arquitectura</span>
+            <h2>2.3 Diseño de funciones y clases</h2>
+            <pre><code class="language-python">class Libro:
+    def __init__(self, isbn, titulo, autor):
+        self.isbn = isbn
+        self.titulo = titulo
+        self.autor = autor
+        self.disponible = True
+
+    def prestar(self):
+        if not self.disponible:
+            raise ValueError("El libro ya está prestado.")
+        self.disponible = False
+
+    def devolver(self):
+        self.disponible = True
+
+    def __str__(self):
+        estado = "Disponible" if self.disponible else "Prestado"
+        return f"{self.titulo} ({self.isbn}) - {estado}"</code></pre>
+            <p>La clase contiene datos y operaciones relacionadas. La lógica no debe repartirse entre otros
+                módulos si puede mantenerse cerca del objeto.</p>
+        </section>
+
+        <section class="slide" id="ejemplo-biblioteca">
+            <span class="activity-tag">Actividad 2 · Arquitectura</span>
+            <h2>2.4 Clase coordinadora y funciones</h2>
+            <pre><code class="language-python">class Biblioteca:
+    def __init__(self):
+        self.libros = []
+
+    def agregar_libro(self, libro):
+        if any(item.isbn == libro.isbn for item in self.libros):
+            raise ValueError("El ISBN ya existe.")
+        self.libros.append(libro)
+
+    def buscar_por_titulo(self, texto):
+        texto = texto.lower()
+        return [
+            libro for libro in self.libros
+            if texto in libro.titulo.lower()
+        ]
+
+    def prestar_libro(self, isbn):
+        for libro in self.libros:
+            if libro.isbn == isbn:
+                libro.prestar()
+                return
+        raise LookupError("No existe un libro con ese ISBN.")</code></pre>
+        </section>
+
+        <section class="slide" id="entrada-salida">
+            <h2>3.1 Entrada, salida y persistencia</h2>
+            <p>La aplicación debe separar la presentación de la lógica. El usuario introduce datos mediante
+                <code>input()</code>, mientras que la clase conserva la información.</p>
+            <pre><code class="language-python">import json
+from pathlib import Path
+
+RUTA_DATOS = Path("datos/libros.json")
+
+def cargar_datos():
+    if not RUTA_DATOS.exists():
+        return []
+
+    with RUTA_DATOS.open("r", encoding="utf-8") as archivo:
+        return json.load(archivo)
+
+def guardar_datos(libros):
+    RUTA_DATOS.parent.mkdir(parents=True, exist_ok=True)
+    with RUTA_DATOS.open("w", encoding="utf-8") as archivo:
+        json.dump(libros, archivo, ensure_ascii=False, indent=4)</code></pre>
+            <div class="warning-box">
+                Siempre se usa <code>with open()</code> para cerrar correctamente el archivo incluso si aparece un error.
+            </div>
+        </section>
+
+        <section class="slide" id="ejemplo-json">
+            <h2>Ejemplo de persistencia JSON</h2>
+            <pre><code class="language-json">[
+    {
+        "isbn": "9788418950001",
+        "titulo": "Python para proyectos",
+        "autor": "Laura Martín",
+        "disponible": true
+    },
+    {
+        "isbn": "9788418950002",
+        "titulo": "Diseño de software",
+        "autor": "Carlos Pérez",
+        "disponible": false
+    }
+]</code></pre>
+            <p>Antes de guardar se puede convertir cada objeto a diccionario.
+                Al cargar se reconstruyen las instancias de <code>Libro</code>.</p>
+        </section>
+
+        <section class="slide" id="control-errores">
+            <h2>3.2 Control de errores y validación</h2>
+            <p>El programa debe anticipar entradas incorrectas y fallos de archivos.</p>
+            <pre><code class="language-python">def pedir_entero(mensaje):
+    while True:
+        texto = input(mensaje)
+        try:
+            return int(texto)
+        except ValueError:
+            print("Error: debes introducir un número entero.")
+
+def cargar_configuracion(ruta):
+    try:
+        with open(ruta, "r", encoding="utf-8") as archivo:
+            return archivo.read()
+    except FileNotFoundError:
+        print("Aviso: no existe el archivo de configuración.")
+        return ""</code></pre>
+            <ul>
+                <li><code>ValueError</code>: conversión o dato inválido.</li>
+                <li><code>ZeroDivisionError</code>: división por cero.</li>
+                <li><code>FileNotFoundError</code>: archivo inexistente.</li>
+                <li><code>KeyError</code>: clave inexistente en un diccionario.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="pruebas-casos">
+            <span class="activity-tag">Actividad 3 · Pruebas y presentación</span>
+            <h2>4.1 Diseñar casos de prueba</h2>
+            <p>Cada caso debe indicar entrada, precondición, resultado esperado y resultado real.</p>
+            <table>
+                <tr><th>ID</th><th>Entrada</th><th>Resultado esperado</th></tr>
+                <tr><td>CP-01</td><td>ISBN vacío al registrar</td><td>Error: ISBN obligatorio</td></tr>
+                <tr><td>CP-02</td><td>ISBN ya registrado</td><td>Error: ISBN duplicado</td></tr>
+                <tr><td>CP-03</td><td>ISBN existente disponible</td><td>Estado cambia a Prestado</td></tr>
+                <tr><td>CP-04</td><td>ISBN existente prestado</td><td>Error: ya está prestado</td></tr>
+                <tr><td>CP-05</td><td>Búsqueda sin coincidencias</td><td>Lista vacía y mensaje claro</td></tr>
+            </table>
+            <div class="info-box">
+                Una prueba no solo sirve para encontrar errores. También demuestra que el comportamiento cumple
+                una regla definida.
+            </div>
+        </section>
+
+        <section class="slide" id="pruebas-automaticas">
+            <span class="activity-tag">Actividad 3 · Pruebas y presentación</span>
+            <h2>4.2 Pruebas básicas con assert</h2>
+            <pre><code class="language-python">from libro import Libro
+from biblioteca import Biblioteca
+
+def test_registrar_libro():
+    biblioteca = Biblioteca()
+    libro = Libro("9781", "Python práctico", "Ana")
+    biblioteca.agregar_libro(libro)
+    assert len(biblioteca.libros) == 1
+
+def test_prestar_libro():
+    libro = Libro("9781", "Python práctico", "Ana")
+    libro.prestar()
+    assert libro.disponible is False
+
+def test_prestar_otra_vez():
+    libro = Libro("9781", "Python práctico", "Ana")
+    libro.prestar()
+    try:
+        libro.prestar()
+        assert False, "Debía lanzar ValueError"
+    except ValueError:
+        assert True</code></pre>
+            <p>Para proyectos pequeños, <code>assert</code> puede ser suficiente. En proyectos mayores
+                se puede utilizar <code>pytest</code> para organizar y ejecutar todas las pruebas.</p>
+        </section>
+
+        <section class="slide" id="registro-pruebas">
+            <span class="activity-tag">Actividad 3 · Pruebas y presentación</span>
+            <h2>4.3 Registrar resultados y revisiones</h2>
+            <table>
+                <tr><th>Caso</th><th>Resultado esperado</th><th>Resultado real</th><th>Estado</th></tr>
+                <tr><td>CP-01</td><td>Error ISBN obligatorio</td><td>Se muestra el mensaje correcto</td><td>Superada</td></tr>
+                <tr><td>CP-02</td><td>Error ISBN duplicado</td><td>No se añadió el libro</td><td>Superada</td></tr>
+                <tr><td>CP-03</td><td>Estado cambia a Prestado</td><td>Estado cambiado correctamente</td><td>Superada</td></tr>
+                <tr><td>CP-04</td><td>Error ya está prestado</td><td>El programa permitió otro préstamo</td><td>Fallida</td></tr>
+                <tr><td>CP-05</td><td>Mensaje sin resultados</td><td>Se muestra una lista vacía</td><td>Superada</td></tr>
+            </table>
+            <div class="warning-box">
+                Una prueba fallida no es el final: crea una incidencia, corrige la causa y vuelve a ejecutar el caso.
+            </div>
+        </section>
+
+        <section class="slide" id="pep8-docstrings">
+            <span class="activity-tag">Actividad 3 · Pruebas y presentación</span>
+            <h2>4.4 Estilo PEP 8 y documentación</h2>
+            <pre><code class="language-python">def buscar_libros(libros, texto):
+    """
+    Busca libros cuyo título contiene el texto indicado.
+
+    Args:
+        libros (list[Libro]): Lista de libros disponibles.
+        texto (str): Texto o palabra que se desea buscar.
+
+    Returns:
+        list[Libro]: Libros cuyo título coincide.
+    """
+    texto = texto.strip().lower()
+    return [libro for libro in libros
+            if texto in libro.titulo.lower()]</code></pre>
+            <ul>
+                <li>Usar nombres en <code>snake_case</code> para funciones y variables.</li>
+                <li>Usar 4 espacios de indentación.</li>
+                <li>Separar funciones y clases con líneas en blanco.</li>
+                <li>No dejar código comentado ni funciones sin uso.</li>
+                <li>Añadir docstrings cuando la finalidad no sea evidente.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="presentacion-proyecto">
+            <span class="activity-tag">Actividad 3 · Pruebas y presentación</span>
+            <h2>4.5 Preparar la presentación</h2>
+            <div class="two-col">
+                <div>
+                    <h3>Contenido mínimo</h3>
+                    <ol>
+                        <li>Propósito y usuario.</li>
+                        <li>Requisitos seleccionados.</li>
+                        <li>Diagrama de módulos.</li>
+                        <li>Fragmentos clave del código.</li>
+                        <li>Demostración del programa.</li>
+                        <li>Pruebas y incidencias.</li>
+                        <li>Dificultades y mejoras.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3>Material recomendado</h3>
+                    <ul>
+                        <li>Captura del diagrama.</li>
+                        <li>Captura del menú.</li>
+                        <li>Vídeo corto de una operación completa.</li>
+                        <li>Tabla de casos de prueba.</li>
+                        <li>Captura de una incidencia corregida.</li>
+                        <li>Documentación breve en Markdown.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="autoevaluacion">
+            <h2>5. Autoevaluación y mejora continua</h2>
+            <p>Tras finalizar el programa, se debe explicar qué ocurrió y qué se cambiaría.</p>
+            <table>
+                <tr><th>Competencia</th><th>Nivel 1-5</th><th>Evidencia o comentario</th></tr>
+                <tr><td>Diseño y requisitos</td><td>4</td><td>Diferencié requisitos funcionales y no funcionales.</td></tr>
+                <tr><td>Modularidad</td><td>3</td><td>La clase Biblioteca podría dividirse en más funciones.</td></tr>
+                <tr><td>POO</td><td>4</td><td>Usé clases, objetos y métodos coherentes.</td></tr>
+                <tr><td>Archivos y errores</td><td>3</td><td>Persistí datos, pero faltan más controles de JSON.</td></tr>
+                <tr><td>Pruebas y presentación</td><td>4</td><td>Documenté casos y grabé la demostración.</td></tr>
+            </table>
+            <div class="success-box">
+                Una reflexión buena no dice solo “todo fue difícil”. Explica el problema, la causa,
+                la solución aplicada y la mejora que introduciría.
+            </div>
+        </section>
+
+        <section class="slide" id="checklist-entrega">
+            <h2>Lista final antes de entregar</h2>
+            <div class="two-col">
+                <div>
+                    <h3>Actividad 1</h3>
+                    <ul>
+                        <li>Objetivo y contexto definidos.</li>
+                        <li>Tipo de usuario identificado.</li>
+                        <li>Entradas y salidas descritas.</li>
+                        <li>Requisitos funcionales numerados.</li>
+                        <li>Requisitos no funcionales medibles.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Actividad 2</h3>
+                    <ul>
+                        <li>Módulos y funciones definidos.</li>
+                        <li>Clases y relaciones justificadas.</li>
+                        <li>Diagrama claro de interacción.</li>
+                        <li>Responsabilidades separadas.</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>Actividad 3</h3>
+            <ul>
+                <li>Pruebas manuales o automáticas con resultados documentados.</li>
+                <li>Código revisado con PEP 8 y docstrings.</li>
+                <li>Presentación final con capturas o vídeo.</li>
+                <li>Autoevaluación con dificultades y propuestas concretas.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="resumen-ut6">
+            <h2>Qué debe demostrar el proyecto integrador</h2>
+            <table>
+                <tr><th>Aspecto</th><th>Evidencia observable</th></tr>
+                <tr><td>Diseño</td><td>Descripción, requisitos y planificación</td></tr>
+                <tr><td>Modularidad</td><td>Archivos, funciones y clases con responsabilidades claras</td></tr>
+                <tr><td>Datos</td><td>Entrada, salida y persistencia controlada</td></tr>
+                <tr><td>POO</td><td>Objetos, atributos, métodos y relaciones justificadas</td></tr>
+                <tr><td>Errores</td><td>Validaciones previas y gestión de excepciones</td></tr>
+                <tr><td>Calidad</td><td>Pruebas documentadas y estilo PEP 8</td></tr>
+                <tr><td>Comunicación</td><td>Presentación clara y reflexión personal</td></tr>
+            </table>
+            <div class="success-box">
+                <strong>Objetivo final:</strong> entregar una aplicación mantenible que resuelva una necesidad real
+                y pueda explicarse paso a paso.
+            </div>
+        </section>
+
+        <footer>
+            <p>© Vicente Català Ruiz 2025-26. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+</body>
+
+</html>

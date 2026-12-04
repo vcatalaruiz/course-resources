@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UT5 · Gestión de eventos y formularios en la web · LinkiaFP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+    <script src="../script.js" defer></script>
+    <style>
+        .didactic-image {
+            max-width: 860px;
+            margin: 10px auto 18px;
+            padding: 8px 14px;
+            border: 1px solid #e0e5ef;
+            border-radius: 12px;
+            background: #f8faff;
+        }
+
+        .didactic-image svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .didactic-image figcaption {
+            margin-top: 4px;
+            color: #444;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .slide table {
+            text-align: left;
+        }
+
+        .slide table th,
+        .slide table td {
+            padding: 8px;
+            border: 1px solid #d8dee8;
+        }
+
+        .slide table th {
+            background: #e7f3ff;
+        }
+
+        .slide pre {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="deck">
+
+
+        <section class="slide cover" id="portada">
+            <div style="max-width: 70%;">
+                <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                <div class="title">UT5 · Gestión de eventos y formularios</div>
+                <div class="subtitle">Desarrollo web en entorno cliente · JavaScript</div>
+            </div>
+            <div class="logo-first-page">
+                <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+            </div>
+        </section>
+
+        <section class="slide" id="objetivos">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Objetivos de la unidad</h2>
+            <ul>
+                <li>Comprender los diferentes tipos de eventos en JavaScript.</li>
+                <li>Implementar manejadores de eventos mediante distintas técnicas.</li>
+                <li>Acceder y procesar datos en formularios web.</li>
+                <li>Validar entradas utilizando expresiones regulares.</li>
+                <li>Gestionar errores y mejorar la experiencia de usuario.</li>
+                <li>Documentar y probar aplicaciones web interactivas.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="eventos">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Tipos de eventos en JavaScript</h2>
+            <p>
+                Los eventos son acciones o sucesos que ocurren durante la ejecución de una página web y que
+                pueden ser detectados y gestionados mediante JavaScript.
+            </p>
+
+            <div class="two-col">
+                <div>
+                    <h3>Eventos del navegador</h3>
+                    <ul>
+                        <li><code>load</code>: página cargada.</li>
+                        <li><code>resize</code>: cambio de tamaño.</li>
+                        <li><code>scroll</code>: desplazamiento.</li>
+                        <li><code>error</code>: fallo durante la carga.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Eventos del usuario</h3>
+                    <ul>
+                        <li><code>click</code>, <code>dblclick</code></li>
+                        <li><code>mouseover</code>, <code>mouseout</code></li>
+                        <li><code>keydown</code>, <code>keyup</code></li>
+                        <li><code>submit</code>, <code>change</code>, <code>focus</code>, <code>blur</code></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="eventos-navegador">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Eventos del navegador</h2>
+
+            <p>
+                Permiten ejecutar código cuando ocurre algún cambio relacionado con la página o el entorno
+                de ejecución.
+            </p>
+
+            <pre><code class="language-javascript">
+window.onload = function () {
+    console.log("Página cargada completamente");
+};
+
+window.onresize = function () {
+    console.log("Ventana redimensionada");
+};
+    </code></pre>
+
+            <div class="info-box">
+                <p>
+                    Estos eventos son especialmente útiles para inicializar componentes,
+                    cargar datos o adaptar la interfaz al dispositivo.
+                </p>
+            </div>
+        </section>
+
+        <section class="slide" id="eventos-usuario">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Eventos provocados por el usuario</h2>
+
+            <p>
+                Se producen cuando el usuario interactúa con los elementos de la interfaz.
+            </p>
+
+            <pre><code class="language-javascript">
+document.getElementById("boton").onclick = function () {
+    alert("Botón pulsado");
+};
+    </code></pre>
+
+            <ul>
+                <li>Detectan acciones del ratón.</li>
+                <li>Capturan pulsaciones de teclado.</li>
+                <li>Controlan formularios y navegación.</li>
+                <li>Permiten crear aplicaciones interactivas.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="manejadores">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Manejadores de eventos</h2>
+
+            <p>
+                Un manejador es una función que se ejecuta automáticamente cuando ocurre un evento.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Ejemplo</th>
+                        <th>Características</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML</td>
+                        <td>onclick="saludar()"</td>
+                        <td>Mezcla estructura y comportamiento.</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript directo</td>
+                        <td>element.onclick = saludar</td>
+                        <td>Sencillo pero sobrescribe eventos previos.</td>
+                    </tr>
+                    <tr>
+                        <td>addEventListener()</td>
+                        <td>element.addEventListener()</td>
+                        <td>Permite varios manejadores.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="slide" id="addeventlistener">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Uso de addEventListener()</h2>
+
+            <p>
+                Es el mecanismo recomendado para asociar eventos en aplicaciones modernas.
+            </p>
+
+            <pre><code class="language-javascript">
+document.getElementById("nombre")
+    .addEventListener("focus", function () {
+        console.log("Campo seleccionado");
+    });
+    </code></pre>
+
+            <ul>
+                <li>Permite múltiples escuchadores.</li>
+                <li>Separa HTML y JavaScript.</li>
+                <li>Facilita el mantenimiento del código.</li>
+                <li>Favorece la reutilización de funciones.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="formularios">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Formularios web</h2>
+
+            <div class="two-col">
+                <div>
+                    <figure>
+                        <img src="../../assets/linkia/form-web.jpg" alt="Ejemplo de formulario web"
+                            style="width:100%; max-width:450px;">
+                    </figure>
+                </div>
+
+                <div>
+                    <p>
+                        Los formularios permiten recoger información introducida por el usuario para
+                        procesarla mediante JavaScript.
+                    </p>
+
+                    <ul>
+                        <li>Captura de datos.</li>
+                        <li>Validación de entradas.</li>
+                        <li>Procesamiento de información.</li>
+                        <li>Comunicación con aplicaciones web.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="acceso-formularios">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Acceso a campos y valores</h2>
+
+            <p>
+                El DOM proporciona varios métodos para acceder a los elementos de un formulario.
+            </p>
+
+            <pre><code class="language-javascript">
+let nombre = document.forms["form1"]["nombre"].value;
+
+let edad = document.getElementById("edad").value;
+
+let correo = document.querySelector("#correo").value;
+    </code></pre>
+
+            <div class="info-box">
+                <p>
+                    querySelector() permite seleccionar elementos utilizando selectores CSS.
+                </p>
+            </div>
+        </section>
+
+        <section class="slide" id="validacion">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Validación con expresiones regulares</h2>
+
+            <p>
+                Las expresiones regulares permiten verificar que los datos introducidos cumplen
+                un patrón determinado.
+            </p>
+
+            <pre><code class="language-javascript">
+let patronEmail = /^[^@]+@[^@]+\.[a-zA-Z]{2,}$/;
+
+if (!patronEmail.test(correo)) {
+    alert("Correo electrónico no válido");
+}
+    </code></pre>
+
+            <ul>
+                <li><strong>Presencia:</strong> evitar campos vacíos.</li>
+                <li><strong>Formato:</strong> validar correos, teléfonos o DNI.</li>
+                <li><strong>Longitud:</strong> limitar caracteres.</li>
+                <li><strong>Coherencia:</strong> comprobar relaciones entre campos.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="errores">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Control de errores y feedback al usuario</h2>
+
+            <p>
+                Gestionar correctamente los errores mejora la experiencia de uso y facilita la
+                detección de incidencias.
+            </p>
+
+            <pre><code class="language-javascript">
+try {
+    validarFormulario();
+} catch (error) {
+    console.error("Error detectado:", error.message);
+    alert("Ha ocurrido un error al enviar el formulario");
+}
+    </code></pre>
+
+            <ul>
+                <li>Mostrar mensajes claros.</li>
+                <li>Evitar alertas innecesarias.</li>
+                <li>Resaltar visualmente errores.</li>
+                <li>Proporcionar sugerencias de corrección.</li>
+            </ul>
+        </section>
+        <section class="slide" id="ejemplo-formulario-completo">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Ejemplo completo: formulario con eventos y validación</h2>
+
+            <p>
+                En una aplicación real suelen combinarse varios de los conceptos estudiados:
+                captura de eventos, acceso a campos mediante el DOM, validación con expresiones
+                regulares y retroalimentación al usuario.
+            </p>
+
+            <div class="two-col" style="display:block">
+                <div>
+                    <h3>HTML</h3>
+
+                    <pre><code class="language-html">
+&lt;form id="registro"&gt;
+
+  &lt;input type="text"
+         id="nombre"
+         placeholder="Nombre"&gt;
+
+  &lt;input type="email"
+         id="correo"
+         placeholder="Correo"&gt;
+
+  &lt;button type="submit"&gt;
+      Enviar
+  &lt;/button&gt;
+
+&lt;/form&gt;
+
+&lt;p id="mensaje"&gt;&lt;/p&gt;
+</code></pre>
+                </div>
+
+                <div>
+                    <h3>JavaScript</h3>
+
+                    <pre><code class="language-javascript">
+const formulario = document.getElementById("registro");
+
+formulario.addEventListener( "submit", function(event){
+
+  event.preventDefault();
+
+  let nombre = document.getElementById("nombre").value;
+
+  let correo = document.getElementById("correo").value;
+
+  let patron = /^[^@]+@[^@]+\.[a-zA-Z]{2,}$/;
+
+  if(nombre === ""){
+    mensaje.textContent =
+    "Introduce un nombre";
+    return;
+  }
+
+  if(!patron.test(correo)){
+    mensaje.textContent =
+    "Correo no válido";
+    return;
+  }
+
+  mensaje.textContent =
+  "Formulario válido";
+});
+</code></pre>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p>
+                    Este ejemplo utiliza el evento <code>submit</code>,
+                    accede a los campos mediante <code>getElementById()</code>,
+                    valida el correo con una expresión regular,
+                    evita el envío usando <code>preventDefault()</code>
+                    y proporciona feedback al usuario mediante un mensaje dinámico.
+                </p>
+            </div>
+        </section>
+        <section class="slide" id="documentacion">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Documentación y pruebas</h2>
+
+            <p>
+                Documentar facilita el mantenimiento del código y las pruebas permiten verificar
+                que los eventos funcionan correctamente.
+            </p>
+
+            <pre><code class="language-javascript">
+/**
+ * Valida el formulario de registro
+ * @returns {boolean}
+ */
+function validar() {
+    return true;
+}
+    </code></pre>
+
+            <ul>
+                <li>Uso de <code>console.log()</code>.</li>
+                <li>Inspección del DOM.</li>
+                <li>Breakpoints del depurador.</li>
+                <li>Pruebas funcionales de interacción.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="actividad">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Actividad práctica</h2>
+
+            <h3>Validación de formulario de registro</h3>
+
+            <ol>
+                <li>Crear un formulario con nombre, correo y teléfono.</li>
+                <li>Capturar el evento <code>submit</code>.</li>
+                <li>Validar los datos mediante expresiones regulares.</li>
+                <li>Mostrar mensajes de error personalizados.</li>
+                <li>Impedir el envío cuando existan errores.</li>
+            </ol>
+
+            <pre><code class="language-javascript">
+document.querySelector("form")
+    .addEventListener("submit", function(event){
+
+        if(nombre.value === ""){
+            event.preventDefault();
+        }
+
+    });
+    </code></pre>
+        </section>
+
+        <section class="slide" id="resumen">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>¿Qué has aprendido?</h2>
+
+            <ul>
+                <li>Los eventos permiten crear aplicaciones web interactivas.</li>
+                <li>addEventListener() es la técnica recomendada para gestionar eventos.</li>
+                <li>Los formularios permiten capturar información del usuario.</li>
+                <li>Las expresiones regulares ayudan a validar entradas.</li>
+                <li>La gestión de errores mejora la experiencia de usuario.</li>
+                <li>La documentación y las pruebas son esenciales para mantener aplicaciones fiables.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="glosario">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Glosario esencial</h2>
+
+            <ul>
+                <li><strong>Evento:</strong> acción detectada por el navegador.</li>
+                <li><strong>Manejador:</strong> función asociada a un evento.</li>
+                <li><strong>addEventListener():</strong> método para registrar eventos.</li>
+                <li><strong>Formulario:</strong> conjunto de controles de entrada.</li>
+                <li><strong>Validación:</strong> comprobación de datos introducidos.</li>
+                <li><strong>Expresión regular:</strong> patrón de verificación de texto.</li>
+                <li><strong>Retroalimentación:</strong> respuesta visual o textual ante una acción.</li>
+                <li><strong>Depuración:</strong> proceso de detección y corrección de errores.</li>
+            </ul>
+        </section>
+
+        <!-- ACTIVIDADES -->
+        <section class="slide" id="tutorial-actividades">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Tutorial para resolver las actividades</h2>
+            <div class="info-box">
+              <p>
+                Las actividades de la unidad están diseñadas para aplicar progresivamente
+                todos los conceptos vistos: eventos, manejadores, formularios,
+                validación y control de errores.
+            </p>
+          </div>
+
+            <h3>Actividad 1. Tipos de eventos y su gestión</h3>
+            <p>
+                Crea una página con:
+                <ol>
+                    <li>Un botón que al hacer click cambie el color de fondo.</li>
+                    <li>Un campo de texto que al escribir muestre el texto en un <code>&lt;p&gt;</code> en tiempo real.</li>
+                    <li>Un evento que se dispare al cargar la página mostrando un mensaje en consola.</li>
+                </ol>
+            </p>
+
+          
+          
+
+           <p>
+                Debes utilizar tres eventos distintos: <code>click</code>,
+                <code>input</code> y <code>load</code>.
+            </p>
+
+            <pre><code class="language-html">
+&lt;button id="btnColor"&gt;Cambiar color&lt;/button&gt;
+
+&lt;input type="text" id="texto"&gt;
+
+&lt;p id="resultado"&gt;&lt;/p&gt;
+    </code></pre>
+
+            <pre><code class="language-javascript">
+window.addEventListener("load", () => {
+    console.log("Página cargada");
+});
+
+document.getElementById("btnColor")
+.addEventListener("click", () => {
+    document.body.style.backgroundColor = "lightblue";
+});
+
+document.getElementById("texto")
+.addEventListener("input", (e) => {
+    resultado.textContent = e.target.value;
+});
+    </code></pre>
+
+            <div class="info-box">
+                <p>
+                    Para obtener la máxima puntuación utiliza
+                    <code>addEventListener()</code> en todos los casos y evita
+                    atributos como <code>onclick</code>.
+                </p>
+            </div>
+        </section>
+
+        <section class="slide" id="tutorial-actividad2">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Tutorial actividad 2: manejadores de eventos</h2>
+            <p>
+                Crea una lista de 3 botones:
+                <ul>
+                    <li>Cada botón muestra un mensaje distinto en consola al hacer click.</li>
+                    <li>Usa funciones manejadoras separadas para cada botón.</li>
+                </ul>
+            </p>
+
+            <p>
+                El objetivo es trabajar con funciones manejadoras independientes para
+                cada botón.
+            </p>
+
+            <pre><code class="language-html">
+&lt;button id="btn1"&gt;Botón 1&lt;/button&gt;
+&lt;button id="btn2"&gt;Botón 2&lt;/button&gt;
+&lt;button id="btn3"&gt;Botón 3&lt;/button&gt;
+    </code></pre>
+
+            <pre><code class="language-javascript">
+function mensajeUno() {
+    console.log("Botón 1 pulsado");
+}
+
+function mensajeDos() {
+    console.log("Botón 2 pulsado");
+}
+
+function mensajeTres() {
+    console.log("Botón 3 pulsado");
+}
+
+btn1.addEventListener("click", mensajeUno);
+btn2.addEventListener("click", mensajeDos);
+btn3.addEventListener("click", mensajeTres);
+    </code></pre>
+
+            <div class="warning-box">
+                <p>
+                    No coloques todo el código dentro de un único evento.
+                    La rúbrica valora el uso de funciones manejadoras separadas y reutilizables.
+                </p>
+            </div>
+        </section>
+
+        <section class="slide" id="tutorial-actividad3">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Tutorial actividad 3: formularios y validación</h2>
+
+            <p>
+                Debes crear un formulario con un nombre obligatorio,
+                un correo validado mediante expresión regular y un mensaje
+                de confirmación cuando todo sea correcto. Tal y como se ha visto en el ejemplo de clase.
+            </p>
+
+          
+
+            <div class="info-box">
+                <p>
+                    Para cumplir la rúbrica debes impedir el envío cuando exista algún
+                    error y proporcionar mensajes claros al usuario.
+                </p>
+            </div>
+        </section>
+
+        <section class="slide" id="tutorial-actividad4">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Tutorial actividad 4: control de errores y documentación</h2>
+
+            <p>
+                A partir de la actividad anterior debes incorporar
+                <code>try...catch</code> y comentarios explicativos.
+            </p>
+
+           
+
+            <div class="warning-box">
+                <p>
+                    La máxima puntuación se obtiene combinando manejo de errores,
+                    mensajes claros para el usuario y comentarios explicativos en cada
+                    bloque importante del código.
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="footer">
+        <div class="bar">
+            <small>UT5 · Gestión de eventos y formularios en la web · LinkiaFP</small>
+            <small>© Vicente Català Ruiz · 2026</small>
+        </div>
+    </div>
+</body>
+
+</html>

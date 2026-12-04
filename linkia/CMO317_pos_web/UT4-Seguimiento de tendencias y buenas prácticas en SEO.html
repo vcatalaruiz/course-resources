@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>UT4 · Seguimiento de tendencias y buenas prácticas en SEO · LinkiaFP</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+        <link rel="stylesheet" href="../style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+        <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+        <script src="../script.js" defer></script>
+        <style>
+        .didactic-image {
+            max-width: 860px;
+            margin: 10px auto 18px;
+            padding: 8px 14px;
+            border: 1px solid #e0e5ef;
+            border-radius: 12px;
+            background: #f8faff;
+        }
+
+        .didactic-image svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .didactic-image figcaption {
+            margin-top: 4px;
+            color: #444;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .slide table {
+            text-align: left;
+        }
+
+        .slide table th,
+        .slide table td {
+            padding: 8px;
+            border: 1px solid #d8dee8;
+        }
+
+        .slide table th {
+            background: #0a7bec;
+        }
+
+        .slide pre {
+            text-align: left;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="deck">
+            <section class="slide cover" id="portada">
+                <div style="max-width: 70%;">
+                    <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                    <div class="title">UT4 · Seguimiento de tendencias y buenas prácticas en SEO</div>
+                    <div class="subtitle">CMO-317 Posicionamiento web</div>
+                </div>
+                <div class="logo-first-page">
+                    <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+                </div>
+            </section>
+            <section class="slide" id="objetivos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Objetivos de la unidad</h2>
+                <p>
+                    El SEO evoluciona constantemente debido a los cambios en los algoritmos
+        de los motores de búsqueda y a la aparición de nuevas formas de búsqueda.
+        En esta unidad aprenderás a mantener estrategias SEO actualizadas y éticas.
+                </p>
+                <ul>
+                    <li>Comprender la evolución de los algoritmos de búsqueda.</li>
+                    <li>Analizar actualizaciones relevantes de Google.</li>
+                    <li>Adaptar las estrategias SEO a la inteligencia artificial.</li>
+                    <li>Optimizar contenidos para búsqueda por voz.</li>
+                    <li>Utilizar herramientas de monitorización SEO.</li>
+                    <li>Aplicar prácticas éticas de posicionamiento web.</li>
+                    <li>Evitar penalizaciones y sanciones.</li>
+                    <li>Seguir las directrices oficiales de Google.</li>
+                </ul>
+            </section>
+            <section class="slide" id="introduccion-evolucion-seo">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>¿Qué es el SEO?</h2>
+                <div class="two-col">
+                    <div>
+                        <p>
+                            <strong>
+                                <em>SEO (Search Engine Optimization)</em>
+                            </strong>
+                            es el proceso de mejorar la visibilidad y el posicionamiento de un sitio web en los resultados de búsqueda de los motores de búsqueda.
+                        </p>
+                        <p>
+                            El SEO es una disciplina en continua transformación. Google realiza
+        modificaciones frecuentes en sus algoritmos con el objetivo de ofrecer
+        resultados más relevantes y útiles para los usuarios.
+                        </p>
+                        <p>
+                            Estos cambios afectan directamente a las estrategias de posicionamiento,
+        obligando a los profesionales SEO a mantenerse actualizados para evitar
+        perder visibilidad en los resultados de búsqueda.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="../../assets/linkia/SEO-Banner.avif" style="max-width:100%;" alt="Evolución del SEO">
+                    </div>
+                </div>
+                <div class="info-box">
+                    <p>
+                        Un especialista SEO no puede limitarse a aplicar técnicas fijas.
+            Debe adaptarse constantemente a las nuevas tendencias y cambios del algoritmo.
+                    </p>
+                </div>
+            </section>
+            <section class="slide" id="algoritmos-google">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Actualizaciones de algoritmos de Google</h2>
+    <p>
+        Google actualiza regularmente su algoritmo para mejorar la calidad de los
+        resultados de búsqueda. Algunas actualizaciones han cambiado por completo
+        la forma de trabajar el SEO.
+    </p>
+    <p>
+        Conocer estas actualizaciones permite entender qué factores valora Google
+        y cómo adaptar una estrategia de posicionamiento eficaz.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Año</th>
+                <th>Actualización</th>
+                <th>Objetivo</th>
+                <th>Motivo / Problema a prevenir</th>
+                <th>Contexto del año</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>2011</td>
+                <td>Panda</td>
+                <td>Mejorar la calidad del contenido.</td>
+                <td>Evitar el posicionamiento de contenido duplicado, escaso (<em>thin content</em>) y granjas de contenido creadas solo para captar clics.</td>
+                <td>Auge de portales masivos de artículos rápidos (como Demand Media) que saturaban Google con textos de baja calidad para ganar dinero con anuncios.</td>
+            </tr>
+            <tr>
+                <td>2012</td>
+                <td>Penguin</td>
+                <td>Combatir enlaces artificiales y spam.</td>
+                <td>Frenar la compra masiva de enlaces y el uso de redes de blogs (PBN) que manipulaban artificialmente la autoridad web.</td>
+                <td>El SEO agresivo dominaba los resultados mediante software automatizado de creación de enlaces y directorios spam.</td>
+            </tr>
+            <tr>
+                <td>2013</td>
+                <td>Hummingbird</td>
+                <td>Comprender mejor la intención de búsqueda.</td>
+                <td>Superar la dependencia literal de palabras clave aisladas (<em>keyword stuffing</em>) ante el auge de las búsquedas por voz y conversacionales.</td>
+                <td>Consolidación de los smartphones y asistentes de voz (Siri, Google Now), cambiando la forma de buscar hacia preguntas naturales.</td>
+            </tr>
+            <tr>
+                <td>2015</td>
+                <td>RankBrain</td>
+                <td>Incorporar inteligencia artificial en el algoritmo.</td>
+                <td>Resolver la incapacidad del sistema para interpretar búsquedas nuevas o ambiguas (el 15 % de las consultas diarias nunca se habían hecho antes).</td>
+                <td>El tráfico móvil supera por primera vez al de escritorio en Google y el aprendizaje automático (<em>Machine Learning</em>) empieza a aplicarse a gran escala.</td>
+            </tr>
+            <tr>
+                <td>2018</td>
+                <td>Medic Update</td>
+                <td>Aumentar la exigencia en webs de salud y finanzas.</td>
+                <td>Prevenir la desinformación en temas críticos (YMYL - <em>Your Money or Your Life</em>) que podían perjudicar la salud o economía de los usuarios.</td>
+                <td>Crisis global de <em>fake news</em>, remedios médicos sin base científica y auge de las criptomonedas y fraudes financieros en internet.</td>
+            </tr>
+            <tr>
+                <td>2021</td>
+                <td>Core Web Vitals</td>
+                <td>Evaluar experiencia de usuario y rendimiento web.</td>
+                <td>Penalizar páginas lentas, inestables visualmente o frustrantes al navegar, especialmente desde dispositivos móviles.</td>
+                <td>Digitalización acelerada tras la pandemia de 2020 y despliegue del índice <em>Mobile-First</em> completo de Google.</td>
+            </tr>
+            <tr>
+                <td>2022</td>
+                <td>Helpful Content</td>
+                <td>Priorizar contenido útil y original.</td>
+                <td>Frenar el contenido escrito exclusivamente para posicionar en buscadores (<em>SEO-first</em>) sin aportar valor real a las personas.</td>
+                <td>Saturación de artículos genéricos y aparición de las primeras herramientas comerciales de redacción con IA (antes del lanzamiento de ChatGPT a finales de año).</td>
+            </tr>
+            <tr>
+                <td>2023</td>
+                <td>EEAT</td>
+                <td>Evaluar experiencia, autoridad y confianza del contenido.</td>
+                <td>Evitar que contenido genérico o generado masivamente con IA sin supervisión desplace a autores con experiencia real demostrada.</td>
+                <td>Explosión de la IA generativa (ChatGPT, Bard) e inundación de la web con miles de artículos automáticos sin autoría ni criterio humano.</td>
+            </tr>
+            <tr>
+                <td>2024</td>
+                <td>GEO y AEO</td>
+                <td>Optimizar contenido para motores de respuesta basados en IA.</td>
+                <td>Adaptarse al cambio de hábito de los usuarios, que buscan respuestas directas en resúmenes de IA (AI Overviews) y chatbots en lugar de navegar por enlaces tradicionales.</td>
+                <td>Lanzamiento de <em>Google AI Overviews</em> y consolidación de buscadores conversacionales como Perplexity y SearchGPT.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section class="slide" id="cronograma-seo">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Cronograma de la evolución del SEO</h2>
+                <p>
+                    La historia del SEO puede entenderse como una evolución constante desde
+        técnicas centradas en palabras clave hacia estrategias enfocadas en la
+        experiencia de usuario, la inteligencia artificial y la confianza.
+                </p>
+                <div class="two-col" style="display: flex; gap: 20px;">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h3>2011 · Panda 🐼</h3>
+                            <p>
+                                Google comienza a penalizar contenido duplicado, pobre o de baja calidad.
+                El contenido útil pasa a convertirse en un factor esencial.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2012 · Penguin 🐧</h3>
+                            <p>
+                                Se persiguen los enlaces artificiales y las estrategias de link
+                building manipulativas.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2013 · Hummingbird 🐦</h3>
+                            <p>
+                                Google deja de centrarse únicamente en palabras clave y empieza
+                a comprender mejor la intención de búsqueda.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2015 · Mobilegeddon 📱</h3>
+                            <p>
+                                El diseño responsive se convierte en un requisito fundamental.
+                Las webs adaptadas a móviles reciben prioridad.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2015 · RankBrain 🤖</h3>
+                            <p>
+                                La inteligencia artificial entra en el SEO para interpretar
+                consultas complejas y aprender del comportamiento de los usuarios.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2018 · Medic Update 🩺</h3>
+                            <p>
+                                Google aumenta la exigencia en sectores sensibles como salud,
+                finanzas y bienestar.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2021 · Core Web Vitals ⚡</h3>
+                            <p>
+                                La velocidad de carga, la estabilidad visual y la interacción
+                pasan a ser factores oficiales de posicionamiento.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2022 · Helpful Content ✅</h3>
+                            <p>
+                                Google comienza a premiar explícitamente el contenido creado
+                para personas y no para motores de búsqueda.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2023-2024 · EEAT ⭐</h3>
+                            <p>
+                                La experiencia, la autoridad y la confianza se convierten en
+                factores clave para evaluar la calidad de una web.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2024 · INP sustituye a FID 🚀</h3>
+                            <p>
+                                Google actualiza las Core Web Vitals, dando más importancia a
+                la capacidad de respuesta de la página.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2024-2025 · AI Overviews 🤯</h3>
+                            <p>
+                                Google comienza a mostrar respuestas generadas mediante IA
+                directamente en los resultados de búsqueda.
+                            </p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>2025-Actualidad · GEO y AEO 🧠</h3>
+                            <p>
+                                El SEO evoluciona hacia la optimización para motores de respuesta
+                impulsados por IA como ChatGPT, Gemini, Copilot o Perplexity.
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="../../assets/linkia/SEO-GOOGLE-HISTORY.jpg" style="max-width:100%;" alt="Evolución del SEO">
+                    </div>
+                </div>
+                <div class="info-box">
+                    <p>
+                        <strong>Evolución del SEO:</strong>
+                        <br>
+                        Palabras clave → Calidad del contenido → Experiencia de usuario →
+            Inteligencia artificial → Confianza (EEAT) →
+            Optimización para motores generativos (GEO/AEO).
+                    </p>
+                </div>
+            </section>
+            <section class="slide" id="helpful-content">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Google Helpful Content System (2022)</h2>
+                <p>
+                    Damos un salto en   
+                        En los últimos años Google ha reforzado su intención de mostrar contenido
+        realmente útil para las personas. El sistema Helpful Content evalúa si una
+        página ha sido creada para ayudar al usuario o únicamente para posicionar.
+                </p>
+                <ul>
+                    <li>Prioriza contenido útil y original.</li>
+                    <li>Penaliza contenido creado solo para SEO.</li>
+                    <li>Valora profundidad y experiencia real.</li>
+                    <li>Premia páginas que responden completamente a la intención de búsqueda.</li>
+                </ul>
+                <div class="info-box">
+                    <p>
+                        La pregunta clave ya no es "¿qué palabra clave debo usar?",
+            sino "¿estoy resolviendo realmente la necesidad del usuario?".
+                    </p>
+                </div>
+            </section>
+            <section class="slide" id="eeat">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>EEAT: el nuevo estándar de calidad</h2>
+                <p>
+                    Google utiliza el concepto EEAT para evaluar la calidad y fiabilidad
+        del contenido de una página web.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>Significado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Experience</td>
+                            <td>Experiencia real del autor.</td>
+                        </tr>
+                        <tr>
+                            <td>Expertise</td>
+                            <td>Conocimiento especializado.</td>
+                        </tr>
+                        <tr>
+                            <td>Authoritativeness</td>
+                            <td>Autoridad dentro del sector.</td>
+                        </tr>
+                        <tr>
+                            <td>Trustworthiness</td>
+                            <td>Confianza y credibilidad.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    Actualmente Google valora cada vez más que los contenidos estén
+        respaldados por experiencia real y fuentes fiables.
+                </p>
+            </section>
+            <section class="slide" id="seo-ia-generativa">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>SEO en la era de la IA generativa</h2>
+                <p>
+                    La aparición de asistentes como ChatGPT, Gemini, Copilot o Perplexity ha
+        transformado la forma en que los usuarios encuentran información.
+                </p>
+                <ul>
+                    <li>Los usuarios obtienen respuestas directas.</li>
+                    <li>Disminuye la dependencia de los resultados tradicionales.</li>
+                    <li>Aumenta la importancia de fuentes fiables.</li>
+                    <li>Se potencia el contenido experto y bien estructurado.</li>
+                </ul>
+                <div class="info-box">
+                    <p>
+                        El SEO moderno ya no se centra únicamente en Google. También debe
+            facilitar que los sistemas de IA puedan interpretar y citar el contenido.
+                    </p>
+                </div>
+            </section>
+            <section class="slide" id="geo-aeo">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>GEO y AEO: nuevas tendencias</h2>
+                <p>
+                    Han surgido nuevas disciplinas relacionadas con los motores de respuesta
+        basados en inteligencia artificial.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Término</th>
+                            <th>Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GEO</td>
+                            <td>Generative Engine Optimization.</td>
+                        </tr>
+                        <tr>
+                            <td>AEO</td>
+                            <td>Answer Engine Optimization.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    Ambas buscan optimizar el contenido para que pueda ser utilizado por
+        motores conversacionales y sistemas generativos.
+                </p>
+            </section>
+            <section class="slide" id="zero-click-search">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Zero Click Search</h2>
+                <p>
+                    Cada vez más búsquedas obtienen respuesta directamente desde Google sin
+        necesidad de visitar una página web.
+                </p>
+                <ul>
+                    <li>Featured Snippets.</li>
+                    <li>Paneles de conocimiento.</li>
+                    <li>Resultados enriquecidos.</li>
+                    <li>AI Overviews.</li>
+                </ul>
+                <div class="warning-box">
+                    <p>
+                        Hoy en día una página puede ganar visibilidad y autoridad aunque el
+            usuario no llegue a realizar ningún clic.
+                    </p>
+                </div>
+            </section>
+            <section class="slide" id="schema-markup">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Schema.org y datos estructurados</h2>
+                <p>
+                    Los datos estructurados ayudan a los motores de búsqueda y a los sistemas
+        de inteligencia artificial a comprender mejor el contenido de una página.
+                </p>
+                <pre>
+                    <code class="language-json">
+                        {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Guía SEO"
+}
+                    </code>
+                </pre>
+                <ul>
+                    <li>Mejor comprensión del contenido.</li>
+                    <li>Resultados enriquecidos.</li>
+                    <li>FAQs destacadas.</li>
+                    <li>Mayor visibilidad en buscadores e IA.</li>
+                </ul>
+            </section>
+            <section class="slide" id="core-web-vitals-actual">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Core Web Vitals actuales</h2>
+                <p>
+                    Google continúa utilizando métricas de experiencia de usuario para evaluar
+        la calidad técnica de una página web.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Qué mide</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>LCP</td>
+                            <td>Velocidad de carga principal.</td>
+                        </tr>
+                        <tr>
+                            <td>CLS</td>
+                            <td>Estabilidad visual.</td>
+                        </tr>
+                        <tr>
+                            <td>INP</td>
+                            <td>Capacidad de respuesta e interacción.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="info-box">
+                    <p>
+                        INP ha sustituido a FID como métrica oficial de interacción y es uno
+            de los indicadores técnicos más importantes actualmente.
+                    </p>
+                </div>
+            </section>
+            <section class="slide" id="contenido-generado-ia">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Contenido generado por IA</h2>
+                <p>
+                    Existe el mito de que Google penaliza automáticamente el contenido
+        generado mediante inteligencia artificial.
+                </p>
+                <p>
+                    En realidad, Google evalúa la calidad del contenido y no la herramienta
+        utilizada para producirlo.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Contenido aceptado</th>
+                            <th>Contenido penalizable</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Útil y revisado.</td>
+                            <td>Automático y sin valor.</td>
+                        </tr>
+                        <tr>
+                            <td>Experiencia real.</td>
+                            <td>Contenido repetitivo.</td>
+                        </tr>
+                        <tr>
+                            <td>Información contrastada.</td>
+                            <td>Información incorrecta.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section class="slide" id="herramientas-seo-actuales">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Herramientas SEO actuales</h2>
+                <p>
+                    El ecosistema SEO se ha ampliado con nuevas herramientas que incorporan
+        inteligencia artificial y análisis avanzado de datos.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Herramienta</th>
+                            <th>Uso principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Search Console</td>
+                            <td>Rendimiento SEO.</td>
+                        </tr>
+                        <tr>
+                            <td>Ahrefs</td>
+                            <td>Backlinks y competencia.</td>
+                        </tr>
+                        <tr>
+                            <td>Semrush</td>
+                            <td>Investigación SEO completa.</td>
+                        </tr>
+                        <tr>
+                            <td>Screaming Frog</td>
+                            <td>Auditorías técnicas.</td>
+                        </tr>
+                        <tr>
+                            <td>Google Trends</td>
+                            <td>Tendencias de búsqueda.</td>
+                        </tr>
+                        <tr>
+                            <td>ChatGPT</td>
+                            <td>Investigación y apoyo editorial.</td>
+                        </tr>
+                        <tr>
+                            <td>Gemini</td>
+                            <td>Generación y análisis de contenido.</td>
+                        </tr>
+                        <tr>
+                            <td>Perplexity</td>
+                            <td>Búsqueda y análisis de fuentes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section class="slide" id="seo-conversacional">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>SEO conversacional</h2>
+                <p>
+                    Las consultas son cada vez más largas y naturales debido a la búsqueda
+        por voz y a los asistentes de inteligencia artificial.
+                </p>
+                <div class="two-col">
+                    <div>
+                        <h3>Antes</h3>
+                        <pre>
+                            <code>
+                                restaurante italiano madrid
+                            </code>
+                        </pre>
+                    </div>
+                    <div>
+                        <h3>Ahora</h3>
+                        <pre>
+                            <code>
+                                ¿Cuál es el mejor restaurante
+italiano cerca de mí para cenar?
+                            </code>
+                        </pre>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <p>
+                        El futuro del SEO pasa por crear contenido que responda a preguntas
+            reales de forma clara, completa y conversacional.
+                    </p>
+                </div>
+            </section>
+        </section>
+        <section class="slide" id="panda">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Google Panda (2011)</h2>
+            <p>
+                Panda fue una de las primeras grandes actualizaciones de Google orientadas
+        a mejorar la calidad de los contenidos mostrados en los resultados.
+            </p>
+            <ul>
+                <li>Penalizaba contenido duplicado.</li>
+                <li>Reducía la visibilidad de páginas de baja calidad.</li>
+                <li>Sancionaba páginas con exceso de publicidad.</li>
+                <li>Premiaba contenidos originales y útiles.</li>
+            </ul>
+            <div class="info-box">
+                <p>
+                    La principal enseñanza de Panda fue que el contenido de calidad
+            debía convertirse en el centro de cualquier estrategia SEO.
+                </p>
+            </div>
+        </section>
+        <section class="slide" id="penguin">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Google Penguin (2012)</h2>
+            <p>
+                Penguin nació para combatir las estrategias de manipulación basadas en
+        enlaces artificiales y técnicas agresivas de link building.
+            </p>
+            <ul>
+                <li>Detecta enlaces comprados.</li>
+                <li>Sanciona granjas de enlaces.</li>
+                <li>Penaliza estrategias automatizadas.</li>
+                <li>Promueve enlaces naturales y relevantes.</li>
+            </ul>
+            <p>
+                Desde Penguin la calidad de los enlaces es mucho más importante que la cantidad.
+            </p>
+        </section>
+        <section class="slide" id="hummingbird-mobilegeddon">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Hummingbird y Mobilegeddon</h2>
+            <p>
+                Estas actualizaciones marcaron un cambio de enfoque en el posicionamiento,
+        pasando de las palabras clave exactas hacia la intención de búsqueda y la experiencia móvil.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Actualización</th>
+                        <th>Objetivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Hummingbird (2013)</td>
+                        <td>Comprender mejor la intención del usuario.</td>
+                    </tr>
+                    <tr>
+                        <td>Mobilegeddon (2015)</td>
+                        <td>Priorizar sitios adaptados a móviles.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="slide" id="rankbrain">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>RankBrain e Inteligencia Artificial</h2>
+            <p>
+                En 2015 Google incorporó RankBrain, un sistema basado en inteligencia
+        artificial capaz de interpretar consultas complejas y aprender de los usuarios.
+            </p>
+            <ul>
+                <li>Interpreta el contexto de la búsqueda.</li>
+                <li>Analiza patrones de comportamiento.</li>
+                <li>Detecta la intención real del usuario.</li>
+                <li>Valora la experiencia de navegación.</li>
+            </ul>
+            <div class="info-box">
+                <p>
+                    Desde RankBrain, optimizar únicamente para palabras clave dejó de ser suficiente.
+                </p>
+            </div>
+        </section>
+        <section class="slide" id="medic-core-web-vitals">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Medic Update y Core Web Vitals</h2>
+            <p>
+                Google continúa incorporando factores relacionados con la confianza,
+        la autoridad y la experiencia de usuario.
+            </p>
+            <ul>
+                <li>
+                    <strong>Medic Update (2018):</strong>
+                    mayor exigencia en webs de salud y finanzas.
+                </li>
+                <li>
+                    <strong>Core Web Vitals (2021):</strong>
+                    velocidad, estabilidad visual e interacción.
+                </li>
+            </ul>
+            <p>
+                Estas actualizaciones demuestran que el SEO moderno incluye aspectos
+        técnicos además del contenido.
+            </p>
+        </section>
+        <section class="slide" id="ia-seo">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>SEO adaptado a la Inteligencia Artificial</h2>
+            <p>
+                Los motores de búsqueda utilizan sistemas de IA para interpretar mejor
+        el significado de las consultas y ofrecer resultados más precisos.
+            </p>
+            <ul>
+                <li>Interpretación semántica.</li>
+                <li>Detección de sinónimos.</li>
+                <li>Comprensión del contexto.</li>
+                <li>Personalización de resultados.</li>
+            </ul>
+            <p>
+                Por este motivo es necesario crear contenidos completos que respondan
+        realmente a la intención del usuario.
+            </p>
+        </section>
+        <section class="slide" id="adaptacion-ia">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Estrategias de adaptación a la IA</h2>
+            <p>
+                La optimización para motores basados en IA requiere enfoques diferentes
+        a los utilizados tradicionalmente.
+            </p>
+            <ol>
+                <li>Utilizar lenguaje natural.</li>
+                <li>Incluir preguntas frecuentes.</li>
+                <li>Trabajar campos semánticos amplios.</li>
+                <li>Mejorar la experiencia de usuario.</li>
+                <li>Crear contenido completo y bien estructurado.</li>
+            </ol>
+        </section>
+        <section class="slide" id="busqueda-voz">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>SEO para búsqueda por voz</h2>
+            <p>
+                Los asistentes virtuales han modificado la forma en que los usuarios
+        realizan búsquedas en Internet.
+            </p>
+            <p>
+                Las consultas por voz suelen ser más largas, naturales y formuladas
+        como preguntas completas.
+            </p>
+            <ul>
+                <li>¿Dónde está la farmacia más cercana?</li>
+                <li>¿Cómo optimizar una página web para SEO?</li>
+                <li>¿Cuál es el mejor portátil para programar?</li>
+            </ul>
+        </section>
+        <section class="slide" id="optimizacion-voz">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Optimización para búsqueda por voz</h2>
+            <p>
+                Para aparecer en búsquedas por voz es necesario adaptar la estructura
+        de los contenidos.
+            </p>
+            <ul>
+                <li>Utilizar long tail keywords.</li>
+                <li>Crear contenido pregunta-respuesta.</li>
+                <li>Mejorar el SEO local.</li>
+                <li>Optimizar el rendimiento móvil.</li>
+            </ul>
+            <div class="info-box">
+                <p>
+                    Muchas respuestas por voz proceden de los fragmentos destacados
+            de Google (featured snippets).
+                </p>
+            </div>
+        </section>
+        <section class="slide" id="monitorizacion">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Monitorización de cambios SEO</h2>
+            <p>
+                El seguimiento continuo permite detectar caídas de tráfico,
+        actualizaciones de algoritmos y cambios en el comportamiento de los usuarios.
+            </p>
+            <p>
+                Un profesional SEO debe revisar constantemente métricas y tendencias
+        para reaccionar rápidamente ante cualquier cambio.
+            </p>
+        </section>
+        <section class="slide" id="herramientas-seo">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Herramientas de monitorización SEO</h2>
+            <p>
+                Existen diferentes herramientas especializadas para analizar la evolución
+        del posicionamiento y detectar variaciones en los resultados de búsqueda.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Herramienta</th>
+                        <th>Utilidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Google Search Console</td>
+                        <td>Rendimiento SEO oficial.</td>
+                    </tr>
+                    <tr>
+                        <td>SEMrush Sensor</td>
+                        <td>Volatilidad del algoritmo.</td>
+                    </tr>
+                    <tr>
+                        <td>MozCast</td>
+                        <td>Detección de cambios SEO.</td>
+                    </tr>
+                    <tr>
+                        <td>Ahrefs</td>
+                        <td>Enlaces y palabras clave.</td>
+                    </tr>
+                    <tr>
+                        <td>Google Trends</td>
+                        <td>Tendencias de búsqueda.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="slide" id="google-search-console">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Google Search Console</h2>
+            <div class="two-col">
+                <div>
+                    <p>Es la herramienta oficial de Google para analizar el rendimiento SEO de un sitio web.</p>
+                    <ul>
+                        <li>Impresiones.</li>
+                        <li>Clics.</li>
+                        <li>CTR.</li>
+                        <li>Posición media.</li>
+                        <li>Errores de indexación.</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="../../assets/linkia/search-console.png" style="max-width:100%;" alt="Google Search Console">
+                </div>
+            </div>
+            <div class="info-box">
+                <p>
+                    Es una de las herramientas más importantes para cualquier profesional SEO.
+                </p>
+            </div>
+        </section>
+        <section class="slide" id="seo-etico">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Ética y buenas prácticas SEO</h2>
+            <p>
+                Posicionar una web no consiste únicamente en obtener tráfico.
+        También implica respetar las normas de los motores de búsqueda y actuar
+        de forma transparente con los usuarios.
+            </p>
+            <p>
+                Una estrategia ética es más sostenible y reduce el riesgo de penalizaciones.
+            </p>
+        </section>
+        <section class="slide" id="white-black-hat">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+            <h2>White Hat SEO vs Black Hat SEO</h2>
+            <img src="../../assets/linkia/What-Is-Black-Hat-SEO-and-White-Hat-SEO.png" style="max-width:50%;" alt="White Hat SEO vs Black Hat SEO">
+            <p>
+                Existen dos enfoques opuestos para mejorar el posicionamiento web según el cumplimiento de las normas de los buscadores.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>White Hat SEO</th>
+                        <th>Black Hat SEO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cumple las directrices de Google.</td>
+                        <td>Manipula los algoritmos mediante atajos.</td>
+                    </tr>
+                    <tr>
+                        <td>Prioriza la experiencia del usuario.</td>
+                        <td>Prioriza el engaño a los motores de búsqueda.</td>
+                    </tr>
+                    <tr>
+                        <td>Resultados sostenibles a medio/largo plazo.</td>
+                        <td>Resultados rápidos pero inestables.</td>
+                    </tr>
+                    <tr>
+                        <td>Sin riesgo de penalizaciones.</td>
+                        <td>Riesgo elevado de sanción o desindexación.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Ejemplos:</strong> contenido de calidad, optimización técnica y
+                            <em>link building</em> natural.
+                        </td>
+                        <td>
+                            <strong>Ejemplos:</strong>
+                            <em>keyword stuffing</em>,
+                            <em>cloaking</em> y compra masiva de enlaces.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="slide" id="ejemplos-black-hat">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+            <h2>Técnicas Black Hat SEO</h2>
+            <p>
+                Estas prácticas intentan manipular artificialmente los resultados de búsqueda y vulneran las políticas antispam.
+            </p>
+            <ul>
+                <li>
+                    <strong>Keyword stuffing:</strong> repetición excesiva y antinatural de palabras clave en el texto.
+                </li>
+                <li>
+                    <strong>Compra masiva de enlaces:</strong> adquisición de backlinks en granjas de enlaces o redes privadas (PBN).
+                </li>
+                <li>
+                    <strong>Cloaking:</strong> mostrar un contenido distinto a los bots de búsqueda y a los usuarios reales.
+                </li>
+                <li>
+                    <strong>Texto oculto:</strong> esconder palabras clave usando el mismo color que el fondo o fuentes de tamaño 0px.
+                </li>
+                <li>
+                    <strong>Contenido automatizado o spinning:</strong> textos generados masivamente sin aportar valor real.
+                </li>
+            </ul>
+            <!-- Ejemplos visuales en HTML -->
+            <div style="display: flex; gap: 15px; margin: 15px 0; font-size: 0.85em;">
+                <!-- Ejemplo 1: Keyword Stuffing -->
+                <div style="flex: 1; background: #f8f9fa; border-left: 4px solid #dc3545; padding: 10px; border-radius: 4px;">
+                    <strong>Ejemplo de Keyword Stuffing:</strong>
+                    <p style="margin: 5px 0 0 0; font-style: italic; color: #555;">
+                        "Si buscas
+                        <u>zapatos baratos</u>, nuestra tienda de
+                        <u>zapatos baratos</u> vende los mejores
+                        <u>zapatos baratos</u> online. Compra
+                        <u>zapatos baratos</u>
+                        aquí."
+                    </p>
+                </div>
+                <!-- Ejemplo 2: Esquema de Cloaking -->
+                <div style="flex: 1; background: #f8f9fa; border-left: 4px solid #dc3545; padding: 10px; border-radius: 4px;">
+                    <strong>Esquema de Cloaking:</strong>
+                    <div style="margin-top: 8px; text-align: center;">
+                        <div>🌐
+                            <strong>Misma URL</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-around; margin-top: 5px;">
+                            <span>🤖
+                                <strong>Googlebot</strong>
+                                <br>Ve texto optimizado
+                            </span>
+                            <span>👤
+                                <strong>Usuario</strong>
+                                <br>Ve publicidad / spam
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="warning-box">
+                <p>
+                    <strong>Atención:</strong>
+                    Estas técnicas provocan penalizaciones algorítmicas, acciones manuales e incluso la desindexación completa del sitio web.
+                </p>
+            </div>
+        </section>
+  <section class="slide" id="penalizaciones">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Penalizaciones SEO</h2>
+    <p>
+        Los motores de búsqueda castigan aquellas prácticas que incumplen sus directrices de calidad.
+    </p>
+    <div class="two-col">
+        <div>
+            <h3>Penalización manual</h3>
+            <ul>
+                <li><strong>Intervención humana:</strong> un revisor de Google detecta la infracción.</li>
+                <li><strong>Notificación en Search Console:</strong> aviso oficial indicando el motivo.</li>
+                <li><strong>Solución:</strong> corregir el fallo y pedir revisión manual.</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Penalización algorítmica</h3>
+            <ul>
+                <li><strong>Automática:</strong> aplicada por sistemas antispam (ej. SpamBrain).</li>
+                <li><strong>Detectada por el algoritmo:</strong> sin aviso previo; caída brusca de tráfico.</li>
+                <li><strong>Solución:</strong> limpiar la web y esperar al siguiente rastreo.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="slide" id="evitar-penalizaciones">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Cómo evitar penalizaciones</h2>
+    <p>
+        La mejor estrategia es cumplir siempre las buenas prácticas SEO recomendadas por Google.
+    </p>
+    <ul>
+        <li><strong>Auditorías periódicas:</strong> revisar enlaces tóxicos y errores técnicos en Search Console.</li>
+        <li><strong>Contenido original:</strong> textos propios que aporten valor real, sin plagios ni relleno automático.</li>
+        <li><strong>Enlaces de calidad:</strong> menciones naturales en medios relevantes de la temática.</li>
+        <li><strong>Buena experiencia de usuario:</strong> navegación clara y sin publicidad intrusiva.</li>
+        <li><strong>Optimización técnica correcta:</strong> buena velocidad de carga (Core Web Vitals) y seguridad HTTPS.</li>
+    </ul>
+</section>
+
+<section class="slide" id="search-essentials">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Google Search Essentials</h2>
+    <p>
+        Google publica estas directrices oficiales con los requisitos clave para posicionar páginas web:
+    </p>
+    <ol>
+        <li><strong>Crear contenido para usuarios:</strong> resolver intenciones de búsqueda reales, no escribir para bots.</li>
+        <li><strong>No manipular rankings artificialmente:</strong> respetar estrictamente las políticas antispam.</li>
+        <li><strong>Facilitar el rastreo e indexación:</strong> arquitectura limpia y uso correcto de <code>robots.txt</code> y sitemaps.</li>
+        <li><strong>Optimizar la experiencia de usuario:</strong> diseño responsive y tiempos de respuesta rápidos.</li>
+        <li><strong>Mantener contenido útil y fiable:</strong> actualizar datos obsoletos y citar fuentes verificables.</li>
+    </ol>
+</section>
+
+<section class="slide" id="transparencia">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Transparencia y honestidad en SEO</h2>
+    <p>
+        La ética profesional implica una comunicación sincera con clientes, empresas y usuarios.
+    </p>
+    <ul>
+        <li><strong>Explicar técnicas aplicadas:</strong> detallar qué acciones se realizan dentro y fuera de la web.</li>
+        <li><strong>Informar sobre riesgos y limitaciones:</strong> advertir sobre los plazos reales de maduración (medio/largo plazo).</li>
+        <li><strong>No prometer resultados imposibles:</strong> evitar garantías falsas de posiciones exactas.</li>
+        <li><strong>Presentar informes reales:</strong> medir tráfico orgánico cualificado y conversiones reales.</li>
+        <li><strong>Trabajar con expectativas realistas:</strong> adaptar la estrategia a la competencia del sector.</li>
+    </ul>
+    <div class="info-box">
+        <p>
+            <strong>Regla de oro:</strong> Nadie puede garantizar legítimamente la primera posición en Google.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="helpful-content">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Google Helpful Content System</h2>
+    <p>
+        El sistema <em>Helpful Content</em> evalúa si una página ha sido creada para ayudar al usuario o únicamente para captar clics en buscadores.
+    </p>
+    <ul>
+        <li><strong>Prioriza contenido útil y original:</strong> aporta análisis propios y perspectivas nuevas.</li>
+        <li><strong>Penaliza contenido creado solo para SEO:</strong> textos extensos de relleno sin respuestas concretas.</li>
+        <li><strong>Valora profundidad y experiencia real:</strong> demuestra conocimiento práctico del tema.</li>
+        <li><strong>Responde a la intención de búsqueda:</strong> resuelve la duda completa en una sola visita.</li>
+    </ul>
+    <div class="info-box">
+        <p>
+            La pregunta clave ya no es <em>"¿qué palabra clave debo usar?"</em>, sino <em>"¿estoy resolviendo realmente la necesidad del usuario?"</em>.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="eeat">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>E-E-A-T: el estándar de calidad</h2>
+    <p>
+        Google utiliza el marco <strong>E-E-A-T</strong> para evaluar la calidad y fiabilidad del contenido, especialmente en temáticas sensibles (salud, finanzas o legal).
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Factor</th>
+                <th>Significado y ejemplo práctico</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Experience</strong><br><em>(Experiencia)</em></td>
+                <td>Experiencia real del autor (ej. haber probado el producto o visitado el lugar).</td>
+            </tr>
+            <tr>
+                <td><strong>Expertise</strong><br><em>(Conocimiento)</em></td>
+                <td>Conocimiento especializado y dominio técnico en la materia.</td>
+            </tr>
+            <tr>
+                <td><strong>Authoritativeness</strong><br><em>(Autoridad)</em></td>
+                <td>Reconocimiento dentro del sector mediante menciones y enlaces de referencia.</td>
+            </tr>
+            <tr>
+                <td><strong>Trustworthiness</strong><br><em>(Fiabilidad)</em></td>
+                <td>Confianza, transparencia en la autoría, seguridad web y fuentes verificables.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        Actualmente Google valora cada vez más que los contenidos estén firmados por autores identificables.
+    </p>
+</section>
+
+<section class="slide" id="seo-ia-generativa">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>SEO en la era de la IA generativa</h2>
+    <p>
+        La aparición de asistentes como ChatGPT, Gemini, Copilot o Perplexity (y los <em>AI Overviews</em> de Google) ha transformado la búsqueda de información.
+    </p>
+    <ul>
+        <li><strong>Los usuarios obtienen respuestas directas:</strong> resúmenes sintetizados sin navegar por múltiples enlaces.</li>
+        <li><strong>Disminuye el clic en búsquedas básicas:</strong> consultas simples se resuelven en la propia interfaz.</li>
+        <li><strong>Aumenta la importancia de ser citado:</strong> el objetivo es aparecer como fuente de referencia en la respuesta.</li>
+        <li><strong>Se potencia el contenido estructurado:</strong> datos claros, encabezados lógicos y autoridad de marca.</li>
+    </ul>
+    <div class="info-box">
+        <p>
+            El SEO moderno debe facilitar que los motores de IA puedan comprender, verificar y citar nuestro contenido.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="geo-aeo">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>GEO y AEO: nuevas tendencias</h2>
+    <p>
+        Han surgido nuevas disciplinas enfocadas en optimizar la visibilidad dentro de los motores de respuesta basados en IA.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Término</th>
+                <th>Significado y objetivo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>GEO</strong><br><em>(Generative Engine Optimization)</em></td>
+                <td>Optimizar contenidos y autoridad de marca para ser citado en respuestas generadas por IA (ChatGPT, Gemini, AI Overviews).</td>
+            </tr>
+            <tr>
+                <td><strong>AEO</strong><br><em>(Answer Engine Optimization)</em></td>
+                <td>Estructurar información (preguntas frecuentes, datos claros, Schema) para responder directamente en fragmentos destacados y asistentes de voz.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        Ambas disciplinas complementan al SEO tradicional para adaptarse a entornos conversacionales.
+    </p>
+</section>
+
+     <section class="slide" id="zero-click-search">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Zero Click Search</h2>
+    <p>
+        Cada vez más búsquedas obtienen respuesta directamente en la página de resultados de Google sin necesidad de visitar ninguna web externa.
+    </p>
+    <ul>
+        <li><strong>Featured Snippets:</strong> fragmentos destacados con respuestas rápidas en la posición cero.</li>
+        <li><strong>Paneles de conocimiento:</strong> fichas informativas sobre marcas, personas o entidades.</li>
+        <li><strong>Resultados enriquecidos:</strong> reseñas, horarios, precios o mapas locales interactivos.</li>
+        <li><strong>AI Overviews:</strong> resúmenes generados por inteligencia artificial en la parte superior.</li>
+    </ul>
+    <div class="warning-box">
+        <p>
+            <strong>Cambio de paradigma:</strong> Hoy en día una página puede ganar visibilidad, reconocimiento de marca y autoridad aunque el usuario no llegue a hacer clic.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="schema-markup">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Schema.org y datos estructurados</h2>
+    <p>
+        Los datos estructurados (implementados habitualmente en formato <strong>JSON-LD</strong>) ayudan a los buscadores y sistemas de IA a comprender las entidades y el contexto de una página.
+    </p>
+    <pre><code class="language-json">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Guía completa de SEO",
+  "author": { "@type": "Person", "name": "Nombre del Autor" }
+}
+&lt;/script&gt;</code></pre>
+    <ul>
+        <li><strong>Mejor comprensión semántica:</strong> identifica claramente productos, eventos, recetas o autores.</li>
+        <li><strong>Resultados enriquecidos (Rich Snippets):</strong> muestra estrellas de valoración, precios o disponibilidad.</li>
+        <li><strong>FAQs y datos clave destacados:</strong> facilita la extracción directa de preguntas y respuestas.</li>
+        <li><strong>Mayor visibilidad en buscadores e IA:</strong> alimenta los grafos de conocimiento y motores generativos.</li>
+    </ul>
+</section>
+
+<section class="slide" id="core-web-vitals-actual">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Core Web Vitals actuales</h2>
+    <p>
+        Google utiliza estas métricas reales de experiencia de usuario (datos de campo) para evaluar el rendimiento técnico de una página web.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Métrica</th>
+                <th>Qué mide</th>
+                <th>Valor óptimo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>LCP</strong> <em>(Largest Contentful Paint)</em></td>
+                <td>Velocidad de carga del elemento principal visible.</td>
+                <td>&le; 2,5 segundos</td>
+            </tr>
+            <tr>
+                <td><strong>CLS</strong> <em>(Cumulative Layout Shift)</em></td>
+                <td>Estabilidad visual (evita saltos inesperados al cargar).</td>
+                <td>&le; 0,1</td>
+            </tr>
+            <tr>
+                <td><strong>INP</strong> <em>(Interaction to Next Paint)</em></td>
+                <td>Capacidad de respuesta global ante clics o pulsaciones.</td>
+                <td>&le; 200 ms</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="info-box">
+        <p>
+            <strong>Actualización clave:</strong> INP sustituyó oficialmente a FID como métrica de interactividad para medir toda la experiencia de respuesta en la página, no solo el primer clic.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="contenido-generado-ia">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Contenido generado por IA</h2>
+    <p>
+        Existe el mito de que Google penaliza automáticamente cualquier texto creado con inteligencia artificial.
+    </p>
+    <p>
+        En realidad, Google evalúa la <strong>calidad y utilidad del contenido</strong>, independientemente de la herramienta utilizada para producirlo.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Contenido aceptado (White Hat)</th>
+                <th>Contenido penalizable (Spam)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Útil, original y revisado por humanos.</td>
+                <td>Generado masivamente de forma automática sin valor.</td>
+            </tr>
+            <tr>
+                <td>Aporta experiencia real y enfoque propio.</td>
+                <td>Contenido repetitivo o simple parafraseo (<em>spinning</em>).</td>
+            </tr>
+            <tr>
+                <td>Información contrastada y fuentes fiables.</td>
+                <td>Datos inventados (alucinaciones) o engañosos.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="herramientas-seo-actuales">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>Herramientas SEO actuales</h2>
+    <p>
+        El ecosistema SEO combina plataformas clásicas de analítica y rastreo con asistentes de inteligencia artificial para investigación y síntesis.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Herramienta</th>
+                <th>Categoría y uso principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Google Search Console</strong></td>
+                <td>Monitorización oficial de indexación, clics, impresiones y Core Web Vitals.</td>
+            </tr>
+            <tr>
+                <td><strong>Ahrefs</strong></td>
+                <td>Análisis profundo de perfil de backlinks y autoridad de competidores.</td>
+            </tr>
+            <tr>
+                <td><strong>Semrush</strong></td>
+                <td>Suite integral: estudio de palabras clave, auditoría y seguimiento de posiciones.</td>
+            </tr>
+            <tr>
+                <td><strong>Screaming Frog</strong></td>
+                <td>Rastreador técnico (<em>crawler</em>) para detectar errores 404, redirecciones y metadatos.</td>
+            </tr>
+            <tr>
+                <td><strong>Google Trends</strong></td>
+                <td>Detección de estacionalidad y tendencias de búsqueda en tiempo real.</td>
+            </tr>
+            <tr>
+                <td><strong>ChatGPT / Gemini</strong></td>
+                <td>Apoyo en arquitectura de contenidos, esquemas, expresiones regulares y análisis.</td>
+            </tr>
+            <tr>
+                <td><strong>Perplexity</strong></td>
+                <td>Motor de respuesta con citas verificables para investigación y análisis de fuentes.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="seo-conversacional">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="Logo Linkia">
+    <h2>SEO conversacional</h2>
+    <p>
+        Las consultas son cada vez más largas, específicas y naturales impulsadas por la búsqueda por voz y los asistentes conversacionales de IA.
+    </p>
+    <div class="two-col">
+        <div>
+            <h3>Antes (Palabras clave sueltas)</h3>
+            <pre><code>restaurante italiano madrid</code></pre>
+            <p style="font-size: 0.9em; color: #555;">Búsquedas telegráficas centradas en coincidencia exacta.</p>
+        </div>
+        <div>
+            <h3>Ahora (Lenguaje natural e intención)</h3>
+            <pre><code>¿Cuál es el mejor restaurante italiano cerca de mí para cenar hoy con terraza?</code></pre>
+            <p style="font-size: 0.9em; color: #555;">Consultas complejas con contexto, ubicación y necesidad concreta.</p>
+        </div>
+    </div>
+    <div class="info-box">
+        <p>
+            <strong>Clave estratégica:</strong> El SEO actual pasa por estructurar el contenido con encabezados en forma de pregunta y respuestas directas, claras y completas.
+        </p>
+    </div>
+</section>
+
+        <section class="slide" id="resumen">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>¿Qué has aprendido?</h2>
+            <ul>
+                <li>La importancia de seguir las actualizaciones de Google.</li>
+                <li>El impacto de Panda, Penguin, RankBrain y Core Web Vitals.</li>
+                <li>La influencia de la IA en el posicionamiento.</li>
+                <li>Cómo optimizar contenidos para búsqueda por voz.</li>
+                <li>El uso de herramientas de monitorización SEO.</li>
+                <li>La diferencia entre White Hat y Black Hat SEO.</li>
+                <li>Cómo evitar penalizaciones.</li>
+                <li>La relevancia de la ética y la transparencia profesional.</li>
+                <li>El papel de EEAT y el contenido útil en la actualidad.</li>
+                <li>La adaptación a nuevas tendencias como GEO, AEO y SEO conversacional.</li>
+            </ul>
+        </section>
+        <section class="slide" id="glosario">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+            <h2>Glosario esencial</h2>
+            <ul>
+                <li>
+                    <strong>Panda:</strong>
+                    actualización centrada en la calidad del contenido.
+                </li>
+                <li>
+                    <strong>Penguin:</strong>
+                    actualización enfocada a enlaces artificiales.
+                </li>
+                <li>
+                    <strong>RankBrain:</strong>
+                    sistema basado en inteligencia artificial.
+                </li>
+                <li>
+                    <strong>Core Update:</strong>
+                    actualización importante del algoritmo.
+                </li>
+                <li>
+                    <strong>Core Web Vitals:</strong>
+                    métricas de experiencia de usuario.
+                </li>
+                <li>
+                    <strong>White Hat SEO:</strong>
+                    prácticas éticas y sostenibles.
+                </li>
+                <li>
+                    <strong>Black Hat SEO:</strong>
+                    técnicas manipulativas y sancionables.
+                </li>
+                <li>
+                    <strong>Keyword Stuffing:</strong>
+                    uso excesivo de palabras clave.
+                </li>
+                <li>
+                    <strong>Cloaking:</strong>
+                    mostrar contenido diferente al usuario y al buscador.
+                </li>
+                <li>
+                    <strong>Search Essentials:</strong>
+                    directrices oficiales de Google.
+                </li>
+                <li>
+                    <strong>EEAT:</strong>
+                    experiencia, conocimiento, autoridad y confianza.
+                </li>
+                <li>
+                    <strong>GEO:</strong>
+                    optimización para motores generativos.
+                </li>
+                <li>
+                    <strong>AEO:</strong>
+                    optimización para motores de respuesta.
+                </li>
+            </ul>
+        </section>
+    </div>
+    <div class="footer">
+        <div class="bar">
+            <small>UT4 · Seguimiento de tendencias y buenas prácticas en SEO · LinkiaFP</small>
+            <small>© Vicente Català Ruiz · 2026</small>
+        </div>
+    </div>
+</body>
+</html>

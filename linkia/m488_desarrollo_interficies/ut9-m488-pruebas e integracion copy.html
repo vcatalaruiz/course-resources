@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UT9 · Pruebas y evaluación de interfaces · LinkiaFP</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+
+    <link rel="stylesheet" href="../style.css" />
+    <script defer src="../script.js"></script>
+</head>
+
+<body>
+    <div class="deck">
+        <!-- PORTADA -->
+        <section class="slide cover" id="slide-1">
+            <div style="max-width: 60%;">
+                <div>
+                    <img src="../../assets/linkia/logo_linkia_white.png"
+                        style="max-width: 50%;" alt="LinkiaFP" />
+                </div>
+                <div class="title">UT9 · Pruebas y evaluación de interfaces · LinkiaFP</div>
+                <div class="subtitle">Vicente Català Ruiz · Profesor del Área de Informática</div>
+            </div>
+            <div class="logo-first-page">
+                <img src="../../assets/linkia/logo_linkia_ppt.png"
+                    style="max-width: 90%;" alt="Desarrollo de interfaces" />
+            </div>
+        </section>
+
+        <!-- 1. ESTRATEGIA -->
+        <section class="slide" id="estrategia-pruebas">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>1. Diseño de la estrategia de pruebas</h2>
+            <p>
+                Una estrategia de pruebas define cómo se comprobará que una interfaz cumple los requisitos funcionales,
+                es segura, funciona con cargas reales y ofrece una experiencia satisfactoria. Debe ser planificada antes
+                de comenzar la ejecución.
+            </p>
+            <ul>
+                <li><strong>Alcance:</strong> componentes, navegadores y dispositivos que se van a probar.</li>
+                <li><strong>Objetivos:</strong> defectos que se quieren evitar y criterios de aceptación.</li>
+                <li><strong>Recursos:</strong> personas, datos, herramientas y entorno de pruebas.</li>
+                <li><strong>Evidencias:</strong> resultados observados, capturas, registros y incidencias.</li>
+            </ul>
+            <div class="diagram">
+                <img src="../../assets/linkia/pruebas y depuracion.webp"
+                    style="max-width: 55%;" alt="Proceso de pruebas y depuración" />
+            </div>
+        </section>
+
+        <!-- 1.1 TIPOS -->
+        <section class="slide" id="tipos-pruebas">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>1.1 Tipos de pruebas</h2>
+
+            <h3>Pruebas funcionales</h3>
+            <p>
+                Comprueban que las acciones disponibles producen el resultado definido por los requisitos.
+            </p>
+            <ul>
+                <li>Un botón “Enviar” muestra confirmación al introducir datos válidos.</li>
+                <li>Una búsqueda sin resultados presenta el mensaje correspondiente.</li>
+                <li>El menú permite navegar a todas las páginas previstas.</li>
+            </ul>
+
+            <h3>Pruebas de estrés y carga</h3>
+            <p>
+                Valoran el comportamiento ante muchos usuarios, grandes volúmenes de datos o recursos limitados.
+            </p>
+            <ul>
+                <li>Simular 500 usuarios conectándose a la vez.</li>
+                <li>Cargar una tabla con 10 000 registros y medir el tiempo de respuesta.</li>
+                <li>Interrumpir la conexión durante el envío de un formulario.</li>
+            </ul>
+
+            <h3>Pruebas de seguridad</h3>
+            <ul>
+                <li>Intentar entrar en una zona reservada sin iniciar sesión.</li>
+                <li>Introducir <code>&lt;script&gt;</code> en un campo visible para detectar XSS.</li>
+                <li>Modificar parámetros de una petición para comprobar controles de autorización.</li>
+            </ul>
+        </section>
+
+        <!-- EJEMPLO CASO DE PRUEBA -->
+        <section class="slide" id="caso-prueba">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>1.2 Caso de prueba: estructura</h2>
+            <p>
+                Un caso de prueba describe una situación concreta y permite repetirla obteniendo un resultado comparable.
+                Debe diferenciar claramente el resultado esperado del resultado real.
+            </p>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>TC-FRM-03</th>
+                </tr>
+                <tr>
+                    <th>Objetivo</th>
+                    <td>Validar el formato del correo electrónico.</td>
+                </tr>
+                <tr>
+                    <th>Precondición</th>
+                    <td>La página contiene el formulario de registro.</td>
+                </tr>
+                <tr>
+                    <th>Datos de entrada</th>
+                    <td>Nombre: Ana / Correo: ana@ / Contraseña: Abc123!</td>
+                </tr>
+                <tr>
+                    <th>Pasos</th>
+                    <td>1. Abrir el formulario. 2. Completar los datos. 3. Pulsar “Registrarse”.</td>
+                </tr>
+                <tr>
+                    <th>Resultado esperado</th>
+                    <td>Se muestra “Correo electrónico no válido” junto al campo de correo.</td>
+                </tr>
+                <tr>
+                    <th>Resultado real</th>
+                    <td>El formulario permanece abierto y aparece el mensaje junto al campo.</td>
+                </tr>
+                <tr>
+                    <th>Estado</th>
+                    <td>Superada</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- PLANIFICACION -->
+        <section class="slide" id="plan-pruebas">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>1.3 Planificación y documentación</h2>
+            <p>
+                Los documentos de pruebas permiten coordinar el trabajo y conservar evidencia del proceso.
+                No contienen solo pruebas técnicas: también fijan responsabilidades y criterios de aceptación.
+            </p>
+            <ul>
+                <li><strong>Plan de pruebas:</strong> alcance, estrategia, herramientas, entorno y planificación.</li>
+                <li><strong>Casos de prueba:</strong> identificador, datos, pasos, resultado esperado y estado.</li>
+                <li><strong>Registro de incidencias:</strong> descripción, gravedad, prioridad y solución.</li>
+                <li><strong>Informe de pruebas:</strong> resumen, métricas, riesgos y conclusiones.</li>
+            </ul>
+            <div class="info-box">
+                <strong>Ejemplo de gravedad:</strong>
+                <ul>
+                    <li><strong>Crítica:</strong> impide iniciar sesión o enviar datos.</li>
+                    <li><strong>Alta:</strong> impide completar una tarea principal.</li>
+                    <li><strong>Media:</strong> existe una solución alternativa posible.</li>
+                    <li><strong>Baja:</strong> afecta a estética o formato sin impedir el uso.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- EJECUCIÓN -->
+        <section class="slide" id="ejecucion-pruebas">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>2. Ejecución de pruebas</h2>
+            <p>
+                Ejecutar una prueba significa reproducir sus pasos en un entorno controlado y comparar el comportamiento
+                observado con el resultado esperado. Los resultados deben registrarse incluso cuando son satisfactorios.
+            </p>
+            <div class="diagram">
+                <img src="../../assets/linkia/validar.jpg"
+                    style="max-width: 42%;" alt="Validación de resultados" />
+            </div>
+            <h3>Estados habituales</h3>
+            <ul>
+                <li><strong>Superada:</strong> el resultado real coincide con el esperado.</li>
+                <li><strong>Fallida:</strong> existe una diferencia reproducible.</li>
+                <li><strong>Bloqueada:</strong> no puede ejecutarse por dependencia o entorno.</li>
+                <li><strong>No ejecutada:</strong> queda fuera del alcance de la sesión actual.</li>
+            </ul>
+        </section>
+
+        <!-- INTEGRACIÓN Y REGRESIÓN -->
+        <section class="slide" id="integracion-regresion">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>2.1 Integración y regresión</h2>
+
+            <h3>Pruebas de integración</h3>
+            <p>
+                Verifican que varios componentes intercambian datos correctamente. Son especialmente útiles entre
+                formularios, JavaScript, APIs y bases de datos.
+            </p>
+            <pre><code class="language-html">&lt;form id="pedido"&gt;
+    &lt;input name="cantidad" type="number" value="2"&gt;
+    &lt;button type="submit"&gt;Guardar pedido&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p>
+                <strong>Comprobación:</strong> al enviar el formulario, la petición incluye <code>cantidad=2</code>,
+                el servidor responde con éxito y la interfaz muestra el pedido almacenado.
+            </p>
+
+            <h3>Pruebas de regresión</h3>
+            <p>
+                Se repiten pruebas anteriores después de corregir un error o modificar el código para asegurarse de que
+                no se ha roto ninguna funcionalidad.
+            </p>
+        </section>
+
+        <!-- AUTOMATIZACIÓN -->
+        <section class="slide" id="automatizacion-pruebas">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>2.1.1 Automatización y tipos de fallo</h2>
+            <p>
+                Las pruebas automatizadas pueden ejecutarse varias veces sin intervención manual. Son adecuadas para
+                rutas conocidas, validaciones y pruebas de regresión.
+            </p>
+            <pre><code class="language-javascript">// Ejemplo conceptual con una API de pruebas de navegador
+await page.getByLabel('Correo').fill('ana@correo.com');
+await page.getByRole('button', { name: 'Enviar' }).click();
+await expect(page.getByText('Mensaje enviado')).toBeVisible();</code></pre>
+            <ul>
+                <li><strong>Fallo verdadero:</strong> el producto no cumple el requisito.</li>
+                <li><strong>Falso positivo:</strong> la prueba falla por un selector o dato incorrecto.</li>
+                <li><strong>Fallo por entorno:</strong> falta una dependencia o el navegador no está disponible.</li>
+                <li><strong>Prueba frágil:</strong> falla aunque el comportamiento siga siendo correcto.</li>
+            </ul>
+        </section>
+
+        <!-- VOLUMEN -->
+        <section class="slide" id="rendimiento-recursos">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>2.2 Pruebas de volumen y consumo de recursos</h2>
+            <p>
+                Estas pruebas observan el rendimiento real de la interfaz bajo una carga determinada.
+            </p>
+            <ul>
+                <li><strong>Volumen:</strong> 50, 500 y 5 000 registros en una tabla.</li>
+                <li><strong>Carga:</strong> 10, 100 y 500 solicitudes simultáneas.</li>
+                <li><strong>Tiempo de respuesta:</strong> cuánto tarda en mostrarse el resultado.</li>
+                <li><strong>Memoria y CPU:</strong> si el uso crece de forma anómala.</li>
+            </ul>
+            <div class="info-box">
+                <strong>Herramientas y evidencias:</strong>
+                <ul>
+                    <li><strong>Lighthouse:</strong> rendimiento, accesibilidad y mejores prácticas.</li>
+                    <li><strong>Herramientas de desarrollo:</strong> pestaña Network y Performance.</li>
+                    <li><strong>Monitor del sistema:</strong> memoria, CPU y procesos.</li>
+                    <li><strong>Registro:</strong> cantidad de datos, tiempo y resultado observados.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- USABILIDAD -->
+        <section class="slide" id="usabilidad">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>3. Evaluación de la experiencia de usuario</h2>
+            <p>
+                Según la norma ISO 9241-11, la usabilidad es el grado en que usuarios específicos pueden conseguir
+                objetivos con <strong>efectividad</strong>, <strong>eficiencia</strong> y <strong>satisfacción</strong>
+                en un contexto determinado.
+            </p>
+            <div class="diagram">
+                <img src="../../assets/ISO 9241-11.png"
+                    style="max-width: 40%;" alt="Dimensiones de la usabilidad" />
+            </div>
+            <ul>
+                <li><strong>Efectividad:</strong> el usuario consigue completar la tarea.</li>
+                <li><strong>Eficiencia:</strong> emplea poco tiempo y esfuerzo.</li>
+                <li><strong>Satisfacción:</strong> percibe la interacción como clara y cómoda.</li>
+            </ul>
+        </section>
+
+        <!-- MÉTODOS UX -->
+        <section class="slide" id="metodos-usabilidad">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>3.1 Métodos de prueba de usabilidad</h2>
+
+            <h3>Prueba con usuarios</h3>
+            <p>
+                Personas representativas intentan realizar tareas mientras se observan sus acciones, dudas y errores.
+            </p>
+            <div class="info-box">
+                <strong>Tarea:</strong> localizar una entrada, seleccionar una fecha y reservarla.
+                Se mide si termina la tarea, cuánto tarda y qué elementos debe buscar.
+            </div>
+
+            <h3>Recorrido cognitivo</h3>
+            <p>
+                El evaluador analiza si el usuario puede prever qué acción realizar a partir de las etiquetas y opciones.
+            </p>
+
+            <h3>Inspección heurística</h3>
+            <p>
+                Revisores expertos aplican principios como visibilidad del estado, lenguaje claro, prevención de errores,
+                consistencia y ayuda.
+            </p>
+        </section>
+
+        <!-- FICHA UX -->
+        <section class="slide" id="registro-usabilidad">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>3.2 Registro de resultados y mejora</h2>
+            <p>
+                Los resultados de usabilidad deben relacionar observaciones con propuestas concretas.
+            </p>
+            <table>
+                <tr>
+                    <th>Tarea</th>
+                    <th>Completada</th>
+                    <th>Tiempo</th>
+                    <th>Errores</th>
+                    <th>Satisfacción</th>
+                </tr>
+                <tr>
+                    <td>Enviar formulario de contacto</td>
+                    <td>Sí</td>
+                    <td>55 s</td>
+                    <td>1: botón poco visible</td>
+                    <td>4/5</td>
+                </tr>
+                <tr>
+                    <td>Editar el perfil</td>
+                    <td>No</td>
+                    <td>120 s</td>
+                    <td>2: no encontraba “Guardar”</td>
+                    <td>2/5</td>
+                </tr>
+            </table>
+            <div class="info-box">
+                <strong>Propuestas de mejora:</strong>
+                <ul>
+                    <li>Aumentar el contraste y tamaño del botón principal.</li>
+                    <li>Colocar “Guardar cambios” siempre visible al final del formulario.</li>
+                    <li>Mostrar mensajes junto al campo que contiene el error.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TUTORIAL HTML -->
+        <section class="slide" id="tutorial-plan">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>Tutorial práctico: plan de pruebas para un formulario HTML</h2>
+
+            <h3>Paso 1: Crear el formulario</h3>
+            <pre><code class="language-html">&lt;form id="contacto" novalidate&gt;
+    &lt;label for="nombre"&gt;Nombre&lt;/label&gt;
+    &lt;input id="nombre" name="nombre" required&gt;
+
+    &lt;label for="correo"&gt;Correo&lt;/label&gt;
+    &lt;input id="correo" name="correo" type="email" required&gt;
+
+    &lt;label for="mensaje"&gt;Mensaje&lt;/label&gt;
+    &lt;textarea id="mensaje" name="mensaje" required&gt;&lt;/textarea&gt;
+
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+    &lt;p id="estado" role="status" aria-live="polite"&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+        </section>
+
+        <!-- VALIDACIÓN JS -->
+        <section class="slide" id="tutorial-validacion">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h3>Paso 2: Validar con JavaScript</h3>
+            <pre><code class="language-javascript">const formulario = document.querySelector('#contacto');
+const estado = document.querySelector('#estado');
+
+formulario.addEventListener('submit', (evento) =&gt; {
+    evento.preventDefault();
+
+    const datos = new FormData(formulario);
+    const nombre = datos.get('nombre').trim();
+    const correo = datos.get('correo').trim();
+    const mensaje = datos.get('mensaje').trim();
+
+    if (!nombre || !correo || !mensaje) {
+        estado.textContent = 'Todos los campos son obligatorios.';
+        return;
+    }
+
+    const expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!expresionCorreo.test(correo)) {
+        estado.textContent = 'Correo electrónico no válido.';
+        return;
+    }
+
+    if (mensaje.length &gt; 500) {
+        estado.textContent = 'El mensaje supera los 500 caracteres.';
+        return;
+    }
+
+    estado.textContent = 'Mensaje enviado correctamente.';
+});</code></pre>
+        </section>
+
+        <!-- CASOS PRÁCTICOS -->
+        <section class="slide" id="casos-formulario">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h3>Paso 3: Definir casos de prueba adicionales</h3>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Tipo</th>
+                    <th>Entrada</th>
+                    <th>Resultado esperado</th>
+                </tr>
+                <tr>
+                    <td>TC-01</td>
+                    <td>Campos vacíos</td>
+                    <td>Nombre, correo y mensaje vacíos</td>
+                    <td>Mensaje de obligatoriedad</td>
+                </tr>
+                <tr>
+                    <td>TC-02</td>
+                    <td>Correo negativo</td>
+                    <td><code>anaemail.com</code></td>
+                    <td>Correo no válido</td>
+                </tr>
+                <tr>
+                    <td>TC-03</td>
+                    <td>Límite superior</td>
+                    <td>500 caracteres</td>
+                    <td>El mensaje se acepta</td>
+                </tr>
+                <tr>
+                    <td>TC-04</td>
+                    <td>Fuera de límite</td>
+                    <td>501 caracteres</td>
+                    <td>Se rechaza por longitud</td>
+                </tr>
+                <tr>
+                    <td>TC-05</td>
+                    <td>Envío válido</td>
+                    <td>Datos completos y válidos</td>
+                    <td>Confirmación de envío</td>
+                </tr>
+                <tr>
+                    <td>TC-06</td>
+                    <td>Reenvío</td>
+                    <td>Pulsar dos veces sin recargar</td>
+                    <td>No se crea un envío duplicado</td>
+                </tr>
+                <tr>
+                    <td>TC-07</td>
+                    <td>Accesibilidad</td>
+                    <td>Navegación solo con teclado</td>
+                    <td>Todos los campos y el botón son alcanzables</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- EJECUCIÓN PRÁCTICA -->
+        <section class="slide" id="ejecutar-y-documentar">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h3>Paso 4: Ejecutar y documentar</h3>
+            <p>
+                Cada caso debe registrarse con su resultado real y su estado. Las capturas o vídeos son útiles cuando
+                el fallo es visual o depende de una interacción.
+            </p>
+            <table>
+                <tr>
+                    <th>Campo</th>
+                    <th>Valor</th>
+                </tr>
+                <tr>
+                    <th>ID</th>
+                    <td>TC-02</td>
+                </tr>
+                <tr>
+                    <th>Datos</th>
+                    <td>Correo: anaemail.com</td>
+                </tr>
+                <tr>
+                    <th>Resultado esperado</th>
+                    <td>“Correo electrónico no válido.”</td>
+                </tr>
+                <tr>
+                    <th>Resultado observado</th>
+                    <td>El mensaje aparece junto al campo después de pulsar Enviar.</td>
+                </tr>
+                <tr>
+                    <th>Estado</th>
+                    <td>Superada</td>
+                </tr>
+            </table>
+            <div class="info-box">
+                <strong>Si el resultado observado no coincide:</strong> describe el comportamiento, añade una captura,
+                indica el entorno y abre una incidencia con una gravedad adecuada.
+            </div>
+        </section>
+
+        <!-- CONCLUSIÓN -->
+        <section class="slide" id="conclusion-informe">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h2>Paso 5: Conclusión e informe final</h2>
+
+            <h3>5.1 Resultados globales</h3>
+            <ul>
+                <li>Total de pruebas ejecutadas.</li>
+                <li>Número y porcentaje de pruebas superadas.</li>
+                <li>Número de pruebas fallidas, bloqueadas y no ejecutadas.</li>
+                <li>Incidencias abiertas y pendientes de corrección.</li>
+            </ul>
+
+            <h3>5.2 Incidencias detectadas</h3>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Incidencia</th>
+                    <th>Impacto</th>
+                    <th>Estado</th>
+                </tr>
+                <tr>
+                    <td>INC-01</td>
+                    <td>El botón no se distingue con suficiente contraste.</td>
+                    <td>Medio</td>
+                    <td>En análisis</td>
+                </tr>
+                <tr>
+                    <td>INC-02</td>
+                    <td>El mensaje de error no se anuncia al usar lector de pantalla.</td>
+                    <td>Alto</td>
+                    <td>Pendiente</td>
+                </tr>
+            </table>
+            <p>
+                Si no se ha encontrado ningún problema, se debe indicarlo explícitamente:
+                <strong>“No se han detectado incidencias durante la ejecución de las pruebas.”</strong>
+            </p>
+        </section>
+
+        <!-- MEJORAS -->
+        <section class="slide" id="propuestas-mejora">
+            <img src="../../assets/linkia/logo_linkia_black.png"
+                style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP" />
+
+            <h3>5.3 Propuestas de mejora</h3>
+            <ul>
+                <li>Usar expresiones regulares estrictas y accesibles para validar el correo.</li>
+                <li>Mostrar mensajes junto al campo y no solo al final del formulario.</li>
+                <li>Usar atributos <code>aria-invalid</code> y <code>aria-describedby</code>.</li>
+                <li>Evitar que el botón pueda pulsarse varias veces antes de completar el envío.</li>
+                <li>Desactivar temporalmente el envío y mostrar un indicador de progreso.</li>
+                <li>Repetir las validaciones en el servidor.</li>
+                <li>Automatizar los casos básicos para evitar regresiones.</li>
+                <li>Incluir pruebas con teclado, zoom y dispositivos móviles.</li>
+            </ul>
+            <div class="info-box">
+                <strong>Ejemplo de conclusión:</strong>
+                Se ejecutaron 7 casos de prueba. Seis fueron superados y uno quedó pendiente por un problema de
+                contraste. El formulario es funcional, pero debe corregirse antes de la versión final la incidencia
+                relacionada con accesibilidad.
+            </div>
+        </section>
+
+        <footer>
+            <p>© Vicente Català Ruiz 2025-26. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+</body>
+
+</html>

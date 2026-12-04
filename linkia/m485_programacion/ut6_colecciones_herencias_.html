@@ -8,10 +8,9 @@
     <title>UT6 · Tipos de datos compuestos y colecciones · LinkiaFP</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
+    <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
     <link href="../style.css" rel="stylesheet">
-    <script defer="" src="../script.js"></script>
-    </link>
+    <script defer src="../script.js"></script>
 </head>
 
 <body>
@@ -20,30 +19,29 @@
         <section class="slide cover" id="slide-1">
             <div style="max-width: 60%;">
                 <div>
-                    <img alt="" src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" />
+                    <img alt="LinkiaFP" src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" />
                 </div>
                 <div class="title">UT6 · Tipos de datos compuestos y colecciones · LinkiaFP</div>
-                <div class="subtitle">Vicente Català Ruiz · Profesor del Área de Informática</div>
+                <div class="subtitle">Programación · RA6</div>
             </div>
             <div class="logo-first-page">
-                <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" />
+                <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
             </div>
         </section>
-        <!-- ============================= -->
-        <!-- 1. ARRAYS Y SU MANIPULACIÓN  -->
-        <!-- ============================= -->
+       
 
         <section class="slide" id="arrays-definicion">
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
 
             <h2>1. Arrays y su manipulación</h2>
+            <h3>1.1 Definición y características</h3>
             <p>
                 Un array es una estructura de datos fija que almacena valores del mismo tipo en posiciones consecutivas
                 indexadas. Su tamaño no puede cambiar tras la creación y permite acceso rápido mediante índices.
             </p>
 
             <div class="diagram">
-                <img src="../../assets/linkia/2022_05_Arrays-in-Java-1.jpg" style="max-width: 60%;" alt="depurator_python">
+                <img src="../../assets/linkia/2022_05_Arrays-in-Java-1.jpg" style="max-width: 60%;" alt="Representación de un array en Java con sus índices">
             </div>
         </section>
 
@@ -55,11 +53,16 @@
                 Para usar un array hay que declararlo, reservar memoria e inicializar sus valores. Puede contener tipos
                 primitivos u objetos.
             </p>
-            <pre class="language-java"><code>// Declaración
+            <pre class="language-java"><code>// Declarar y reservar espacio
 int[] edades = new int[3];
 
-// Inicialización directa
-int[] edades = {21, 30, 25};</code></pre>
+// Asignar valores
+edades[0] = 21;
+edades[1] = 30;
+edades[2] = 25;
+
+// Alternativa: declaración e inicialización directa
+int[] edadesIniciales = {21, 30, 25};</code></pre>
         </section>
 
         <section class="slide" id="arrays-acceso">
@@ -69,10 +72,12 @@ int[] edades = {21, 30, 25};</code></pre>
             <p>
                 El acceso se realiza mediante índices comenzando en 0. Intentar acceder fuera del rango provoca error.
             </p>
-            <pre class="language-java"><code>//Acceso al primer elemento
-System.out.println(edades[0]);
-//Modificación del segundo elemento
-edades[1] = 31;</code></pre>
+            <pre class="language-java"><code>int[] edades = {21, 30, 25};
+
+System.out.println(edades[0]); // 21: el primer índice es 0
+edades[1] = 31;                // Modifica el segundo elemento
+
+// edades[3] provoca ArrayIndexOutOfBoundsException</code></pre>
         </section>
 
         <section class="slide" id="arrays-recorrido">
@@ -82,12 +87,14 @@ edades[1] = 31;</code></pre>
             <p>
                 Los arrays pueden recorrerse con bucles tradicionales o estructuras for-each que simplifican la lectura.
             </p>
-            <pre class="language-java"><code>
-//Recorrido con for tradicional
+            <pre class="language-java"><code>int[] edades = {21, 30, 25};
+
+// El for tradicional permite consultar el índice
 for (int i = 0; i < edades.length; i++) {
-    System.out.println(edades[i]);
+    System.out.println("Índice " + i + ": " + edades[i]);
 }
-//Recorrido con for-each
+
+// El for-each es más directo si solo se leen los valores
 for (int edad : edades) {
     System.out.println(edad);
 }</code></pre>
@@ -100,15 +107,23 @@ for (int edad : edades) {
             <p>
                 Son arrays de arrays. El más común es el bidimensional, usado para representar tablas o matrices. Un ejemplo es un array de notas de estudiantes en diferentes asignaturas.
             </p>
-            <pre class="language-java"><code>int[][] notas = [
-    [5, 6, 7],// Notas de estudiante 1 en asignaturas A, B, C
-    [8, 9, 10]// Notas de estudiante 2 en asignaturas A, B, C
-]</code></pre>
-                <p>Para acceder a los elementos de un array multidimensional, se utilizan dos índices: uno para la fila y otro para la columna.</p>
-            <pre class="language-java"><code>// Acceso a la nota del estudiante 1 en la asignatura B
+            <pre class="language-java"><code>int[][] notas = {
+    {5, 6, 7},  // Estudiante 1: asignaturas A, B y C
+    {8, 9, 10}  // Estudiante 2: asignaturas A, B y C
+};</code></pre>
+            <p>Para acceder se utiliza primero el índice de fila y después el de columna. El recorrido necesita bucles anidados.</p>
+                        <pre class="language-java"><code>int[][] notas = {{5, 6, 7}, {8, 9, 10}};
+
+// Acceso a la nota del estudiante 1 en la asignatura B
 int nota = notas[0][1]; // Devuelve 6
 // Acceso a la nota del estudiante 2 en la asignatura C
-int nota = notas[1][2]; // Devuelve 10</code></pre>
+int otraNota = notas[1][2]; // Devuelve 10</code></pre>
+                        <pre class="language-java"><code>int[][] notas = {{5, 6, 7}, {8, 9, 10}};
+for (int fila = 0; fila < notas.length; fila++) {
+                for (int columna = 0; columna < notas[fila].length; columna++) {
+                    System.out.println(notas[fila][columna]);
+                }
+            }</code></pre>
         </section>
 
         <section class="slide" id="arrays-clonado-comparacion">
@@ -118,19 +133,21 @@ int nota = notas[1][2]; // Devuelve 10</code></pre>
             <p>
                 En Java si se asigna un array a otro, ambos apuntan al mismo objeto. Esto puede causar problemas si se modifica uno de ellos. Para crear una copia independiente se usa <code>clone()</code>. La comparación con <code>==</code> verifica si son el mismo objeto, no su contenido.
             </p>
-            <pre class="language-java"><code>copia = edades.clone()
+            <pre class="language-java"><code>import java.util.Arrays;
+
+int[] edades = {21, 30, 25};
+int[] referencia = edades;          // No copia: ambas variables apuntan al mismo array
+int[] copia = edades.clone();        // Copia superficial para un array de primitivos
+int[] otraCopia = Arrays.copyOf(edades, edades.length);
+
 if (edades == copia) {
     System.out.println("Mismo objeto");
 } else {
     System.out.println("Objetos diferentes");
-}</code></pre>
-            <p>Para comparar el contenido de dos arrays se puede usar <code>Arrays.equals()</code> que devuelve true si ambos arrays tienen el mismo tamaño y los mismos elementos en el mismo orden.</p>
-            <pre class="language-java"><code>if (Arrays.equals(edades, copia)) {
-    System.out.println("Contenido igual");
-} else {
-    System.out.println("Contenido diferente");
 }
-            </code></pre>
+
+System.out.println(Arrays.equals(edades, copia)); // true: mismo contenido</code></pre>
+            <p><code>==</code> compara referencias; <code>Arrays.equals()</code> compara elementos y orden. En arrays de objetos, <code>clone()</code> copia el array, no clona recursivamente cada objeto.</p>
         </section>
 
 
@@ -142,13 +159,40 @@ if (edades == copia) {
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
 
             <h2>2. Listas y colecciones dinámicas</h2>
+            <h3>2.1 Introducción a las colecciones</h3>
             <p>
-                Las colecciones permiten almacenar datos de forma dinámica sin tamaño fijo. Pertenecen al framework
-                de colecciones e incluyen listas, mapas y estructuras complejas.
+                El Java Collections Framework (paquete <code>java.util</code>) ofrece interfaces y clases para trabajar
+                con grupos de objetos. Las listas mantienen orden y permiten duplicados; los conjuntos evitan duplicados;
+                los mapas relacionan claves y valores; las colas y pilas organizan elementos según su orden de procesamiento.
+                <code>Map</code> forma parte del framework, aunque no extiende la interfaz <code>Collection</code>.
             </p>
             <div class="diagram">
-                <img src="../../assets/linkia/collections-java.svg"  alt="collections_framework">
+                <img src="../../assets/linkia/collections-java.svg" alt="Esquema del framework de colecciones de Java">
             </div>
+            <pre class="language-java"><code>import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Queue;
+import java.util.Set;
+
+List&lt;String&gt; nombres = new ArrayList&lt;&gt;();
+Set&lt;String&gt; codigos = new HashSet&lt;&gt;();
+Map&lt;String, Integer&gt; edades = new HashMap&lt;&gt;();</code></pre>
+            <pre class="language-java"><code>import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Queue;
+
+Queue&lt;String&gt; turnos = new ArrayDeque&lt;&gt;(); // FIFO
+turnos.offer("Ana");
+String siguiente = turnos.poll();
+
+Deque&lt;String&gt; pila = new ArrayDeque&lt;&gt;(); // LIFO
+pila.push("A");
+String cima = pila.pop();</code></pre>
         </section>
 
         <section class="slide" id="arraylist-definicion">
@@ -164,11 +208,17 @@ if (edades == copia) {
                 <li>Ejemplo de uso:</li>
             </ul>
             
-            <pre class="language-java"><code>ArrayList< String> nombres = new ArrayList< String>();
+            <pre class="language-java"><code>import java.util.ArrayList;
+import java.util.List;
+
+List&lt;String&gt; nombres = new ArrayList&lt;&gt;();
 nombres.add("Laura");
 nombres.add("Marc");
 nombres.add("Elena");
-nombres.add("Mario");</code></pre>
+nombres.add("Mario");
+nombres.add("Laura"); // ArrayList permite duplicados
+System.out.println(nombres.get(0)); // Laura
+nombres.set(1, "Marcos");</code></pre>
         </section>
 
         <section class="slide" id="hashmap-definicion">
@@ -181,25 +231,38 @@ nombres.add("Mario");</code></pre>
                 <li>No permite claves duplicadas, pero sí valores duplicados. Si se inserta una clave existente, su valor se actualiza.</li>
                 <li>Ejemplo de uso:</li>
             </ul>
-            <pre class="language-java"><code>HashMap< String, Integer> edades = new HashMap< String, Integer>();
+            <pre class="language-java"><code>import java.util.HashMap;
+import java.util.Map;
+
+Map&lt;String, Integer&gt; edades = new HashMap&lt;&gt;();
 edades.put("Lucía", 23); // Clave: "Lucía", Valor: 23
 edades.put("David", 31); // Clave: "David", Valor: 31
 edades.put("Lucía", 24); // Clave: "Lucía", Valor: 24 (actualiza el valor)
 System.out.println(edades.get("Lucía")); // Devuelve 24
-System.out.println(edades.get("David")); // Devuelve 31</code></pre>
+System.out.println(edades.get("David")); // Devuelve 31
+edades.remove("David");
+
+for (String nombre : edades.keySet()) {
+    System.out.println(nombre + ": " + edades.get(nombre));
+}</code></pre>
+            <p><code>HashMap</code> no garantiza orden de iteración. Las claves son únicas, pero los valores pueden repetirse; insertar una clave existente sustituye su valor.</p>
         </section>
         <section class="slide" id="operaciones-basicas-colecciones">
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
             <h3>2.4 Operaciones básicas</h3>
-            <p>
-                Las colecciones permiten múltiples operaciones fundamentales.
-            </p>
-            <ul>
-                <li>Añadir elementos</li>
-                <li>Eliminar elementos</li>
-                <li>Comprobar existencia</li>
-                <li>Obtener tamaño</li>
-            </ul>
+            <p>Las operaciones principales permiten añadir, consultar, modificar y eliminar elementos, además de comprobar presencia y tamaño.</p>
+            <pre class="language-java"><code>import java.util.ArrayList;
+import java.util.List;
+
+List&lt;Integer&gt; numeros = new ArrayList&lt;&gt;();
+numeros.add(5);
+numeros.add(10);
+boolean contieneCinco = numeros.contains(5); // true
+int cantidad = numeros.size();               // 2
+int primero = numeros.get(0);                // 5
+numeros.remove(Integer.valueOf(5));          // Quita el valor 5
+numeros.clear();                             // Vacía la lista</code></pre>
+            <p>En una lista de enteros, <code>remove(0)</code> elimina el elemento situado en el índice 0; <code>remove(Integer.valueOf(5))</code> elimina el valor 5.</p>
         </section>
 
         <section class="slide" id="arrays-colecciones-conversion">
@@ -209,9 +272,15 @@ System.out.println(edades.get("David")); // Devuelve 31</code></pre>
             <p>
                 Es posible cambiar entre arrays y listas dinámicas para aprovechar las ventajas de cada estructura.
             </p>
-            <pre class="language-python"><code>frutas = ["Manzana", "Pera", "Naranja"]
-lista = list(frutas)
-nuevo_array = list(lista)</code></pre>
+            <pre class="language-java"><code>import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+String[] frutas = {"Manzana", "Pera", "Naranja"};
+List&lt;String&gt; listaFrutas = new ArrayList&lt;&gt;(Arrays.asList(frutas));
+
+String[] nuevoArray = listaFrutas.toArray(new String[0]);</code></pre>
+            <p><code>Arrays.asList</code> crea una lista respaldada por el array; aquí se copia a un <code>ArrayList</code> para poder añadir o eliminar elementos.</p>
         </section>
 
         <section class="slide" id="colecciones-anidadas">
@@ -222,14 +291,19 @@ nuevo_array = list(lista)</code></pre>
                 Las colecciones pueden contener otras colecciones, lo que permite modelar estructuras complejas como
                 matrices, agendas o grafos.
             </p>
-            <pre class="language-python"><code>matriz = [
-    [1, 2, 3],
-    [4, 5, 6]
-]</code></pre>
+            <pre class="language-java"><code>import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-            <div class="diagram">
-                <img src="../../assets/linkia/depurator_python.gif" style="max-width: 45%;" alt="depurator_python">
-            </div>
+List&lt;List&lt;Integer&gt;&gt; matriz = new ArrayList&lt;&gt;();
+matriz.add(new ArrayList&lt;&gt;(Arrays.asList(1, 2, 3)));
+matriz.add(new ArrayList&lt;&gt;(Arrays.asList(4, 5, 6)));
+
+Map&lt;String, List&lt;String&gt;&gt; agenda = new HashMap&lt;&gt;();
+agenda.put("Lunes", Arrays.asList("Reunión", "Correo", "Código"));</code></pre>
+            <p>La lista de listas representa filas y columnas; el mapa asocia cada día a una lista de tareas.</p>
         </section>
 
 
@@ -245,6 +319,10 @@ nuevo_array = list(lista)</code></pre>
                 Los iteradores permiten recorrer colecciones sin exponer su estructura interna, y permiten eliminar
                 elementos con seguridad.
             </p>
+            <div class="info-box">
+                <strong>Ciclo de Iterator:</strong>
+                <p><code>hasNext()</code> comprueba si queda un elemento → <code>next()</code> lo obtiene → opcionalmente <code>remove()</code> elimina el último elemento obtenido.</p>
+            </div>
         </section>
 
         <section class="slide" id="iterador-simple">
@@ -254,8 +332,19 @@ nuevo_array = list(lista)</code></pre>
             <p>
                 Un iterador recorre la colección paso a paso mediante <code>hasNext</code> y <code>next</code>.
             </p>
-            <pre class="language-python"><code>for nombre in nombres:
-    print(nombre)</code></pre>
+            <pre class="language-java"><code>import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+List&lt;String&gt; nombres = new ArrayList&lt;&gt;(
+        List.of("Carlos", "Lucía", "Ana"));
+Iterator&lt;String&gt; it = nombres.iterator();
+
+while (it.hasNext()) {
+    String nombre = it.next();
+    System.out.println(nombre);
+}</code></pre>
+            <p><code>hasNext()</code> no avanza el iterador; <code>next()</code> devuelve el siguiente elemento y avanza. <code>remove()</code> es opcional y elimina de forma segura el último elemento devuelto.</p>
         </section>
 
         <section class="slide" id="iterador-for-each">
@@ -264,16 +353,44 @@ nuevo_array = list(lista)</code></pre>
             <p>
                 La opción más simple, ideal cuando solo se leen datos.
             </p>
-            <pre class="language-python"><code>for numero in numeros:
-    print(numero)</code></pre>
+            <pre class="language-java"><code>import java.util.List;
+
+List&lt;Integer&gt; numeros = List.of(10, 20, 30);
+
+for (int numero : numeros) {
+    System.out.println(numero);
+}</code></pre>
+            <p>Usa for-each cuando solo necesites leer los elementos. No elimines directamente elementos de la colección dentro del bucle.</p>
         </section>
 
         <section class="slide" id="listiterator">
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
             <h3>3.3 ListIterator</h3>
             <p>
-                Permite recorrer listas en ambas direcciones y modificar elementos durante el recorrido.
+                Permite recorrer listas en ambas direcciones, consultar la posición y añadir, reemplazar o quitar elementos durante el recorrido.
             </p>
+            <pre class="language-java"><code>import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.ListIterator;
+
+List&lt;String&gt; letras = new ArrayList&lt;&gt;(
+        Arrays.asList("A", "B", "C"));
+ListIterator&lt;String&gt; it = letras.listIterator();
+
+while (it.hasNext()) {
+    String letra = it.next();
+    System.out.println(it.nextIndex() - 1 + ": " + letra);
+    if (letra.equals("B")) {
+        it.set("B*"); // Reemplaza el último elemento obtenido
+    }
+}
+while (it.hasPrevious()) {
+    System.out.println("Anterior: " + it.previous());
+}
+
+it.add("D"); // Inserta en la posición actual; tras el recorrido inverso, al principio</code></pre>
+            <p><code>set()</code> reemplaza el último elemento devuelto por <code>next()</code> o <code>previous()</code>; <code>add()</code> lo inserta en la posición actual.</p>
         </section>
 
         <section class="slide" id="iteradores-buenas-practicas">
@@ -281,9 +398,35 @@ nuevo_array = list(lista)</code></pre>
             <h3>3.4 Buenas prácticas</h3>
             <ul>
                 <li>No modificar colecciones dentro de un for-each.</li>
-                <li>Usar remove del iterador para eliminar elementos.</li>
+                <li>Usar <code>Iterator.remove()</code> para eliminar el elemento actual durante un recorrido.</li>
                 <li>Usar ListIterator para recorrer hacia atrás.</li>
             </ul>
+            <h4>Eliminación segura de elementos</h4>
+            <pre class="language-java"><code>import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+List&lt;String&gt; nombres = new ArrayList&lt;&gt;(
+        List.of("Carlos", "Lucía", "Ana"));
+Iterator&lt;String&gt; it = nombres.iterator();
+while (it.hasNext()) {
+    if (it.next().equals("Lucía")) {
+        it.remove(); // Actualiza el iterador y la colección
+    }
+}</code></pre>
+            <p>Eliminar con <code>nombres.remove(...)</code> dentro de un for-each puede lanzar <code>ConcurrentModificationException</code>.</p>
+            <h4>¿Y Spliterator?</h4>
+            <p><code>Spliterator</code> puede dividir una fuente de datos para procesarla, por ejemplo, con streams paralelos. Para los recorridos básicos de esta unidad, <code>Iterator</code> y <code>for-each</code> suelen ser más sencillos.</p>
+            <pre class="language-java"><code>import java.util.List;
+import java.util.Spliterator;
+
+List&lt;String&gt; nombres = List.of("Ana", "Luis", "Eva");
+Spliterator&lt;String&gt; primero = nombres.spliterator();
+Spliterator&lt;String&gt; segundo = primero.trySplit();
+if (segundo != null) {
+    segundo.forEachRemaining(System.out::println);
+}
+primero.forEachRemaining(System.out::println);</code></pre>
         </section>
 
         <section class="slide" id="iteradores-anidados">
@@ -292,9 +435,18 @@ nuevo_array = list(lista)</code></pre>
             <p>
                 Para listas dentro de listas puede utilizarse un iterador o un for-each anidado.
             </p>
-            <pre class="language-python"><code>for fila in matriz:
-    for numero in fila:
-        print(numero)</code></pre>
+            <pre class="language-java"><code>import java.util.List;
+
+List&lt;List&lt;Integer&gt;&gt; matriz = List.of(
+        List.of(1, 2, 3),
+        List.of(4, 5, 6));
+
+for (List&lt;Integer&gt; fila : matriz) {
+    for (int numero : fila) {
+        System.out.print(numero + " ");
+    }
+    System.out.println();
+}</code></pre>
         </section>
 
 
@@ -306,15 +458,31 @@ nuevo_array = list(lista)</code></pre>
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
 
             <h2>4. Comparación de colecciones</h2>
-            <p>
-                Cada colección destaca en ciertos escenarios. La elección depende de orden, duplicados, rendimiento
-                y tipo de acceso.
-            </p>
+            <p>La elección depende de si se necesita conservar orden, admitir duplicados, acceder por índice o buscar por clave.</p>
+            <h3>4.1 Ventajas e inconvenientes</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead><tr><th>Estructura</th><th>Ventajas</th><th>Limitaciones y uso adecuado</th></tr></thead>
+                    <tbody>
+                        <tr><td>Array</td><td>Acceso directo por índice; tamaño fijo y poco coste adicional.</td><td>No cambia de tamaño. Útil cuando el número de elementos es conocido.</td></tr>
+                        <tr><td>ArrayList</td><td>Tamaño dinámico, orden de inserción y acceso por índice.</td><td>Insertar o borrar en medio desplaza elementos. Adecuado para listas de consulta y recorrido.</td></tr>
+                        <tr><td>LinkedList</td><td>Inserciones y eliminaciones eficientes en posiciones ya localizadas.</td><td>Acceso por índice lento y más memoria por nodos. No es automáticamente más rápida que ArrayList.</td></tr>
+                        <tr><td>HashMap</td><td>Búsqueda promedio rápida por clave.</td><td>No garantiza orden de iteración; una clave identifica un único valor.</td></tr>
+                        <tr><td>HashSet</td><td>Evita duplicados y permite búsquedas promedio rápidas.</td><td>No ofrece índice ni orden garantizado.</td></tr>
+                        <tr><td>TreeSet</td><td>Evita duplicados y mantiene los elementos ordenados.</td><td>Las operaciones suelen ser logarítmicas y requieren orden natural o un <code>Comparator</code>.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>4.2 Elección según el escenario</h3>
             <ul>
-                <li>Array → tamaño fijo, acceso rápido</li>
-                <li>ArrayList → tamaño dinámico</li>
-                <li>HashMap → búsqueda por clave</li>
+                <li>Lista de tareas que conserva el orden y admite repetidos → <code>ArrayList&lt;Tarea&gt;</code>.</li>
+                <li>Usuarios conectados sin nombres duplicados → <code>HashSet&lt;String&gt;</code>.</li>
+                <li>Buscar una persona por identificador → <code>HashMap&lt;String, Usuario&gt;</code>.</li>
+                <li>Historial alfabético sin repetidos → <code>TreeSet&lt;String&gt;</code>.</li>
             </ul>
+            <div class="info-box">
+                <strong>4.3 Rendimiento y eficiencia:</strong> los costes son orientativos y dependen del uso y la implementación. <code>HashMap</code> y <code>HashSet</code> dependen de <code>equals()</code> y <code>hashCode()</code>: los objetos iguales deben producir el mismo código hash. Mide con datos representativos antes de optimizar.
+            </div>
         </section>
 
 
@@ -325,25 +493,100 @@ nuevo_array = list(lista)</code></pre>
         <section class="slide" id="genericos-intro">
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
             <h2>5. Métodos y clases genéricos</h2>
+            <h3>5.1 ¿Qué son los genéricos?</h3>
             <p>
                 Los genéricos permiten crear clases y métodos que trabajan con distintos tipos sin duplicar código,
-                garantizando seguridad de tipos.
+                manteniendo la comprobación de tipos en compilación. Se usan también en colecciones como
+                <code>List&lt;String&gt;</code> y <code>Map&lt;String, Integer&gt;</code>.
             </p>
+            <h4>Comparación: lista raw frente a lista tipada</h4>
+            <div class="two-col">
+                <div class="warning-box">
+                    <strong>Sin genéricos:</strong>
+                    <pre class="language-java"><code>import java.util.ArrayList;
+import java.util.List;
+
+List datos = new ArrayList();
+datos.add("Texto");
+String texto = (String) datos.get(0); // requiere cast</code></pre>
+                </div>
+                <div class="success-box">
+                    <strong>Con genéricos:</strong>
+                    <pre class="language-java"><code>import java.util.ArrayList;
+import java.util.List;
+
+List&lt;String&gt; datos = new ArrayList&lt;&gt;();
+datos.add("Texto");
+String texto = datos.get(0); // tipo comprobado, sin cast</code></pre>
+                </div>
+            </div>
+            <p>La lista tipada mejora la legibilidad y detecta incompatibilidades al compilar. Los parámetros de tipo son referencias; para números se usan envoltorios como <code>Integer</code>, no <code>int</code>.</p>
         </section>
 
         <section class="slide" id="genericos-ejemplo">
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
-            <h3>5.2 Ejemplo de método genérico</h3>
-            <pre class="language-python"><code>def mostrar(elemento):
-    print(elemento)</code></pre>
+            <h3>5.2 Creación de métodos genéricos</h3>
+            <p>El parámetro de tipo, por convención <code>T</code>, se declara antes del tipo devuelto. El compilador infiere el tipo al invocar el método.</p>
+            <pre class="language-java"><code>class MetodosGenericos {
+    public static &lt;T&gt; void mostrarElemento(T elemento) {
+        System.out.println("Elemento: " + elemento);
+    }
+
+    public static &lt;T&gt; T devolverPrimero(T[] elementos) {
+        return elementos[0];
+    }
+}
+
+class PruebaGenericos {
+    public static void main(String[] args) {
+        MetodosGenericos.mostrarElemento("Texto");
+        MetodosGenericos.mostrarElemento(123);
+        String primero = MetodosGenericos.devolverPrimero(
+                new String[] {"Ana", "Luis"});
+    }
+}</code></pre>
+            <p>Un mismo método puede recibir cadenas, enteros u otros tipos de referencia sin copiar su lógica. El ejemplo del primer elemento presupone un array no vacío.</p>
         </section>
 
         <section class="slide" id="genericos-clases">
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
-            <h3>5.3 Clases genéricas</h3>
-            <pre class="language-python"><code>class Caja:
-    def __init__(self, contenido):
-        self.contenido = contenido</code></pre>
+            <h3>5.3 Creación de clases genéricas</h3>
+            <pre class="language-java"><code>class Caja&lt;T&gt; {
+    private T contenido;
+
+    public void guardar(T nuevoContenido) {
+        contenido = nuevoContenido;
+    }
+
+    public T obtener() {
+        return contenido;
+    }
+}
+
+class PruebaCaja {
+    public static void main(String[] args) {
+        Caja&lt;String&gt; cajaTexto = new Caja&lt;&gt;();
+        cajaTexto.guardar("Hola");
+        String texto = cajaTexto.obtener();
+
+        Caja&lt;Integer&gt; cajaNumeros = new Caja&lt;&gt;();
+        cajaNumeros.guardar(42);
+    }
+}</code></pre>
+            <h3>5.4 Ventajas de la programación genérica</h3>
+            <ul>
+                <li>Reutiliza la misma lógica con distintos tipos.</li>
+                <li>Comprueba los tipos durante la compilación.</li>
+                <li>Evita conversiones explícitas y mejora la legibilidad.</li>
+                <li>Facilita el mantenimiento de estructuras de datos propias.</li>
+            </ul>
+            <h4>5.5 Casos de uso</h4>
+            <ul>
+                <li>Clases contenedoras reutilizables.</li>
+                <li>Utilidades de búsqueda, transformación o filtrado.</li>
+                <li>Estructuras propias (pila, cola o lista) que funcionan con distintos tipos.</li>
+                <li>Algoritmos que reciben colecciones parametrizadas, como <code>List&lt;T&gt;</code>.</li>
+            </ul>
         </section>
 
 
@@ -354,17 +597,76 @@ nuevo_array = list(lista)</code></pre>
         <section class="slide" id="regex-intro">
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
             <h2>6. Expresiones regulares</h2>
+            <h3>6.1 ¿Qué es una expresión regular?</h3>
             <p>
-                Una expresión regular define un patrón para validar, buscar o transformar texto.
-                En Java se usa Pattern y Matcher.
+                Una expresión regular (regex) es un patrón para validar, buscar, extraer o reemplazar texto. En Java,
+                <code>Pattern</code> representa el patrón compilado y <code>Matcher</code> lo aplica a una cadena; ambos
+                pertenecen a <code>java.util.regex</code>.
             </p>
+            <h3>6.2 Sintaxis básica</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead><tr><th>Sintaxis</th><th>Significado</th><th>Ejemplo</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>.</code></td><td>Cualquier carácter (salvo, por defecto, salto de línea).</td><td><code>a.c</code></td></tr>
+                        <tr><td><code>*</code> / <code>+</code></td><td>Cero o más / una o más repeticiones.</td><td><code>ho*la</code> / <code>ho+la</code></td></tr>
+                        <tr><td><code>?</code></td><td>Cero o una repetición.</td><td><code>colou?r</code></td></tr>
+                        <tr><td><code>[]</code> / <code>[^]</code></td><td>Conjunto / conjunto negado de caracteres.</td><td><code>[abc]</code>, <code>[^0-9]</code></td></tr>
+                        <tr><td><code>[0-9]</code></td><td>Rango de caracteres.</td><td>Un dígito.</td></tr>
+                        <tr><td><code>()</code> / <code>|</code></td><td>Agrupación / alternativa.</td><td><code>(gato|perro)</code></td></tr>
+                        <tr><td><code>^</code> / <code>$</code></td><td>Inicio / final de la cadena o línea.</td><td><code>^Hola</code>, <code>mundo$</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="warning-box">En un literal de cadena Java, la barra invertida también se escapa: el patrón <code>\d+</code> se escribe como <code>"\\d+"</code>.</div>
         </section>
 
         <section class="slide" id="regex-ejemplo">
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
-            <h3>Validación básica</h3>
-            <pre class="language-python"><code>import re
-re.match(r"\w+@\w+\.\w+", "info@linkiafp.es")</code></pre>
+            <h3>6.3 Uso en Java con Pattern y Matcher</h3>
+            <p>Ejemplo didáctico para comprobar el formato general de un correo electrónico. No reemplaza la verificación real de que la dirección exista.</p>
+            <pre class="language-java"><code>import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+String patron = "^[\\w.-]+@[\\w.-]+\\.\\w{2,}$";
+Pattern pattern = Pattern.compile(patron);
+Matcher matcher = pattern.matcher("info@linkiafp.es");
+
+if (matcher.matches()) {
+    System.out.println("Formato válido");
+} else {
+    System.out.println("Formato no válido");
+}</code></pre>
+            <h3>6.4 Validación de cadenas</h3>
+            <p><code>matches()</code> comprueba que coincida toda la cadena. Patrones sencillos para practicar:</p>
+            <ul>
+                <li>Entero con signo opcional: <code>^-?\\d+$</code>.</li>
+                <li>Decimal con punto: <code>^-?\\d+\\.\\d+$</code>.</li>
+                <li>Teléfono español de nueve dígitos que comienza entre 6 y 9: <code>^[6-9]\\d{8}$</code>.</li>
+                <li>Código postal español: <code>^(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}$</code>.</li>
+            </ul>
+            <p>En un literal Java se duplican las barras invertidas de estos patrones, por ejemplo <code>"^[6-9]\\d{8}$"</code>.</p>
+        </section>
+
+        <section class="slide" id="regex-extraccion">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+            <h3>6.5 Extracción y sustitución de información</h3>
+            <p><code>find()</code> busca coincidencias parciales; <code>group()</code> devuelve la coincidencia encontrada; <code>replaceAll()</code> sustituye todas las coincidencias.</p>
+            <pre class="language-java"><code>import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+String texto = "Matrícula: AB1234XZ";
+Pattern pattern = Pattern.compile("[A-Z]{2}\\d{4}[A-Z]{2}");
+Matcher matcher = pattern.matcher(texto);
+
+if (matcher.find()) {
+    System.out.println("Detectada: " + matcher.group());
+}
+
+String telefonos = "612345678 y 678901234";
+String ocultos = telefonos.replaceAll("\\d{9}", "[teléfono oculto]");
+System.out.println(ocultos);</code></pre>
+            <div class="info-box"><strong>Ejercicio de comprobación:</strong> prueba cadenas válidas e inválidas y distingue entre una validación de la cadena entera (<code>matches()</code>) y una búsqueda dentro de un texto (<code>find()</code>).</div>
         </section>
 
 
@@ -375,15 +677,160 @@ re.match(r"\w+@\w+\.\w+", "info@linkiafp.es")</code></pre>
         <section class="slide" id="xml-introduccion">
             <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="">
             <h2>7. XML y su tratamiento</h2>
+            <h3>7.1 Introducción al formato XML</h3>
             <p>
-                XML es un formato de datos estructurado y jerárquico utilizado para intercambio de información.
-                En Java puede leerse o generarse mediante DOM, SAX o StAX.
+                XML (eXtensible Markup Language) permite almacenar e intercambiar información legible con una estructura
+                jerárquica de elementos y atributos, independiente de su presentación.
             </p>
-            <div class="diagram">
-                <img src="../../assets/linkia/depurator_python.gif" style="max-width: 45%;" alt="depurator_python">
+            <pre class="language-xml"><code>&lt;alumno&gt;
+    &lt;nombre&gt;Ana&lt;/nombre&gt;
+    &lt;edad&gt;20&lt;/edad&gt;
+    &lt;ciclo&gt;DAW&lt;/ciclo&gt;
+&lt;/alumno&gt;</code></pre>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead><tr><th>Formato</th><th>Forma de los datos</th><th>Cuándo puede encajar</th></tr></thead>
+                    <tbody>
+                        <tr><td>XML</td><td>Jerárquica, extensible y legible.</td><td>Interoperabilidad, esquemas XSD y estándares como SOAP.</td></tr>
+                        <tr><td>JSON</td><td>Jerárquica y normalmente menos verbosa.</td><td>APIs web e intercambio ligero de datos.</td></tr>
+                        <tr><td>CSV</td><td>Tabular, sin jerarquía.</td><td>Listas planas y datos sencillos.</td></tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
+        <section class="slide" id="xml-apis">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+            <h3>7.2 APIs de Java para XML</h3>
+            <ul>
+                <li><strong>DOM:</strong> carga el documento en memoria como un árbol; facilita navegarlo y modificarlo.</li>
+                <li><strong>SAX:</strong> procesa eventos secuencialmente; evita cargar el documento completo.</li>
+                <li><strong>StAX:</strong> permite controlar explícitamente la lectura o escritura en streaming.</li>
+                <li><strong>JAXB:</strong> mapea objetos Java a XML y viceversa mediante marshalling/unmarshalling.</li>
+            </ul>
+            <div class="info-box">
+                <strong>Elección orientativa:</strong> DOM para documentos pequeños que se deben recorrer o modificar; SAX/StAX para procesar flujos o archivos grandes. JAXB es útil cuando se trabaja con objetos y esquemas; en Java 11 o posterior suele requerir añadir la dependencia correspondiente.
+            </div>
+        </section>
+
+        <section class="slide" id="xml-lectura">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+            <h3>7.3 Lectura de XML con DOM</h3>
+            <p>DOM crea un árbol de nodos en memoria. El siguiente ejemplo lee los alumnos y extrae nombre y edad.</p>
+            <pre class="language-java"><code>import java.io.File;
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+DocumentBuilder builder = factory.newDocumentBuilder();
+Document documento = builder.parse(new File("alumnos.xml"));
+documento.getDocumentElement().normalize();
+
+NodeList alumnos = documento.getElementsByTagName("alumno");
+for (int i = 0; i &lt; alumnos.getLength(); i++) {
+    Node nodo = alumnos.item(i);
+    if (nodo.getNodeType() == Node.ELEMENT_NODE) {
+        Element alumno = (Element) nodo;
+        String nombre = alumno.getElementsByTagName("nombre")
+                .item(0).getTextContent();
+        String edad = alumno.getElementsByTagName("edad")
+                .item(0).getTextContent();
+        System.out.println(nombre + ": " + edad);
+    }
+}</code></pre>
+            <p>En producción hay que gestionar errores de entrada/salida y parseo. Al procesar XML no confiable, deshabilita DTD y entidades externas con la configuración apropiada del parser.</p>
+        </section>
+
+        <section class="slide" id="xml-escritura">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+            <h3>7.4 Escritura y modificación de XML</h3>
+            <p>Con DOM se construyen nodos; un <code>Transformer</code> serializa el árbol en un archivo.</p>
+            <pre class="language-java"><code>import java.io.File;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+
+DocumentBuilder builder = DocumentBuilderFactory.newInstance()
+        .newDocumentBuilder();
+Document documento = builder.newDocument();
+Element alumno = documento.createElement("alumno");
+documento.appendChild(alumno);
+
+Element nombre = documento.createElement("nombre");
+nombre.appendChild(documento.createTextNode("Carlos"));
+alumno.appendChild(nombre);
+
+// Modificación de un nodo antes de guardar el documento
+nombre.setTextContent("Carlos García");
+
+Transformer transformer = TransformerFactory.newInstance()
+        .newTransformer();
+transformer.transform(
+        new DOMSource(documento),
+        new StreamResult(new File("nuevo_alumno.xml")));</code></pre>
+            <h3>7.5 Aplicaciones prácticas</h3>
+            <ul>
+                <li>Archivos de configuración.</li>
+                <li>Intercambio entre sistemas heterogéneos.</li>
+                <li>Importación y exportación de datos administrativos o educativos.</li>
+                <li>Catálogos, listas y otros contenidos estructurados.</li>
+            </ul>
+        </section>
+
+        <section class="slide" id="cierre">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+            <h2>Resumen y práctica de la unidad</h2>
+            <ul>
+                <li>Los arrays tienen longitud fija; las colecciones permiten cambiar el conjunto de elementos.</li>
+                <li>ArrayList conserva orden y duplicados; HashMap asocia claves y valores; los conjuntos evitan duplicados.</li>
+                <li>Iterator y ListIterator permiten controlar el recorrido; Iterator permite eliminar de forma segura.</li>
+                <li>Los genéricos aportan reutilización y seguridad de tipos en compilación.</li>
+                <li>Pattern y Matcher sirven para validar, buscar y transformar cadenas.</li>
+                <li>XML organiza datos jerárquicos y puede leerse o escribirse desde Java.</li>
+            </ul>
+            <div class="info-box">
+                <strong>Práctica integradora:</strong> crea un gestor de alumnos con un array de notas, una lista dinámica, un mapa por identificador, eliminación con Iterator, un método genérico para mostrar datos, una regex para validar el identificador y una exportación sencilla a XML.
+            </div>
+        </section>
+
+        <section class="slide" id="glosario">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+            <h2>Glosario esencial</h2>
+            <dl>
+                <dt><strong>Array:</strong></dt>
+                <dd>Secuencia de elementos del mismo tipo, accesibles por índice y de longitud fija.</dd>
+                <dt><strong>ArrayList:</strong></dt>
+                <dd>Lista dinámica de Java que conserva el orden y permite elementos repetidos.</dd>
+                <dt><strong>HashMap:</strong></dt>
+                <dd>Mapa de asociaciones clave-valor; las claves no se repiten.</dd>
+                <dt><strong>Collection:</strong></dt>
+                <dd>Interfaz base para grupos de elementos; <code>Map</code> pertenece al framework, pero no extiende <code>Collection</code>.</dd>
+                <dt><strong>Iterator / ListIterator:</strong></dt>
+                <dd>Objetos para recorrer colecciones; ListIterator añade recorrido bidireccional y operaciones propias de listas.</dd>
+                <dt><strong>Genérico:</strong></dt>
+                <dd>Parámetro de tipo que permite reutilizar clases y métodos con seguridad de tipos.</dd>
+                <dt><strong>Expresión regular:</strong></dt>
+                <dd>Patrón usado para buscar, validar o sustituir texto.</dd>
+                <dt><strong>Pattern / Matcher:</strong></dt>
+                <dd>Clases Java para compilar un patrón regex y buscar o validar coincidencias en texto.</dd>
+                <dt><strong>DOM:</strong></dt>
+                <dd>Modelo que representa un documento XML como un árbol de nodos.</dd>
+                <dt><strong>XML:</strong></dt>
+                <dd>Formato de marcado para representar e intercambiar datos estructurados y jerárquicos.</dd>
+            </dl>
+        </section>
 
 
 

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UT7 · Informes, documentación y mejora · LinkiaFP</title>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+    <link rel="stylesheet" href="../style.css" />
+    <script defer src="../script.js"></script>
+    <style>
+        .table-wrap { max-width: 100%; overflow-x: auto; }
+        .slide pre, .slide pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .flow { display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
+        .flow .node { flex: 1 1 130px; min-height: 64px; padding: 12px; border: 1px solid #ded5e5; border-top: 4px solid #c00078; border-radius: 10px; background: #fbf8fc; text-align: center; font-weight: 700; }
+        .flow .node small { display: block; margin-top: 6px; color: #555; font-size: .82em; font-weight: 400; }
+        .flow > b { align-self: center; color: #c00078; font-size: 1.5rem; }
+        .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; margin: 18px 0; }
+        .diagram { flex-direction: column; align-items: center; }
+        .diagram img { display: block; width: auto; max-width: 80%; max-height: 260px; object-fit: contain; }
+        .diagram figcaption, .image-slot figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; text-align: center; }
+        .media-grid .diagram { min-width: 0; margin: 0; padding: 14px; border: 1px solid #e3dce7; border-radius: 12px; background: #fff; }
+        .image-slot { display: flex; flex-direction: column; justify-content: center; border: 2px dashed #c00078; background: #fff8fc; }
+        .image-slot-frame { display: grid; place-items: center; min-height: 130px; aspect-ratio: 16 / 7; border: 1px dashed #b7a9bd; border-radius: 8px; background: repeating-linear-gradient(135deg, #fff 0, #fff 12px, #f7f1f8 12px, #f7f1f8 24px); color: #76526d; font-weight: 700; letter-spacing: .04em; }
+        .image-slot figcaption strong { display: block; color: #6b284e; }
+        .example-card { margin: 16px 0; padding: 14px 18px; border: 1px solid #d9e6ef; border-radius: 10px; background: #f5faff; }
+        .risk-low { background: #d4edda; }
+        .risk-medium { background: #fff3cd; }
+        .risk-high { background: #ffe0b2; }
+        .risk-critical { background: #f8d7da; }
+        .risk-matrix td { text-align: center; font-weight: 700; }
+        @media (max-width: 760px) {
+            .slide .two-col { grid-template-columns: 1fr; }
+            .media-grid { grid-template-columns: 1fr; }
+            .table-wrap table { min-width: 560px; }
+            .flow > b { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="deck">
+        <section class="slide cover" id="slide-1">
+            <div style="max-width: 60%;">
+                <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP" />
+                <div class="title">UT7 · Elaboración de informes, documentación y planes de mejora</div>
+                <div class="subtitle">C037 · Seguridad en Sistemas, Redes y Servicios</div>
+            </div>
+            <div class="logo-first-page">
+                <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP" />
+            </div>
+        </section>
+
+        <section class="slide" id="objetivos">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>¿Por qué documentar la seguridad?</h2>
+            <p>Una medida que no tiene responsable, evidencia ni fecha de revisión es difícil de mantener y demostrar.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Al terminar podrás</h3>
+                    <ul>
+                        <li>Relacionar las principales normas con su ámbito de aplicación.</li>
+                        <li>Explicar qué información debe contener un informe de incidente.</li>
+                        <li>Separar hechos, impacto, evidencias y valoración.</li>
+                        <li>Convertir hallazgos en un plan de mejora verificable.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Recorrido</h3>
+                    <ol>
+                        <li>Marco legal y responsabilidades.</li>
+                        <li>Privacidad, incidentes y delitos informáticos.</li>
+                        <li>Informes técnicos y gestión documental.</li>
+                        <li>Plan de mejora y seguimiento.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="note">La normativa depende del sector, la actividad, el tipo de datos y el papel de cada organización. Estas diapositivas son material formativo, no asesoramiento jurídico.</div>
+        </section>
+
+        <section class="slide" id="mapa-normativo">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>1. Mapa del marco normativo</h2>
+            <p>El marco normativo de protección de datos en España se estructura en varias normas y regulaciones que rigen el tratamiento de datos personales:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Norma</th><th>Ámbito principal</th><th>Ejemplo de aplicación</th></tr></thead>
+                    <tbody>
+                        <tr><td>RGPD y LOPDGDD</td><td>Datos personales y derechos de las personas.</td><td>Controlar accesos a expedientes de clientes.</td></tr>
+                        <tr><td>ENS · RD 311/2022</td><td>Seguridad de sistemas del sector público y proveedores dentro de su ámbito.</td><td>Clasificar sistemas y aplicar medidas proporcionales al riesgo.</td></tr>
+                        <tr><td>RDL 12/2018 y normativa de desarrollo</td><td>Seguridad de redes y sistemas de información para los sujetos incluidos.</td><td>Gestionar y notificar determinados incidentes significativos.</td></tr>
+                        <tr><td>Directiva NIS2 · UE 2022/2555</td><td>Marco europeo de ciberseguridad para entidades esenciales e importantes.</td><td>Revisar obligaciones sectoriales y su transposición vigente.</td></tr>
+                        <tr><td>LSSI-CE · Ley 34/2002</td><td>Servicios de la sociedad de la información y comercio electrónico.</td><td>Información del prestador y comunicaciones comerciales.</td></tr>
+                        <tr><td>Código Penal</td><td>Conductas delictivas relacionadas con sistemas, datos, intimidad y fraude.</td><td>Acceso no autorizado, daños o estafa mediante manipulación informática.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>La norma aplicable se determina por contexto. No toda empresa está sometida a todas las obligaciones sectoriales; documentar el análisis de aplicabilidad evita asumirlo.</p>
+        </section>
+
+        <section class="slide" id="roles-privacidad">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>2. Quién interviene en el tratamiento de datos</h2>
+            <p>El RGPD asigna responsabilidades según las decisiones y funciones reales, no solo según el nombre que aparezca en un contrato.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Rol</th><th>Responsabilidad principal</th><th>Ejemplo en una plataforma educativa</th></tr></thead>
+                    <tbody>
+                        <tr><td>Persona interesada</td><td>Persona a quien pertenecen los datos y cuyos derechos deben respetarse.</td><td>Estudiante con cuenta y expediente.</td></tr>
+                        <tr><td>Responsable del tratamiento</td><td>Decide fines y medios del tratamiento y responde de sus obligaciones.</td><td>Centro que determina el uso de la plataforma.</td></tr>
+                        <tr><td>Encargado del tratamiento</td><td>Trata datos por cuenta del responsable y conforme a sus instrucciones.</td><td>Proveedor de alojamiento que almacena la plataforma.</td></tr>
+                        <tr><td>Delegado de protección de datos</td><td>Informa y asesora, supervisa y coopera cuando la designación es obligatoria o se ha nombrado.</td><td>Canal de consulta sobre una brecha o evaluación de privacidad.</td></tr>
+                        <tr><td>Autoridad de control</td><td>Supervisa el cumplimiento y ejerce las competencias legales.</td><td>AEPD, según el caso y ámbito.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flow" aria-label="Relación entre responsable y proveedor">
+                <div class="node">Persona interesada<small>sus datos</small></div><b aria-hidden="true">→</b>
+                <div class="node">Responsable<small>define el propósito</small></div><b aria-hidden="true">→</b>
+                <div class="node">Encargado<small>presta el servicio</small></div>
+            </div>
+           
+            <div class="note">El proveedor no pasa a ser encargado solo por almacenar información: hay que revisar quién decide finalidades y medios y qué establece el contrato.</div>
+        </section>
+
+        <section class="slide" id="proteccion-datos">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>3. Datos personales y privacidad</h2>
+            <p>El RGPD regula el tratamiento de información relativa a personas identificadas o identificables. La LOPDGDD complementa su aplicación en España.</p>
+            <div class="two-col">
+                <div class="info-box">
+                    <strong>Principios que se reflejan en la operación</strong>
+                    <ul>
+                        <li>Finalidad definida y base jurídica adecuada.</li>
+                        <li>Recoger solo los datos necesarios.</li>
+                        <li>Conservarlos durante el tiempo previsto.</li>
+                        <li>Proteger confidencialidad, integridad y disponibilidad.</li>
+                    </ul>
+                </div>
+                <div class="success-box">
+                    <strong>Controles técnicos observables</strong>
+                    <ul>
+                        <li>Roles de acceso y revisión de permisos.</li>
+                        <li>Cifrado y gestión de claves.</li>
+                        <li>Registro de accesos y cambios.</li>
+                        <li>Copias de seguridad y pruebas de restauración.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="note"><strong>Ejemplo:</strong> una aplicación de reservas no necesita guardar una copia del documento de identidad si basta con verificar un dato y conservar el resultado mínimo requerido.</div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Dato del ejemplo</th><th>Clasificación orientativa</th><th>Medida proporcionada</th></tr></thead>
+                    <tbody>
+                        <tr><td>Nombre y correo</td><td>Dato personal si identifica a una persona.</td><td>Acceso por función y retención definida.</td></tr>
+                        <tr><td>Ubicación precisa</td><td>Dato personal que puede revelar hábitos o desplazamientos.</td><td>Recoger solo cuando la función lo necesita y limitar conservación.</td></tr>
+                        <tr><td>Información de salud</td><td>Categoría especial de datos personales en el RGPD.</td><td>Acceso muy restringido y tratamiento con garantías aplicables.</td></tr>
+                        <tr><td>Contraseña o token</td><td>Secreto de autenticación; puede estar vinculado a una persona.</td><td>No registrar en claro; proteger, rotar y revocar cuando proceda.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="media-grid">
+                <figure class="diagram">
+                    <img src="../../assets/linkia/secure-access-permissions.jpg" alt="Ilustración sobre control de acceso y permisos de usuario" />
+                    <figcaption><strong>Acceso según función:</strong> cada rol debe consultar solo los datos que necesita; revocar el permiso cuando cambia su responsabilidad.</figcaption>
+                </figure>
+                
+            </div>
+        </section>
+
+        <section class="slide" id="brecha-datos">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>4. Brechas de datos: actuar y registrar</h2>
+            <div class="diagram">
+                <img src="../../assets/linkia/brecha-ciberataque-generica.jpg" alt="Ilustración de un proceso de respuesta ante una brecha de datos" />
+            </div>
+            <p>Una brecha de datos personales puede afectar a la confidencialidad, integridad o disponibilidad. Un incidente técnico no es automáticamente una brecha notificable: se analiza el riesgo para las personas y se sigue el procedimiento de la organización.</p>
+            <ol>
+                <li><strong>Detectar y registrar:</strong> cuándo se conoció, sistemas afectados y hechos observados.</li>
+                <li><strong>Contener:</strong> limitar accesos o exposición sin destruir evidencia necesaria.</li>
+                <li><strong>Evaluar:</strong> tipos y volumen de datos, personas afectadas y posibles consecuencias.</li>
+                <li><strong>Escalar:</strong> informar al responsable de privacidad y al equipo de seguridad.</li>
+                <li><strong>Decidir y documentar:</strong> el responsable determina notificaciones y acciones conforme a la norma aplicable.</li>
+            </ol>
+             
+            <div class="warning-box">El RGPD establece, cuando procede, notificar a la autoridad de control sin dilación indebida y, si es posible, dentro de las 72 horas desde que se tiene constancia. Si es probable un alto riesgo para las personas, puede ser necesario comunicárselo también a ellas. La decisión corresponde al responsable del tratamiento.</div>
+        </section>
+
+        <section class="slide" id="ejemplos-brechas">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>5. Ejemplos: ¿qué hay que evaluar?</h2>
+            <p>La misma señal técnica puede tener impactos distintos según los datos, el cifrado, quién tuvo acceso y si se puede recuperar la información.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Escenario</th><th>Daño posible</th><th>Primeras comprobaciones</th><th>No concluir automáticamente</th></tr></thead>
+                    <tbody>
+                        <tr><td>Correo con datos enviado a destinatario equivocado.</td><td>Divulgación de datos personales.</td><td>Qué datos contenía, quién lo recibió, acceso o reenvío.</td><td>Que la persona receptora lo haya abierto o difundido.</td></tr>
+                        <tr><td>Portátil cifrado perdido.</td><td>Acceso a datos o sesiones si las claves/token estaban expuestos.</td><td>Estado del cifrado, bloqueo, sesiones activas y copias.</td><td>Que el cifrado por sí solo cierre toda evaluación.</td></tr>
+                        <tr><td>Servidor con ficheros inaccesibles tras malware.</td><td>Pérdida de disponibilidad y posible exposición adicional.</td><td>Alcance, copias, cuentas afectadas y señales de extracción.</td><td>Que sea solo un problema de disponibilidad.</td></tr>
+                        <tr><td>Cámara IoT accesible con credenciales débiles.</td><td>Exposición de imagen, audio o presencia.</td><td>Registros, periodo, alcance, configuración y usuarios con acceso.</td><td>Que cualquier acceso implique automáticamente el mismo deber de notificación.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flow" aria-label="Evaluación de una posible brecha de datos">
+                <div class="node">¿Hay datos personales?<small>identificar contenido</small></div><b aria-hidden="true">→</b>
+                <div class="node">¿Qué ocurrió?<small>confidencialidad / integridad / disponibilidad</small></div><b aria-hidden="true">→</b>
+                <div class="node">Valorar riesgo<small>personas y consecuencias</small></div><b aria-hidden="true">→</b>
+                <div class="node">Responsable decide<small>documentar notificación</small></div>
+            </div>
+            <div class="diagram">
+                <img src="../../assets/linkia/seguimiento-plan-accion-brecha-datos.png" alt="Ilustración de un proceso de respuesta ante una brecha de datos" />
+            </div>
+        </section>
+
+        <section class="slide" id="ciberseguridad-normas">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>6. Ciberseguridad y obligaciones</h2>
+            <p>El ENS, el RDL 12/2018 y la Directiva NIS2 conforman los tres pilares fundamentales de la normativa de ciberseguridad en España, articulando la protección tanto del sector público como de los servicios esenciales e infraestructuras críticas.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Marco</th><th>Ambito</th><th>Qué aporta</th><th>Qué documentar</th></tr></thead>
+                    <tbody>
+                        <tr><td>ENS</td><td>Sector público</td><td>Principios y medidas para proteger sistemas dentro de su ámbito.</td><td>Categorización, análisis, medidas, responsables y evidencias.</td></tr>
+                        <tr><td>RDL 12/2018</td><td>Sector privado</td><td>Marco español de seguridad de redes y sistemas para entidades incluidas.</td><td>Gestión de incidentes y comunicaciones requeridas.</td></tr>
+                        <tr><td>NIS2</td><td>Directiva europea</td><td>Medidas de gestión de riesgos y notificación para entidades en su ámbito.</td><td>Identificar sector, tamaño, entidad y normativa nacional aplicable.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>La NIS2 no debe tratarse como una obligación idéntica para cualquier organización: hay que comprobar ámbito, transposición nacional vigente y normas sectoriales.</p>
+            <div class="info-box"><strong>Ejemplo:</strong> un proveedor que opera un servicio para una administración puede tener que demostrar controles contractuales y evidencias ENS, aunque su negocio no sea una administración pública.</div>
+                
+        </section>
+
+        <section class="slide" id="servicios-delitos">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+                <h2>7. Servicios digitales y conductas ilícitas</h2>
+                <p>Los servicios de la sociedad de la información y comercio electrónico están regulados por la LSSI-CE, mientras que el Código Penal tipifica distintas conductas delictivas relacionadas con sistemas, datos y fraude.</p>
+                    <div class="two-col">
+                <div style="background: #dcddde; padding: 12px; border-radius: 8px; border: 1px solid #d9e6ef;">
+                    <h3>LSSI-CE</h3>
+                    <p>Regula aspectos de servicios de la sociedad de la información y comercio electrónico, como la información del prestador, contratación y comunicaciones comerciales.</p>
+                    <p><strong>Ejemplo:</strong> una tienda online debe mostrar información del titular y permitir identificar claramente una comunicación publicitaria.</p>
+                </div>
+                <div style="background: #dcddde; padding: 12px; border-radius: 8px; border: 1px solid #d9e6ef;">
+                    <h3>Código Penal</h3>
+                    <p>Tipifica distintas conductas, no una única categoría general de “delito informático”. Entre otras, pueden existir delitos contra la intimidad, daños informáticos o estafas cometidas mediante manipulación.</p>
+                    <p><strong>Ejemplo:</strong> acceder sin autorización a datos ajenos o alterar un servicio puede tener consecuencias legales, aunque se haga desde una cuenta técnicamente accesible.</p>
+                </div>
+            </div>
+            <div class="warning-box"><strong>Regla profesional:</strong> disponer de una herramienta o conocer una vulnerabilidad no autoriza a probarla en sistemas de terceros. El análisis técnico debe tener autorización, alcance y registro explícitos.</div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Situación</th><th>Qué registrar técnicamente</th><th>Por qué puede ser relevante</th></tr></thead>
+                    <tbody>
+                        <tr><td>Acceso a una cuenta sin autorización.</td><td>Hora, cuenta, logs disponibles y medidas de contención.</td><td>Puede afectar a intimidad, confidencialidad o disponibilidad.</td></tr>
+                        <tr><td>Manipulación de una transacción en línea.</td><td>Identificador de transacción, cambios y autorizaciones.</td><td>Puede existir perjuicio patrimonial y fraude.</td></tr>
+                        <tr><td>Servicio de comercio electrónico sin información clara del prestador.</td><td>Versión publicada, URL, fecha y captura verificable.</td><td>La LSSI-CE regula obligaciones de ciertos prestadores.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <figure class="diagram">
+                <img src="../../assets/linkia/LSSI.jpg" alt="Ley de Servicios de la Sociedad de la Información y de Comercio Electrónico" />
+                <figcaption>Referencia visual a la LSSI-CE; la aplicación concreta depende del tipo de servicio y de la normativa vigente.</figcaption>
+            </figure>
+        </section>
+
+        <section class="slide" id="documentacion">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>8. Documentación de seguridad útil</h2>
+            <p>La documentación de seguridad debe ser suficiente para demostrar que se han aplicado medidas, que se han seguido procedimientos y que se ha evaluado el riesgo. Debe ser clara, concisa y actualizada.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Documento</th><th>Pregunta que responde</th><th>Contenido mínimo</th></tr></thead>
+                    <tbody>
+                        <tr><td>Inventario de activos</td><td>¿Qué protegemos y quién lo mantiene?</td><td>Identificador, responsable, ubicación, versión y criticidad.</td></tr>
+                        <tr><td>Registro de riesgos</td><td>¿Qué puede ocurrir y qué impacto tendría?</td><td>Activo, escenario, probabilidad, impacto, control y riesgo residual.</td></tr>
+                        <tr><td>Procedimiento</td><td>¿Quién hace qué y en qué orden?</td><td>Alcance, roles, pasos, escalado y evidencias esperadas.</td></tr>
+                        <tr><td>Informe de incidente</td><td>¿Qué pasó, qué se hizo y qué queda pendiente?</td><td>Cronología, alcance, evidencia, impacto, decisiones y seguimiento.</td></tr>
+                        <tr><td>Plan de mejora</td><td>¿Cómo reducimos el riesgo y verificamos el resultado?</td><td>Acción, responsable, prioridad, plazo, indicador y evidencia de cierre.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>La documentación debe tener versión, propietario, fecha de revisión y nivel de acceso. Se conserva lo necesario, evitando duplicar datos personales o secretos.</p>
+            <div class="example-card"><strong>Ejemplo de registro de activo:</strong> <code>IOT-GW-03</code> · gateway del almacén · responsable: Operaciones · red: VLAN IoT · firmware: 2.4.1 · criticidad: alta · última revisión: 03/12/2026. Si un dato no se conoce, se marca como pendiente y se asigna quién lo confirmará.</div>
+            <figure class="diagram">
+                <img src="../../assets/linkia/documentacion-tecnica.jpeg" alt="Ilustración de elaboración de documentación técnica con informes y datos" />
+                <figcaption>La documentación técnica debe explicar el sistema, sus cambios y las evidencias que permiten verificar su estado.</figcaption>
+            </figure>
+        </section>
+
+        <section class="slide" id="control-documental">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+                <h2>9. Control de versiones y acceso</h2>
+                <p>La documentación también puede contener topología, vulnerabilidades, datos personales o procedimientos de recuperación. Debe protegerse como un activo.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Campo de control</th><th>Ejemplo</th><th>Qué evita</th></tr></thead>
+                        <tbody>
+                            <tr><td>Identificador y versión</td><td>IR-04 · v1.3</td><td>Usar copias distintas sin saber cuál es la vigente.</td></tr>
+                            <tr><td>Propietario y aprobador</td><td>Responsable de seguridad / jefe de servicio.</td><td>Procedimientos sin revisión ni responsabilidad.</td></tr>
+                            <tr><td>Fecha y próxima revisión</td><td>Revisado 03/12/2026 · revisión anual o ante cambio.</td><td>Instrucciones obsoletas.</td></tr>
+                            <tr><td>Clasificación y permisos</td><td>Interno · lectura para soporte; edición restringida.</td><td>Divulgación o cambios no autorizados.</td></tr>
+                            <tr><td>Historial de cambios</td><td>v1.2: añade revocación de certificados; autor y motivo.</td><td>Perder el contexto y la trazabilidad de una modificación.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                    <figure class="diagram">
+                        <img src="../../assets/linkia/Información-documentada.jpg" alt="Ejemplo visual de documentos organizados" />
+                        <figcaption>Una carpeta compartida también requiere propietario, permisos y política de conservación.</figcaption>
+                    </figure>
+                    
+                
+        </section>
+
+        <section class="slide" id="informe-incidente">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+                <h2>10. Estructura de un informe de incidente</h2>
+            <ol>
+                <li><strong>Resumen ejecutivo:</strong> qué servicio se vio afectado y situación actual.</li>
+                <li><strong>Alcance:</strong> activos, cuentas, periodo y datos potencialmente afectados.</li>
+                <li><strong>Cronología:</strong> hora, evento, fuente y acción tomada.</li>
+                <li><strong>Evidencias:</strong> identificador, origen, responsable de custodia y almacenamiento protegido.</li>
+                <li><strong>Impacto y respuesta:</strong> efectos confirmados, medidas y decisiones pendientes.</li>
+                <li><strong>Conclusión y seguimiento:</strong> causa conocida o hipótesis, acciones, responsable y fecha.</li>
+            </ol>
+            <div class="flow" aria-label="Flujo de información del informe de incidente">
+                <div class="node">Detección<small>alerta o aviso</small></div><b aria-hidden="true">→</b>
+                <div class="node">Registro<small>hechos y tiempos</small></div><b aria-hidden="true">→</b>
+                <div class="node">Evaluación<small>alcance e impacto</small></div><b aria-hidden="true">→</b>
+                <div class="node">Decisión<small>contención y escalado</small></div><b aria-hidden="true">→</b>
+                <div class="node">Seguimiento<small>acciones y cierre</small></div>
+            </div>
+            <pre><code>INC-00014 | Estado: contenido
+Activo: broker MQTT del edificio A
+Detección: 09:14 | Fuente: alerta de autenticación
+Hecho confirmado: credencial de sensor retirada usada desde un origen no esperado
+Acción: identidad revocada; acceso del equipo aislado
+Evidencia: logs del broker, copia de solo lectura, hash registrado
+Pendiente: revisar otros dispositivos y rotar credenciales relacionadas
+Responsable: equipo de sistemas | Próxima revisión: 16:00</code></pre>
+            <div class="note">El ejemplo es ficticio. Separa hechos confirmados de hipótesis y no incluyas contraseñas, tokens ni datos personales que no sean necesarios.</div>
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>Hora</th><th>Observación</th><th>Tipo de dato</th></tr></thead>
+        <tbody>
+            <tr><td>09:14</td><td>Alerta de autenticación desde origen no habitual.</td><td>Hecho observado en log.</td></tr>
+            <tr><td>09:22</td><td>Se revoca la identidad del sensor retirado.</td><td>Acción ejecutada; guardar referencia del cambio.</td></tr>
+            <tr><td>09:40</td><td>Se revisan otros dispositivos con la misma política.</td><td>Alcance en evaluación.</td></tr>
+            <tr><td>10:05</td><td>No hay evidencia confirmada de lectura de datos.</td><td>Conclusión provisional, no garantía de ausencia.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+        </section>
+
+        <section class="slide" id="evidencias">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+<h2>11. Evidencias y trazabilidad</h2>
+            <p>Un informe útil permite reconstruir decisiones y verificar que una evidencia no se ha alterado inadvertidamente.</p>
+            <div class="two-col">
+                <div class="success-box">
+                    <strong>Registrar</strong>
+                    <ul>
+                        <li>Fecha y hora con zona horaria.</li>
+                        <li>Origen, sistema y método de adquisición.</li>
+                        <li>Persona que recoge y transfiere el elemento.</li>
+                        <li>Hash criptográfico cuando corresponda.</li>
+                    </ul>
+                </div>
+                <div class="warning-box">
+                    <strong>Proteger</strong>
+                    <ul>
+                        <li>Acceso limitado y almacenamiento controlado.</li>
+                        <li>Original preservado y copia de trabajo separada.</li>
+                        <li>Registro de accesos y transferencias.</li>
+                        <li>Retención y borrado según política aplicable.</li>
+                    </ul>
+                </div>
+            </div>
+            <p><strong>Ejemplo técnico:</strong> al conservar un fichero de log, se registra el sistema de origen y se calcula un SHA-256 sobre la copia preservada. El hash ayuda a detectar cambios posteriores, pero por sí solo no demuestra quién generó el fichero ni que su contenido sea verdadero.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Windows PowerShell</h3>
+                    <pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\evidence.log</code></pre>
+                </div>
+                <div>
+                    <h3>Linux</h3>
+                    <pre><code class="language-bash">sha256sum evidence.log</code></pre>
+                </div>
+            </div>
+            <div class="example-card"><strong>Uso correcto:</strong> calcula el hash sobre una copia de trabajo identificada, registra herramienta, fecha y resultado y conserva el original protegido. No edites el original ni incluyas en el informe datos que no hagan falta.</div>
+        </section>
+
+        
+
+        <section class="slide" id="plan-mejora">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>12. Del hallazgo al plan de mejora</h2>
+            <p>Los hallazgos de auditorías internas, incidentes o pruebas se convierten en planes de mejora al asignar prioridad, responsable, plazo y evidencia verificable.</p>
+            <div class="flow" aria-label="Ciclo de mejora de seguridad">
+                <div class="node">Hallazgo</div><b aria-hidden="true">→</b>
+                <div class="node">Priorizar</div><b aria-hidden="true">→</b>
+                <div class="node">Asignar acción</div><b aria-hidden="true">→</b>
+                <div class="node">Verificar</div><b aria-hidden="true">→</b>
+                <div class="node">Revisar riesgo</div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Hallazgo</th><th>Acción y prioridad</th><th>Responsable / fecha</th><th>Indicador verificable</th><th>Evidencia de cierre</th></tr></thead>
+                    <tbody>
+                        <tr><td>Broker acepta conexiones sin cifrar.</td><td>Habilitar TLS, validar certificados y retirar el listener inseguro. Alta.</td><td>Equipo IoT / fecha acordada.</td><td>0 conexiones aceptadas por el listener antiguo.</td><td>Configuración aprobada y resultado de verificación.</td></tr>
+                        <tr><td>Sensores comparten credencial.</td><td>Asignar identidad por dispositivo y revocar la clave compartida. Alta.</td><td>Operaciones / próxima ventana.</td><td>Todos los sensores tienen identidad individual activa.</td><td>Inventario y prueba de permisos por identidad.</td></tr>
+                        <tr><td>Logs no tienen revisión asignada.</td><td>Definir alertas, responsable y periodo de retención. Media.</td><td>Seguridad / fecha acordada.</td><td>Alertas críticas revisadas según calendario.</td><td>Alerta de prueba y registro de revisión.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>PDCA:</strong> Planifica el objetivo y la prioridad; Haz la acción; Verifica con evidencia e indicadores; Actúa ajustando el control. Ejemplos: KPI de restauraciones correctas y KRI de incidentes repetidos o activos sin actualizar. Si no puede mitigarse, registra el riesgo residual y quién lo acepta.</p>
+            <div class="note"><strong>Criterio de cierre:</strong> una tarea no se cierra con «configurado»; se cierra cuando existe evidencia de que el control funciona y el riesgo residual ha sido revisado.</div>
+        </section>
+
+        <section class="slide" id="tutorial-guia-entrega">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP" />
+            <h2>Tutorial de actividades</h2>
+            <p>Mediante estas actividades, se practican los conceptos y técnicas para documentar incidentes, proteger evidencias y proponer mejoras.</p>
+            <h3>¿Dónde encontrar información sobre estas actividades?</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Actividad</th><th>Material de la UT7</th><th>Qué completa el tutorial</th></tr></thead>
+                    <tbody>
+                        <tr><td>1. Plan de respuesta</td><td>Brechas y evaluación (4–5); informes y evidencias (10–11).</td><td>Roles, clasificación, comunicación y secuencia de respuesta.</td></tr>
+                        <tr><td>2. Análisis con SIEM</td><td>Estructura de informe y trazabilidad (10–11).</td><td>Filtrar alertas, correlacionar eventos y documentar resultados.</td></tr>
+                        <tr><td>3. Continuidad del negocio</td><td>Controles de privacidad y copias (3); documentación (8–9); mejora (12).</td><td>Análisis de impacto, RTO/RPO y estrategias de recuperación.</td></tr>
+                        <tr><td>4. Simulacro</td><td>Informe, evidencias y seguimiento (10–12).</td><td>Diseño del ejercicio, registro de decisiones y lecciones aprendidas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="two-col">
+                <div class="info-box">
+                    <strong>Caso guía ficticio</strong>
+                    <p>El SIEM registra actividad anómala en el broker MQTT de control de accesos de un edificio. El equipo lo aísla para contener el riesgo y debe mantener el servicio con un procedimiento alternativo mientras investiga y recupera.</p>
+                </div>
+                <div class="success-box">
+                    <strong>Prepara un documento con los siguientes elementos:</strong>
+                    <p>Incluye portada, alcance, versión, fecha, responsables, fuentes, conclusiones y anexos. Separa hechos de hipótesis y no adjuntes contraseñas ni datos personales innecesarios.</p>
+                </div>
+            </div>
+           </section>
+
+      
+       
+    </div>
+</body>
+</html>

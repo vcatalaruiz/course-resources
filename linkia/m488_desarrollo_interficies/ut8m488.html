@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Preparación, optimización, empaquetado, instalación, despliegue y actualización de aplicaciones con interfaz gráfica.">
+    <title>UT8 · Empaquetado y distribución de aplicaciones</title>
+    <link href="../style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="deck">
+        <section class="slide cover" id="portada">
+            <div style="max-width: 60%;">
+                <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                <div class="title">UT8 - Empaquetado y distribución de aplicaciones</div>
+                <div class="subtitle">Desarrollo de Interfaces</div>
+                </div>
+            <div class="logo-first-page">
+                <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+            </div>
+        </section>
+        <main>
+        <section class="slide toc" id="indice" aria-labelledby="indice-titulo">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2 id="indice-titulo">En esta unidad</h2>
+            <ul>
+                <li><a href="#preparacion">Preparación del proyecto</a></li>
+                <li><a href="#flujo-entrega">Flujo de entrega</a></li>
+                <li><a href="#verificacion">Verificación local</a></li>
+                <li><a href="#optimizacion">Optimización y build</a></li>
+                <li><a href="#instalador">Empaquetado e instaladores</a></li>
+                <li><a href="#despliegue">Despliegue y distribución</a></li>
+                <li><a href="#versiones">Versiones y actualizaciones</a></li>
+                <li><a href="#repaso">Repaso y lista de salida</a></li>
+            </ul>
+        </section>
+
+        <section class="slide" id="objetivos">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>Objetivos de aprendizaje</h2>
+            <p>Preparar los recursos necesarios, verificar la aplicación antes de distribuirla, automatizar la optimización y elegir un canal de publicación y actualización adecuado.</p>
+            <ol style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 0; list-style: none;">
+                <li class="info-box"><strong>1.</strong> Preparar archivos</li>
+                <li aria-hidden="true">→</li>
+                <li class="info-box"><strong>2.</strong> Verificar</li>
+                <li aria-hidden="true">→</li>
+                <li class="info-box"><strong>3.</strong> Construir paquete</li>
+                <li aria-hidden="true">→</li>
+                <li class="info-box"><strong>4.</strong> Distribuir</li>
+                <li aria-hidden="true">→</li>
+                <li class="info-box"><strong>5.</strong> Actualizar</li>
+            </ol>
+            <div class="info-box">
+                <strong>Dos destinos, dos entregas:</strong> una aplicación web estática se publica como archivos que sirve un servidor. Una aplicación de escritorio suele distribuirse mediante un instalador. No son paquetes intercambiables: selecciona el flujo que corresponda al tipo de aplicación.
+            </div>
+        </section>
+
+        <section class="slide" id="preparacion">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>1. Preparación de la aplicación</h2>
+            <p>Una estructura clara evita rutas rotas y permite identificar qué archivos deben incluirse en la entrega. Mantén separados el código fuente, la configuración privada y el resultado generado.</p>
+            <pre><code>mi-aplicacion/
+├── index.html
+├── css/
+│   └── estilos.css
+├── js/
+│   ├── app.js
+│   └── validaciones.js
+├── assets/
+│   ├── logo.png
+│   └── iconos/
+├── public/
+└── package.json</code></pre>
+            <ul>
+                <li>Usa nombres descriptivos, consistentes y sin diferencias de mayúsculas inesperadas.</li>
+                <li>Guarda imágenes, fuentes e iconos en una ubicación conocida.</li>
+                <li>Conserva los fuentes editables; no sustituyas el proyecto por la carpeta de salida.</li>
+                <li>No incluyas archivos temporales, copias antiguas ni credenciales en el paquete público.</li>
+            </ul>
+            
+        </section>
+
+        <section class="slide" id="flujo-entrega">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>Flujo de entrega: web y escritorio</h2>
+            <p>Las etapas son parecidas, pero el artefacto final y el canal de distribución dependen del tipo de aplicación.</p>
+            <div class="two-col">
+                <div class="info-box">
+                    <h3>Aplicación web</h3>
+                    <ol>
+                        <li><strong>Preparar:</strong> organizar HTML, CSS, JavaScript y recursos.</li>
+                        <li><strong>Verificar:</strong> probar navegación, formularios, consola y tamaños de pantalla.</li>
+                        <li><strong>Construir:</strong> generar la versión optimizada, por ejemplo, en <code>dist/</code>.</li>
+                        <li><strong>Distribuir:</strong> publicar los archivos en un hosting.</li>
+                        <li><strong>Actualizar:</strong> reconstruir, volver a publicar y comprobar la caché.</li>
+                    </ol>
+                    <p><strong>Entrega:</strong> archivos estáticos publicados y URL de acceso.</p>
+                </div>
+                <div class="success-box">
+                    <h3>Aplicación de escritorio</h3>
+                    <ol>
+                        <li><strong>Preparar:</strong> reunir ejecutable, bibliotecas y recursos.</li>
+                        <li><strong>Verificar:</strong> probar en un equipo limpio, incluida la desinstalación.</li>
+                        <li><strong>Construir:</strong> generar un instalador con las opciones previstas.</li>
+                        <li><strong>Distribuir:</strong> entregar instalador, versión e instrucciones.</li>
+                        <li><strong>Actualizar:</strong> publicar la nueva versión y probar la actualización.</li>
+                    </ol>
+                    <p><strong>Entrega:</strong> instalador probado y documentación de instalación.</p>
+                </div>
+            </div>
+            <p><strong>Ejemplo:</strong> ReservasCentro web se entrega como <code>dist/</code> en un hosting; ReservasCentro escritorio se entrega como <code>Reservas-Setup.exe</code>.</p>
+        </section>
+
+        <section class="slide" id="verificacion">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>2. Verificación en entorno local</h2>
+            <p>Antes de publicar, ejecuta la aplicación en condiciones próximas a las de uso. Una página que abre desde el editor no necesariamente funciona igual servida desde un servidor.</p>
+            <h3>Prueba guiada con Live Server</h3>
+            <ol>
+                <li>Abre la carpeta del proyecto en VS Code.</li>
+                <li>Inicia Live Server y carga la página principal.</li>
+                <li>Recorre las pantallas y prueba enlaces y formularios con datos válidos e inválidos.</li>
+                <li>Abre las herramientas del navegador (F12) y revisa consola y red.</li>
+                <li>Repite la comprobación en más de un tamaño de pantalla y navegador.</li>
+            </ol>
+            <div class="success-box">
+                <strong>Lista mínima de comprobación</strong>
+                <ul>
+                    <li>La página principal carga sin errores.</li>
+                    <li>Los enlaces internos, estilos, scripts e imágenes responden.</li>
+                    <li>Las validaciones muestran mensajes comprensibles.</li>
+                    <li>No hay errores de JavaScript o recursos con respuesta fallida.</li>
+                    <li>La interfaz sigue siendo usable con pantalla estrecha y teclado.</li>
+                </ul>
+            </div>
+            
+        </section>
+
+        <section class="slide" id="optimizacion">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>3. Herramientas de empaquetado y optimización</h2>
+            <h3>3.1 Minificación y agrupación</h3>
+            <p><strong>Minificar</strong> reduce espacios, comentarios y formato que no son necesarios para ejecutar el código. <strong>Agrupar (bundling)</strong> combina módulos o recursos para que el navegador pueda cargarlos como parte de una salida preparada.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Fuente legible</h3>
+                    <pre><code>function saludo(nombre) {
+  // Mensaje de bienvenida
+  return "Hola, " + nombre;
+}</code></pre>
+                </div>
+                <div>
+                    <h3>Salida minificada (ejemplo)</h3>
+                    <pre><code>function saludo(n){return"Hola, "+n}</code></pre>
+                </div>
+            </div>
+            <p>El ejemplo solo ilustra el cambio de formato; no edites manualmente la salida generada. Conserva los archivos fuente legibles y genera los optimizados en una carpeta como <code>dist/</code>.</p>
+
+            <h3>3.2 Automatización con Vite</h3>
+            <p>Vite es una herramienta que proporciona servidor de desarrollo y crea una salida de producción. Un flujo básico:</p>
+            <pre><code>npm create vite@latest
+cd mi-proyecto
+npm install
+npm run dev       # probar durante el desarrollo
+npm run build     # generar la versión de producción en dist/</code></pre>
+            <p>Webpack ofrece una configuración más detallada para proyectos que necesitan controlar loaders, plugins y etapas del empaquetado. Parcel es otra alternativa con configuración inicial reducida.</p>
+            <div class="info-box">
+                <strong>Regla de calidad:</strong> prueba también la carpeta generada. Un build correcto confirma que se creó la salida, no que todos los flujos de usuario funcionen.
+            </div>
+        </section>
+
+        <section class="slide" id="instalador">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>4. Empaquetado e instaladores de escritorio</h2>
+            <p>Cuando el destino es una aplicación de escritorio, el paquete debe incluir ejecutable, bibliotecas y recursos necesarios, documentación y configuración de ejemplo. Un asistente puede personalizarse con nombre, icono, ruta, licencia y opciones de instalación.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Tipos de instalación</h3>
+                    <ul>
+                        <li><strong>Típica:</strong> componentes esenciales y opciones recomendadas.</li>
+                        <li><strong>Completa:</strong> incluye todos los recursos opcionales.</li>
+                        <li><strong>Personalizada:</strong> permite elegir componentes y carpeta de destino.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Herramientas y validación</h3>
+                    <ul>
+                        <li>Genera la versión de distribución desde la configuración <strong>Release</strong> del IDE.</li>
+                        <li>Herramientas como Inno Setup o NSIS permiten definir instaladores mediante scripts.</li>
+                        <li>Prueba instalación, accesos, actualización y desinstalación en un entorno limpio.</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>Ejemplo reducido de script Inno Setup</h3>
+            <pre><code>[Setup]
+AppName=Reservas
+AppVersion=1.0.0
+DefaultDirName={autopf}\Reservas
+OutputDir=output
+OutputBaseFilename=Reservas-Setup
+
+[Files]
+Source: "publish\Reservas.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "publish\assets\*"; DestDir: "{app}\assets"; Flags: recursesubdirs
+
+[Icons]
+Name: "{autoprograms}\Reservas"; Filename: "{app}\Reservas.exe"</code></pre>
+            <p>El instalador debe crear un desinstalador funcional y dejar clara la ubicación de datos que deban conservarse.</p>
+            <h3>Instalación desatendida</h3>
+            <p>Un administrador puede automatizar una instalación con los parámetros silenciosos que admita el generador. Por ejemplo, Inno Setup permite:</p>
+            <pre><code>Reservas-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART</code></pre>
+            <div class="warning-box"><strong>Comprueba antes de automatizar:</strong> ejecuta el modo silencioso en una máquina de prueba, valida el código de salida, registra errores y verifica la desinstalación. Los parámetros pueden variar según la herramienta y su versión.</div>
+          
+        </section>
+
+        <section class="slide" id="despliegue">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>5. Despliegue y distribución</h2>
+            <p>Desplegar es publicar la versión preparada en el entorno donde se utilizará. La elección depende de si se trata de una prueba local, una web estática o una aplicación con servicios de servidor.</p>
+            <div style="overflow-x: auto;">
+                <table class="unit-table">
+                    <thead><tr><th>Opción</th><th>Uso típico</th><th>Pasos principales</th></tr></thead>
+                    <tbody>
+                        <tr><td>Servidor local</td><td>Pruebas o red interna.</td><td>Servir la carpeta de salida y probar la URL local.</td></tr>
+                        <tr><td>FTP / hosting</td><td>Hosting tradicional.</td><td>Subir el contenido de <code>dist/</code> a la carpeta pública y revisar el dominio.</td></tr>
+                        <tr><td>GitHub Pages</td><td>Sitio estático versionado en Git.</td><td>Publicar el repositorio y configurar el origen de Pages.</td></tr>
+                        <tr><td>Netlify / Vercel</td><td>Despliegue cloud conectado al repositorio.</td><td>Configurar comando de build y carpeta de salida.</td></tr>
+                        <tr><td>Firebase Hosting</td><td>Hosting estático y aplicaciones SPA.</td><td>Preparar CLI, definir carpeta pública y ejecutar el despliegue.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="info-box">
+                <strong>Esquema de publicación web:</strong>
+                <p><code>Git: cambios revisados</code> → <code>npm run build</code> → <code>dist/</code> → <code>hosting</code> → <code>probar URL y recursos</code></p>
+            </div>
+            <p>En una web estática, el servidor entrega HTML, CSS, JavaScript e imágenes. En una aplicación de escritorio, distribuye el instalador firmado o los paquetes previstos; no se debe asumir que el navegador puede ejecutar directamente el programa instalado.</p>
+        </section>
+
+        <section class="slide" id="versiones">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>6. Gestión de versiones y actualizaciones</h2>
+            <p>Git permite registrar cambios, volver a una versión estable y conectar cada publicación con el código que la produjo.</p>
+            <pre><code>git add .
+git commit -m "Publica versión 1.0"
+git tag v1.0.0
+
+# Para publicar una mejora:
+git add .
+git commit -m "Mejora validación del formulario"
+git push origin main</code></pre>
+            <p>Plataformas conectadas al repositorio pueden reconstruir y publicar después de un cambio aprobado. Documenta cada entrega en un changelog y conserva una forma de volver a la versión anterior.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Versiona y comunica</h3>
+                    <ul>
+                        <li>Muestra la versión y fecha de publicación.</li>
+                        <li>Anota cambios, correcciones y requisitos.</li>
+                        <li>Avisa al usuario cuando una actualización requiera acción.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Caché y aplicaciones web</h3>
+                    <ul>
+                        <li>Comprueba que el navegador obtiene los archivos nuevos.</li>
+                        <li>Una PWA puede usar un service worker para gestionar caché.</li>
+                        <li>Planifica el aviso y la activación de la nueva versión.</li>
+                    </ul>
+                </div>
+            </div>
+           
+        </section>
+
+        <section class="slide" id="repaso">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>7. Repaso y lista de salida</h2>
+            <ul>
+                <li>Ordenar los recursos reduce errores y facilita el mantenimiento.</li>
+                <li>Las pruebas locales detectan rutas, formularios y recursos rotos antes de publicar.</li>
+                <li>Minificación y bundling preparan una salida de producción; las herramientas automatizan esas tareas.</li>
+                <li>El canal de distribución depende del tipo de aplicación y de sus usuarios.</li>
+                <li>El instalador debe contemplar componentes, opciones, instalación silenciosa y desinstalación.</li>
+                <li>Git y un registro de cambios ayudan a controlar las versiones desplegadas.</li>
+            </ul>
+            <div class="success-box">
+                <strong>Antes de entregar, confirma:</strong>
+                <ul>
+                    <li>¿Incluí todos los archivos y recursos necesarios, sin secretos?</li>
+                    <li>¿Probé la versión de producción en un entorno limpio?</li>
+                    <li>¿El instalador o la publicación están identificados con su versión?</li>
+                    <li>¿La instalación, actualización y desinstalación están verificadas cuando aplican?</li>
+                    <li>¿La guía explica cómo acceder a la aplicación y reportar incidencias?</li>
+                </ul>
+            </div>
+            <h3>Actividad resuelta: publicar ReservasCentro</h3>
+            <p><strong>Supuesto:</strong> ReservasCentro es una aplicación web de una sola página construida con Vite. El destino principal será un hosting estático; al final se indica qué cambiaría si se entregara como aplicación de escritorio.</p>
+
+            <h3>1. Preparar el proyecto</h3>
+            <p>Se conserva el código fuente, los recursos públicos, <code>package.json</code> y el archivo de bloqueo. Se excluyen dependencias instaladas, salidas antiguas, registros y configuración privada.</p>
+            <pre><code># .gitignore
+node_modules/
+dist/
+.env
+*.log</code></pre>
+
+            <h3>2. Instalar dependencias y verificar</h3>
+            <pre><code>npm ci
+npm run dev</code></pre>
+            <p>En el servidor local se comprueba la navegación, la creación de una reserva, los formularios con datos válidos e inválidos, los tamaños de pantalla y el uso con teclado. También se revisan la consola y la pestaña Red del navegador.</p>
+
+            <h3>3. Construir y probar la versión de producción</h3>
+            <pre><code>npm run build
+npm run preview</code></pre>
+            <p>Vite genera los archivos optimizados en <code>dist/</code>. Se prueba esa salida con la previsualización, se verifica que carguen estilos, scripts e imágenes y se confirma que no se hayan incluido archivos <code>.env</code> ni credenciales.</p>
+
+            <h3>4. Publicar en Netlify</h3>
+            <ol>
+                <li>Conectar el repositorio y seleccionar la rama revisada.</li>
+                <li>Configurar el comando de construcción como <code>npm run build</code>.</li>
+                <li>Indicar <code>dist</code> como carpeta de publicación.</li>
+                <li>Publicar y abrir la URL asignada.</li>
+                <li>Repetir en la URL pública las pruebas principales, incluida la recarga de las rutas si la aplicación usa navegación interna.</li>
+            </ol>
+            <p>La entrega web consiste en los archivos de <code>dist/</code> servidos por el hosting; no se suben <code>node_modules/</code> ni el código de configuración local.</p>
+
+            <h3>5. Identificar la versión y preparar una vuelta atrás</h3>
+            <pre><code>git add .
+git commit -m "Prepara ReservasCentro 1.2.0"
+git tag v1.2.0</code></pre>
+            <p>Se añade al changelog la versión, la fecha, los cambios y los requisitos. Si la publicación falla, se vuelve a desplegar la última versión estable y se comprueba de nuevo la URL pública.</p>
+
+            <h3>Si el destino fuera una aplicación de escritorio</h3>
+            <p>En ese caso no se publica <code>dist/</code> como si fuera un instalador. Se genera una compilación de distribución, se incluyen ejecutable, bibliotecas y recursos y se construye un instalador, por ejemplo con Inno Setup. Después se prueba en un equipo limpio la instalación, el inicio, la actualización, la desinstalación y, si se ofrece, la instalación silenciosa.</p>
+            <div class="info-box"><strong>Resultado de la actividad:</strong> versión web publicada y comprobada, fuentes conservados, secretos excluidos, versión etiquetada y una ruta de recuperación documentada. Para escritorio, se entrega además el instalador validado y sus instrucciones.</div>
+            
+        </section>
+        </main>
+    </div>
+    <div class="footer">
+        <div class="bar">
+            <small>UT8 - Empaquetado y distribución de aplicaciones - LinkiaFP</small>
+            <small><a style="color: #fff;" href="../../index.html">Índice</a> · <a style="color: #fff;" href="ut74882.html">UT7</a> · © Vicente Català Ruiz</small>
+        </div>
+    </div>
+</body>
+
+</html>

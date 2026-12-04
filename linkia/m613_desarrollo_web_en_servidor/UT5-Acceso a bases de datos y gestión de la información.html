@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>UT5 · Acceso a bases de datos y gestión de la información · LinkiaFP</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+        <link rel="stylesheet" href="../style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+        <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+        <script src="../script.js" defer></script>
+        <style>
+        .didactic-image {
+            max-width: 860px;
+            margin: 10px auto 18px;
+            padding: 8px 14px;
+            border: 1px solid #e0e5ef;
+            border-radius: 12px;
+            background: #f8faff;
+        }
+
+        .didactic-image svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .didactic-image figcaption {
+            margin-top: 4px;
+            color: #444;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .slide table {
+            text-align: left;
+        }
+
+        .slide table th,
+        .slide table td {
+            padding: 8px;
+            border: 1px solid #d8dee8;
+        }
+
+        .slide table th {
+            background: #0a7bec;
+        }
+
+        .slide pre {
+            text-align: left;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="deck">
+            <section class="slide cover" id="portada">
+                <div style="max-width: 70%;">
+                    <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                    <div class="title">UT5 · Acceso a bases de datos y gestión de la información</div>
+                    <div class="subtitle">Desarrollo web en entorno servidor · JavaScript</div>
+                </div>
+                <div class="logo-first-page">
+                    <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+                </div>
+            </section>
+            <section class="slide" id="objetivos">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Objetivos de la unidad</h2>
+
+    <ul>
+        <li>Comprender cómo se conectan las aplicaciones a bases de datos.</li>
+        <li>Conocer drivers, librerías y mecanismos de autenticación.</li>
+        <li>Ejecutar consultas SQL para recuperar y modificar datos.</li>
+        <li>Aplicar medidas de seguridad en el acceso a la información.</li>
+        <li>Utilizar consultas preparadas y ORMs.</li>
+        <li>Gestionar permisos y control de acceso.</li>
+        <li>Actualizar datos desde interfaces web de forma segura.</li>
+        <li>Optimizar el rendimiento mediante índices, caché y paginación.</li>
+    </ul>
+</section>
+
+<section class="slide" id="introduccion-bd">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Acceso a bases de datos y gestión de la información</h2>
+    
+    <img src="../../assets/linkia/principales_sgbd.jpg" style="max-width:40%;" alt="Motores de bases de datos">
+    <p>
+        Las bases de datos constituyen el núcleo de la mayoría de las aplicaciones
+        modernas. Permiten almacenar, recuperar y modificar información de forma
+        estructurada y segura.
+    </p>
+
+    <ul>
+        <li>Gestión eficiente de datos.</li>
+        <li>Integridad y consistencia.</li>
+        <li>Disponibilidad y rendimiento.</li>
+        <li>Seguridad de la información.</li>
+    </ul>
+    
+
+    <div class="info-box">
+        <p>
+            Un desarrollador debe dominar tanto SQL como los mecanismos de acceso,
+            seguridad y optimización para construir aplicaciones profesionales.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="drivers-librerias">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Drivers y librerías</h2>
+
+    <p>
+        Para que una aplicación pueda comunicarse con una base de datos necesita
+        utilizar drivers y librerías de acceso.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Elemento</th>
+                <th>Función</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Driver</td>
+                <td>Comunicación con el SGBD.</td>
+            </tr>
+            <tr>
+                <td>Librería</td>
+                <td>Facilita consultas, conexiones y resultados.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="tipos-drivers">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tipos de drivers</h2>
+
+    <ul>
+        <li><strong>Nativos:</strong> optimizados para un SGBD concreto.</li>
+        <li><strong>Genéricos:</strong> permiten trabajar con varios SGBD.</li>
+        <li><strong>Basados en protocolos:</strong> implementan protocolos estándar del servidor.</li>
+    </ul>
+    <p>Ejemplos de drivers:</p>
+    <ul>
+        <li>MySQL: MySQLi, mysql-connector-java.</li>
+        <li>PostgreSQL: pg, psycopg2.</li>
+        <li>Oracle: cx_Oracle, ojdbc.</li>
+        <li>SQL Server: mssql, jTDS.</li>
+    </ul>
+    <div class="info-box">
+        <p>
+            Los drivers nativos suelen ofrecer mejor rendimiento,
+            mientras que los genéricos aportan mayor portabilidad.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="librerias-populares">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Librerías populares</h2>
+<p>Las librerías permiten interactuar con bases de datos de manera más sencilla y eficiente.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Lenguaje</th>
+                <th>Librería</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>PHP</td>
+                <td>PDO, MySQLi</td>
+            </tr>
+            <tr>
+                <td>Java</td>
+                <td>JDBC</td>
+            </tr>
+            <tr>
+                <td>Python</td>
+                <td>psycopg2</td>
+            </tr>
+            <tr>
+                <td>Node.js</td>
+                <td>mysql2, node-postgres</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="pdo">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Conexión a bases de datos con PDO</h2>
+    <p>PDO es una librería de PHP que proporciona una interfaz uniforme para interactuar con diferentes sistemas de gestión de bases de datos.</p>
+
+    <pre><code class="language-php">// Ejemplo de conexión a MySQL usando PDO
+$dsn = "mysql:host=127.0.0.1;dbname=tienda;charset=utf8mb4";
+
+$pdo = new PDO(
+    $dsn,
+    "usuario",
+    "contraseña"
+);
+    </code></pre>
+
+    <ul>
+        <li>Compatible con múltiples SGBD.</li>
+        <li>Soporta consultas preparadas.</li>
+        <li>Permite trabajar con transacciones.</li>
+        <li>Facilita la portabilidad del código.</li>
+    </ul>
+</section>
+
+<section class="slide" id="autenticacion">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Autenticación y configuración segura</h2>
+    <p>Para realizar conexiones seguras a bases de datos, es importante implementar medidas de autenticación y 
+        configuración adecuadas. Para ello, se pueden utilizar:</p>
+
+    <ul>
+        <li><strong>Usuario y contraseña:</strong> Método más común de autenticación.</li>
+        <li><strong>Certificados SSL/TLS:</strong> Proporcionan comunicación segura.</li>
+        <li><strong>LDAP y Active Directory:</strong> Sistemas de gestión de identidades.</li>
+        <li><strong>Autenticación multifactor:</strong> Añade una capa adicional de seguridad, como códigos de verificación enviados por SMS.</li>
+    </ul>
+
+    <div class="warning-box">
+        <p>
+            Nunca deben almacenarse credenciales directamente en el código fuente.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="variables-entorno">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Variables de entorno (.env)</h2>
+
+    <pre><code>
+DB_HOST=127.0.0.1
+DB_NAME=tienda
+DB_USER=usuario
+DB_PASS=secreto
+    </code></pre>
+
+    <pre><code class="language-php">
+$host = getenv("DB_HOST");
+$user = getenv("DB_USER");
+$password = getenv("DB_PASS");
+    </code></pre>
+
+    <p>
+        Las variables de entorno permiten separar la configuración del código.
+    </p>
+</section>
+
+<section class="slide" id="consultas-sql">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Comandos SQL fundamentales</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Comando</th>
+                <th>Función</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SELECT</td>
+                <td>Consultar datos.</td>
+            </tr>
+            <tr>
+                <td>INSERT</td>
+                <td>Insertar registros.</td>
+            </tr>
+            <tr>
+                <td>UPDATE</td>
+                <td>Modificar registros.</td>
+            </tr>
+            <tr>
+                <td>DELETE</td>
+                <td>Eliminar registros.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="select">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>SELECT: recuperación de datos</h2>
+
+    <pre><code class="language-sql">
+SELECT nombre, precio
+FROM productos
+WHERE precio < 100
+ORDER BY nombre;
+    </code></pre>
+
+    <ul>
+        <li>Permite filtrar con WHERE.</li>
+        <li>Ordenar con ORDER BY.</li>
+        <li>Agrupar con GROUP BY.</li>
+        <li>Limitar resultados con LIMIT.</li>
+    </ul>
+</section>
+
+<section class="slide" id="insert-update-delete">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>INSERT, UPDATE y DELETE</h2>
+
+    <div class="two-col">
+        <div>
+            <h3>INSERT</h3>
+
+<pre><code class="language-sql">
+INSERT INTO clientes
+(nombre, email)
+VALUES
+('Ana', 'ana@email.com');
+</code></pre>
+        </div>
+
+        <div>
+            <h3>UPDATE</h3>
+
+<pre><code class="language-sql">
+UPDATE clientes
+SET email = 'nuevo@email.com'
+WHERE id = 1;
+</code></pre>
+        </div>
+    </div>
+
+    <h3>DELETE</h3>
+
+<pre><code class="language-sql">
+DELETE FROM clientes
+WHERE id = 1;
+</code></pre>
+</section>
+
+<section class="slide" id="visualizacion-resultados">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Recuperación y visualización de resultados</h2>
+
+    <pre><code class="language-php">
+$stmt = $pdo->query(
+    "SELECT nombre, precio
+     FROM productos"
+);
+
+while($row = $stmt->fetch()){
+    echo $row["nombre"];
+}
+    </code></pre>
+
+    <ul>
+        <li>Arrays asociativos.</li>
+        <li>Objetos.</li>
+        <li>Tablas HTML.</li>
+        <li>Respuestas JSON para APIs.</li>
+    </ul>
+</section>
+
+<section class="slide" id="validacion">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Validación de entradas</h2>
+
+    <p>
+        La validación es la primera barrera de seguridad de una aplicación. Se debe realizar tanto en el cliente como en el servidor para garantizar la integridad de los datos.
+    </p>
+
+    <ul>
+        <li><strong>Validación de formato:</strong> Se asegura de que los datos tengan el formato correcto. <em>Ej: correo electrónico, número de teléfono.</em></li>
+        <li><strong>Validación de rango:</strong> Se verifica que los valores estén dentro del rango permitido. <em></em>Ej: edad entre 0 y 150.</em></li>
+        <li><strong>Validación de obligatoriedad:</strong> Se confirma que los campos requeridos no estén vacíos. <em>Ej: nombre, correo electrónico.</em></li>
+        <li><strong>Validación de unicidad:</strong> Se garantiza que los valores sean únicos en la base de datos. <em>Ej: nombre de usuario.</em></li>
+        <li><strong>Validación lógica de negocio:</strong> Se asegura de que los datos cumplan con las reglas del negocio. <em>Ej: fecha de nacimiento anterior a la fecha actual.</em></li>
+    </ul>
+</section>
+
+<section class="slide" id="capas-validacion">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Validación en distintas capas</h2>
+    <p>Consiste en aplicar controles de validación en diferentes niveles de la aplicación para asegurar la integridad y seguridad de los datos.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Capa</th>
+                <th>Objetivo</th>
+                <th>Ejemplo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Cliente</td>
+                <td>Mejor experiencia de usuario.</td>
+                <td>Validación de campos en formularios. Ej: formato de correo electrónico.</td>
+            </tr>
+            <tr>
+                <td>Servidor</td>
+                <td>Garantizar la seguridad.</td>
+                <td>Validación de datos antes de procesarlos. Ej: verificación de tipos de datos.</td>
+            </tr>
+            <tr>
+                <td>Base de datos</td>
+                <td>Mantener la integridad.</td>
+                <td>Restricciones de unicidad, claves foráneas. Ej: validación de datos de entrada.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="inyeccion-sql">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>¿Qué es la inyección SQL?</h2>
+
+    <p>
+        Consiste en introducir código SQL malicioso para alterar el comportamiento
+        de una consulta.
+    </p>
+    <img src="../../assets/linkia/sql-injection.gif" style="max-width:40%;" alt="Ejemplo de inyección SQL">
+<p>En el ejemplo se muestra cómo un atacante podría inyectar código SQL para obtener acceso no autorizado a los datos. Mediante 
+    la sentencia <code>OR '1'='1'</code>, el atacante fuerza la condición de la consulta a ser siempre verdadera, lo que permite acceder a todos los registros de la tabla <code>users</code>.</p>
+</p>
+    <pre><code class="language-sql">
+SELECT *
+FROM users
+WHERE username = ''
+OR '1'='1';
+    </code></pre>
+
+    <div class="warning-box">
+        <p>
+            Es una de las vulnerabilidades más graves en aplicaciones web.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="consultas-preparadas">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Consultas preparadas</h2>
+    <p>Las consultas preparadas son una técnica de programación que permite ejecutar consultas SQL de forma segura, evitando así la inyección SQL.</p>
+    <p>La clave está en separar los datos de la lógica de la consulta, evitando que el usuario pueda manipular la estructura de la consulta.</p>
+    <pre><code class="language-php">
+$stmt = $pdo->prepare(
+    "SELECT * FROM users
+     WHERE email = :email"
+);
+
+$stmt->execute([
+    "email" => $email
+]);
+    </code></pre>
+
+    <ul>
+        <li>Separan datos y código.</li>
+        <li>Previenen inyecciones SQL.</li>
+        <li>Mejoran la seguridad.</li>
+    </ul>
+</section>
+
+<section class="slide" id="orm">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>ORMs y mapeo objeto-relacional</h2>
+
+    <p>
+        Los ORMs permiten trabajar con objetos en lugar de escribir SQL manualmente.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ORM</th>
+                <th>Entorno</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Eloquent</td>
+                <td>Laravel</td>
+            </tr>
+            <tr>
+                <td>Doctrine</td>
+                <td>Symfony</td>
+            </tr>
+            <tr>
+                <td>Prisma</td>
+                <td>Node.js</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="ejemplo-eloquent">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Ejemplo con Eloquent</h2>
+    <p>Eloquent es un ORM para Laravel que facilita el trabajo con bases de datos. Se utiliza para interactuar con la 
+        base de datos de manera orientada a objetos.</p>
+
+    <pre><code class="language-php">
+$user = User::where(
+    "email",
+    $email
+)->first();
+
+User::create([
+    "name" => "Juan",
+    "email" => "juan@email.com"
+]);
+    </code></pre>
+</section>
+
+<section class="slide" id="control-acceso">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Control de acceso y permisos</h2>
+    <p>El control de acceso es un mecanismo que regula quién puede acceder a qué recursos dentro de una aplicación o sistema. 
+        Existen varios modelos de control de acceso:</p>
+    <img src="../../assets/linkia/politicas-de-acceso.jpg" style="max-width:40%;" alt="Modelos de control de acceso">
+    <ul>
+        <li><strong>DAC (Discretionary Access Control)</strong>: El propietario del recurso decide quién puede acceder a él.<em>Ej: Sistema de archivos de UNIX</em></li>
+        <li><strong>MAC (Mandatory Access Control)</strong>: El sistema determina el acceso basado en políticas predefinidas como niveles de seguridad.<em>Ej: Sistemas de gobierno o defensa</em></li>
+        <li><strong>RBAC (Role Based Access Control)</strong>: El acceso se basa en los roles asignados a los usuarios.<em>Ej: Sistemas de gestión empresarial</em></li>
+        <li><strong>ABAC (Attribute Based Access Control)</strong>: El acceso se determina mediante atributos de usuario, recurso y entorno.<em>Ej: Sistemas de seguridad avanzada</em></li>
+    </ul>
+
+    <div class="info-box">
+        <p>
+            RBAC es el modelo más utilizado en aplicaciones empresariales.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="mysql-permisos">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Gestión de permisos en MySQL</h2>
+    <p>MySQL permite gestionar permisos a nivel de usuario y base de datos. En el siguiente ejemplo se muestra cómo crear un usuario y asignarle permisos:</p>
+
+    <pre><code class="language-sql">
+CREATE USER 'app_user'
+IDENTIFIED BY 'password';
+
+GRANT SELECT,
+INSERT,
+UPDATE
+ON tienda.*
+TO 'app_user';
+    </code></pre>
+</section>
+
+<section class="slide" id="formularios-edicion">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Formularios de edición</h2>
+
+    <p>
+        Permiten modificar información almacenada en la base de datos desde una interfaz web.
+    </p>
+
+    <ul>
+        <li>Validación cliente y servidor.</li>
+        <li>Protección CSRF.</li>
+        <li>Control de permisos.</li>
+        <li>Gestión de concurrencia.</li>
+    </ul>
+</section>
+
+<section class="slide" id="soft-delete">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Eliminaciones seguras</h2>
+
+    <p>
+        En muchas aplicaciones se utiliza el concepto de Soft Delete.
+    </p>
+
+    <pre><code class="language-php">
+use SoftDeletes;
+
+class User extends Model {
+    use SoftDeletes;
+}
+    </code></pre>
+
+    <ul>
+        <li>Permite recuperar registros eliminados.</li>
+        <li>Mantiene trazabilidad.</li>
+        <li>Facilita auditorías.</li>
+    </ul>
+</section>
+
+<section class="slide" id="acid">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Transacciones e integridad</h2>
+
+    <h3>Propiedades ACID</h3>
+
+    <ul>
+        <li><strong>A</strong>tomicidad.</li>
+        <li><strong>C</strong>onsistencia.</li>
+        <li><strong>I</strong>solamiento.</li>
+        <li><strong>D</strong>urabilidad.</li>
+    </ul>
+</section>
+
+<section class="slide" id="aplicaciones-hibridas">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Aplicaciones híbridas</h2>
+
+    <ul>
+        <li>Reutilización de servicios externos.</li>
+        <li>Integración de librerías.</li>
+        <li>Consumo de APIs.</li>
+        <li>Arquitecturas modernas.</li>
+    </ul>
+</section>
+
+<section class="slide" id="apis">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Uso de APIs de terceros</h2>
+
+    <p>
+        Las APIs permiten incorporar funcionalidades sin desarrollarlas desde cero.
+    </p>
+
+    <ul>
+        <li>Google Maps.</li>
+        <li>Pasarelas de pago.</li>
+        <li>Servicios de IA.</li>
+        <li>Redes sociales.</li>
+    </ul>
+</section>
+
+<section class="slide" id="optimizacion">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Optimización del rendimiento</h2>
+
+    <ul>
+        <li>Índices.</li>
+        <li>EXPLAIN.</li>
+        <li>Paginación eficiente.</li>
+        <li>Caché de consultas.</li>
+    </ul>
+</section>
+
+<section class="slide" id="indices">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Índices y EXPLAIN</h2>
+
+    <pre><code class="language-sql">
+EXPLAIN
+SELECT *
+FROM productos
+WHERE categoria_id = 5;
+    </code></pre>
+
+    <p>
+        EXPLAIN permite analizar cómo ejecuta una consulta el motor de base de datos.
+    </p>
+</section>
+
+<section class="slide" id="paginacion-cache">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paginación y caché</h2>
+
+    <div class="two-col">
+        <div>
+            <h3>Paginación</h3>
+
+<pre><code class="language-sql">
+SELECT *
+FROM productos
+LIMIT 10 OFFSET 20;
+</code></pre>
+        </div>
+
+        <div>
+            <h3>Caché</h3>
+
+<pre><code>
+Redis
+Memcached
+Cache de consultas
+</code></pre>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <p>
+            La combinación de índices, caché y paginación permite escalar aplicaciones
+            con grandes volúmenes de información.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="resumen">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>¿Qué has aprendido?</h2>
+
+    <ul>
+        <li>Cómo conectar aplicaciones con bases de datos.</li>
+        <li>Uso de drivers y librerías.</li>
+        <li>Consultas SQL para recuperar y modificar información.</li>
+        <li>Validación de entradas y prevención de inyecciones SQL.</li>
+        <li>Uso de ORMs como Eloquent, Doctrine y Prisma.</li>
+        <li>Control de acceso y gestión de permisos.</li>
+        <li>Transacciones ACID y concurrencia.</li>
+        <li>Uso de APIs, caché e índices para mejorar el rendimiento.</li>
+    </ul>
+</section>
+
+<section class="slide" id="glosario">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Glosario esencial</h2>
+
+    <ul>
+        <li><strong>Driver:</strong> software que permite comunicar una aplicación con una base de datos.</li>
+        <li><strong>PDO:</strong> interfaz de PHP para acceso portable a bases de datos.</li>
+        <li><strong>Consulta preparada:</strong> separa datos y código SQL.</li>
+        <li><strong>ORM:</strong> herramienta que convierte tablas en objetos.</li>
+        <li><strong>RBAC:</strong> control de acceso basado en roles.</li>
+        <li><strong>Soft Delete:</strong> eliminación lógica de registros.</li>
+        <li><strong>ACID:</strong> propiedades fundamentales de las transacciones.</li>
+        <li><strong>Índice:</strong> estructura que acelera búsquedas.</li>
+        <li><strong>EXPLAIN:</strong> herramienta para analizar consultas.</li>
+        <li><strong>Keyset Pagination:</strong> paginación basada en cursores.</li>
+    </ul>
+</section>
+</div>
+<div class="footer">
+    <div class="bar">
+        <small>UT5 · Acceso a bases de datos y gestión de la información · LinkiaFP</small>
+        <small>© Vicente Català Ruiz · 2026</small>
+    </div>
+</div>
+</body>
+</html>

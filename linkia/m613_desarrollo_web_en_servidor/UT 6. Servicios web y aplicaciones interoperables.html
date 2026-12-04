@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>UT6 · Servicios web y aplicaciones interoperables · LinkiaFP</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+        <link rel="stylesheet" href="../style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+        <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+        <script src="../script.js" defer></script>
+        <style>
+        .didactic-image {
+            max-width: 860px;
+            margin: 10px auto 18px;
+            padding: 8px 14px;
+            border: 1px solid #e0e5ef;
+            border-radius: 12px;
+            background: #f8faff;
+        }
+
+        .didactic-image svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .didactic-image figcaption {
+            margin-top: 4px;
+            color: #444;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .slide table {
+            text-align: left;
+        }
+
+        .slide table th,
+        .slide table td {
+            padding: 8px;
+            border: 1px solid #d8dee8;
+        }
+
+        .slide table th {
+            background: #0a7bec;
+        }
+
+        .slide pre {
+            text-align: left;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="deck">
+            <section class="slide cover" id="portada">
+                <div style="max-width: 70%;">
+                    <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                    <div class="title">UT6 · Servicios web y aplicaciones interoperables</div>
+                    <div class="subtitle">Desarrollo web en entorno servidor · JavaScript</div>
+                </div>
+                <div class="logo-first-page">
+                    <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+                </div>
+            </section>
+            <section class="slide" id="objetivos">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Objetivos de la unidad</h2>
+
+    <p>
+        En esta unidad aprenderás cómo se comunican diferentes aplicaciones a través
+        de servicios web, cómo diseñar APIs RESTful y cómo consumir información
+        procedente de sistemas externos.
+    </p>
+
+    <ul>
+        <li>Comprender qué son los servicios web.</li>
+        <li>Distinguir entre SOAP y REST.</li>
+        <li>Conocer HTTP, HTTPS, JSON y XML.</li>
+        <li>Diseñar rutas y recursos RESTful.</li>
+        <li>Implementar métodos HTTP correctamente.</li>
+        <li>Aplicar autenticación mediante tokens.</li>
+    </ul>
+</section>
+
+<section class="slide" id="servicios-web">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>¿Qué es un servicio web?</h2>
+
+    <p>
+        Los servicios web permiten que aplicaciones desarrolladas en distintos
+        lenguajes, plataformas o sistemas operativos puedan intercambiar
+        información utilizando protocolos estandarizados.
+    </p>
+
+    <p>
+        Gracias a ellos, aplicaciones móviles, páginas web, sistemas empresariales
+        y servicios en la nube pueden comunicarse entre sí de forma transparente.
+    </p>
+
+    <img src="../../assets/linkia/xml-json.png" style="max-width:60%;" alt="Comparativa entre Web Services y APIs REST">
+
+
+    <ul>
+        <li>Facilitan la interoperabilidad.</li>
+        <li>Permiten compartir datos y funcionalidades.</li>
+        <li>Son la base de arquitecturas distribuidas.</li>
+        <li>Impulsan el desarrollo de APIs modernas.</li>
+    </ul>
+</section>
+
+<section class="slide" id="web-services-vs-rest">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Web Services vs APIs REST</h2>
+
+    <p>
+        Aunque muchas veces se utilizan como sinónimos, un Web Service tradicional
+        y una API REST siguen filosofías distintas para intercambiar información.
+    </p>
+
+    <img src="../../assets/linkia/web-service.png" style="max-width:60%;" alt="Comparativa entre Web Services y APIs REST">
+    
+    <table>
+        <thead>
+            <tr>
+                <th>SOAP (Web Services)</th>
+                <th>REST (APIs REST)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Basado en XML.</td>
+                <td>Normalmente usa JSON.</td>
+            </tr>
+            <tr>
+                <td>Más complejo.</td>
+                <td>Más ligero.</td>
+            </tr>
+            <tr>
+                <td>Contrato WSDL.</td>
+                <td>Basado en recursos y URIs.</td>
+            </tr>
+            <tr>
+                <td>Muy usado en entornos empresariales.</td>
+                <td>Muy usado en aplicaciones web y móviles.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="soap">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>SOAP y servicios web tradicionales</h2>
+
+    <p>
+        SOAP fue uno de los primeros estándares para la construcción de servicios
+        web empresariales. Utiliza mensajes XML estructurados y contratos formales.
+    </p>
+
+    <pre><code class="language-xml">
+&lt;soapenv:Envelope&gt;
+    &lt;soapenv:Body&gt;
+        &lt;GetUser&gt;
+            &lt;UserId&gt;12345&lt;/UserId&gt;
+        &lt;/GetUser&gt;
+    &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;
+    </code></pre>
+
+    <ul>
+        <li>Alta seguridad.</li>
+        <li>Soporte para transacciones.</li>
+        <li>Contratos formales mediante WSDL.</li>
+        <li>Mayor complejidad de implementación.</li>
+    </ul>
+</section>
+
+<section class="slide" id="rest">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>APIs REST</h2>
+
+    <p>
+        REST es un estilo arquitectónico que aprovecha las capacidades del protocolo
+        HTTP para acceder y manipular recursos mediante URLs.
+    </p>
+
+    <pre><code class="language-http">
+GET /users/12345
+Host: api.example.com
+    </code></pre>
+
+    <pre><code class="language-json">
+{
+    "id": 12345,
+    "name": "Juan Pérez"
+}
+    </code></pre>
+
+    <div class="info-box">
+        <p>
+            Actualmente REST es el modelo predominante para APIs web y móviles.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="evolucion">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Evolución de los servicios web</h2>
+
+    <p>
+        El desarrollo de servicios web ha evolucionado desde modelos complejos
+        basados en SOAP hacia arquitecturas más ligeras y flexibles.
+    </p>
+
+    <ul>
+        <li>SOAP → integración empresarial.</li>
+        <li>REST → estándar actual.</li>
+        <li>GraphQL → consultas flexibles.</li>
+        <li>gRPC → alto rendimiento.</li>
+        <li>WebSockets → comunicación en tiempo real.</li>
+    </ul>
+</section>
+
+<section class="slide" id="beneficios">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Beneficios para la lógica de negocio</h2>
+
+    <p>
+        Los servicios web no solo facilitan la comunicación entre sistemas, sino
+        que también transforman la manera en que se construyen y mantienen las
+        aplicaciones modernas.
+    </p>
+
+    <ul>
+        <li>Desacoplamiento.</li>
+        <li>Escalabilidad.</li>
+        <li>Reutilización de funcionalidades.</li>
+        <li>Integración con terceros.</li>
+        <li>Mayor seguridad y control.</li>
+    </ul>
+</section>
+
+<section class="slide" id="desacoplamiento">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Desacoplamiento y modularidad</h2>
+
+    <p>
+        Una de las mayores ventajas de los servicios web es que permiten dividir
+        la aplicación en módulos independientes.
+    </p>
+
+    <div class="two-col">
+        <div>
+            <h3>Monolito</h3>
+
+            <ul>
+                <li>Todo integrado.</li>
+                <li>Más difícil de mantener.</li>
+                <li>Escalado complejo.</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Servicios</h3>
+
+            <ul>
+                <li>Módulos independientes.</li>
+                <li>Fácil mantenimiento.</li>
+                <li>Escalabilidad individual.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="slide" id="escalabilidad">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Escalabilidad y rendimiento</h2>
+
+    <p>
+        Al separar funcionalidades en servicios independientes, es posible escalar
+        únicamente aquellos componentes que reciben más carga.
+    </p>
+
+    <ul>
+        <li>Menor consumo de recursos.</li>
+        <li>Mayor disponibilidad.</li>
+        <li>Escalado horizontal.</li>
+        <li>Mejor rendimiento global.</li>
+    </ul>
+
+    <div class="info-box">
+        <p>
+            Esta filosofía es la base de los microservicios modernos.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="http-https">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>HTTP y HTTPS</h2>
+
+    <p>
+        HTTP es el protocolo utilizado para intercambiar mensajes entre clientes
+        y servidores. HTTPS incorpora cifrado mediante TLS para proteger la comunicación.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>HTTP</th>
+                <th>HTTPS</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Sin cifrado.</td>
+                <td>Cifrado TLS.</td>
+            </tr>
+            <tr>
+                <td>Menor seguridad.</td>
+                <td>Mayor seguridad.</td>
+            </tr>
+            <tr>
+                <td>No recomendado para datos sensibles.</td>
+                <td>Obligatorio para APIs modernas.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="http-funcionamiento">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Funcionamiento de HTTP</h2>
+
+    <p>
+        HTTP sigue un modelo de petición-respuesta donde el cliente solicita un recurso
+        y el servidor devuelve una respuesta.
+    </p>
+
+    <pre><code class="language-http">
+GET /usuarios/123
+Host: api.ejemplo.com
+Accept: application/json
+    </code></pre>
+
+    <pre><code class="language-http">
+HTTP/1.1 200 OK
+Content-Type: application/json
+    </code></pre>
+</section>
+
+<section class="slide" id="json-xml">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>JSON y XML</h2>
+
+    <p>
+        Los servicios web necesitan un formato para representar los datos que
+        intercambian entre cliente y servidor.
+    </p>
+
+    <div class="two-col">
+        <div>
+            <h3>JSON</h3>
+
+<pre><code class="language-json">
+{
+    "nombre": "Juan",
+    "edad": 25
+}
+</code></pre>
+        </div>
+
+        <div>
+            <h3>XML</h3>
+
+<pre><code class="language-xml">
+&lt;usuario&gt;
+    &lt;nombre&gt;Juan&lt;/nombre&gt;
+&lt;/usuario&gt;
+</code></pre>
+        </div>
+    </div>
+</section>
+
+<section class="slide" id="negociacion-contenido">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Negociación de contenido</h2>
+
+    <p>
+        La negociación de contenido permite que cliente y servidor acuerden
+        el formato de los datos intercambiados.
+    </p>
+
+    <pre><code class="language-http">
+Accept: application/json
+Content-Type: application/json
+    </code></pre>
+
+    <ul>
+        <li>JSON.</li>
+        <li>XML.</li>
+        <li>HTML.</li>
+        <li>Otros formatos personalizados.</li>
+    </ul>
+</section>
+
+<section class="slide" id="desarrollo-servicio">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Desarrollo de un servicio web</h2>
+
+    <p>
+        Diseñar una API implica definir recursos, rutas, métodos HTTP,
+        autenticación y formatos de intercambio de datos.
+    </p>
+
+    <ul>
+        <li>Definir recursos.</li>
+        <li>Diseñar rutas RESTful.</li>
+        <li>Implementar métodos HTTP.</li>
+        <li>Gestionar seguridad.</li>
+        <li>Documentar la API.</li>
+    </ul>
+</section>
+
+<section class="slide" id="recursos-rest">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Recursos en REST</h2>
+
+    <p>
+        Un recurso es cualquier entidad identificable mediante una URL dentro
+        de una API.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>URI</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Usuarios</td>
+                <td>/usuarios</td>
+            </tr>
+            <tr>
+                <td>Usuario concreto</td>
+                <td>/usuarios/123</td>
+            </tr>
+            <tr>
+                <td>Pedidos</td>
+                <td>/pedidos</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="rutas-rest">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Diseño de rutas RESTful</h2>
+
+    <p>
+        Una API REST debe utilizar rutas claras, consistentes y basadas en recursos.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Correcto</th>
+                <th>Incorrecto</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>/usuarios</td>
+                <td>/obtenerUsuarios</td>
+            </tr>
+            <tr>
+                <td>/productos</td>
+                <td>/crearProducto</td>
+            </tr>
+            <tr>
+                <td>/usuarios/5</td>
+                <td>/buscarUsuario5</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section class="slide" id="versionado-api">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Versionado de APIs</h2>
+
+    <p>
+        A medida que una API evoluciona es necesario mantener la compatibilidad
+        con aplicaciones ya existentes. Para ello se utilizan mecanismos de
+        versionado.
+    </p>
+
+    <div class="two-col">
+        <div>
+            <h3>En la ruta</h3>
+
+<pre><code>
+/v1/usuarios
+/v2/usuarios
+</code></pre>
+        </div>
+
+        <div>
+            <h3>En cabeceras</h3>
+
+<pre><code>
+Accept:
+application/vnd.api.v1+json
+</code></pre>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <p>
+            El versionado mediante rutas es el más utilizado por su simplicidad
+            y claridad para los desarrolladores.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="express-api">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Implementación con Express</h2>
+
+    <p>
+        Express.js es uno de los frameworks más utilizados para crear APIs REST
+        en Node.js debido a su sencillez y flexibilidad.
+    </p>
+
+    <pre><code class="language-javascript">
+const express = require("express");
+const app = express();
+
+app.get("/usuarios", (req, res) => {
+    res.json([
+        { id: 1, nombre: "Juan" }
+    ]);
+});
+
+app.listen(3000);
+    </code></pre>
+
+    <p>
+        Cada ruta responde a una petición HTTP y devuelve información en formato JSON.
+    </p>
+</section>
+
+<section class="slide" id="metodos-http">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Métodos HTTP</h2>
+
+    <p>
+        Los métodos HTTP definen las operaciones que pueden realizarse sobre
+        los recursos de una API REST.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Uso principal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>GET</td>
+                <td>Consultar recursos.</td>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td>Crear recursos.</td>
+            </tr>
+            <tr>
+                <td>PUT</td>
+                <td>Actualizar recursos.</td>
+            </tr>
+            <tr>
+                <td>DELETE</td>
+                <td>Eliminar recursos.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="get">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>GET</h2>
+
+    <p>
+        GET se utiliza para recuperar información sin modificar el estado
+        del sistema.
+    </p>
+
+<pre><code class="language-http">
+GET /usuarios/123
+</code></pre>
+
+    <ul>
+        <li>Es seguro.</li>
+        <li>Es idempotente.</li>
+        <li>Puede almacenarse en caché.</li>
+        <li>No debe modificar datos.</li>
+    </ul>
+</section>
+
+<section class="slide" id="post">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>POST</h2>
+
+    <p>
+        POST se utiliza para enviar información al servidor y crear nuevos recursos.
+    </p>
+
+<pre><code class="language-http">
+POST /usuarios
+</code></pre>
+
+<pre><code class="language-json">
+{
+    "nombre": "Ana",
+    "email": "ana@email.com"
+}
+</code></pre>
+
+    <p>
+        Normalmente responde con el código HTTP 201 Created.
+    </p>
+</section>
+
+<section class="slide" id="put">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>PUT</h2>
+
+    <p>
+        PUT permite reemplazar completamente un recurso existente.
+    </p>
+
+<pre><code class="language-http">
+PUT /usuarios/123
+</code></pre>
+
+<pre><code class="language-json">
+{
+    "nombre": "Juan Pérez",
+    "email": "nuevo@email.com"
+}
+</code></pre>
+
+    <div class="info-box">
+        <p>
+            PUT es idempotente: ejecutar la misma operación varias veces
+            produce siempre el mismo resultado.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="delete">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>DELETE</h2>
+
+    <p>
+        DELETE elimina un recurso identificado mediante una URI.
+    </p>
+
+<pre><code class="language-http">
+DELETE /usuarios/123
+</code></pre>
+
+    <ul>
+        <li>Normalmente devuelve 204 No Content.</li>
+        <li>Es idempotente.</li>
+        <li>Puede combinarse con soft delete.</li>
+        <li>Debe protegerse mediante permisos.</li>
+    </ul>
+</section>
+
+<section class="slide" id="idempotencia">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Idempotencia y seguridad</h2>
+
+    <p>
+        La idempotencia garantiza que repetir una petición varias veces produzca
+        el mismo resultado que ejecutarla una sola vez.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>¿Idempotente?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>GET</td>
+                <td>Sí</td>
+            </tr>
+            <tr>
+                <td>PUT</td>
+                <td>Sí</td>
+            </tr>
+            <tr>
+                <td>DELETE</td>
+                <td>Sí</td>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td>No</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="autenticacion">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Autenticación en servicios web</h2>
+
+    <p>
+        Antes de acceder a recursos protegidos es necesario verificar la identidad
+        del cliente que realiza la petición.
+    </p>
+
+    <ul>
+        <li>Autenticación básica.</li>
+        <li>Tokens JWT.</li>
+        <li>OAuth 2.0.</li>
+        <li>OpenID Connect.</li>
+    </ul>
+</section>
+
+<section class="slide" id="basic-auth">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Autenticación básica HTTP</h2>
+
+    <p>
+        Consiste en enviar usuario y contraseña codificados en Base64
+        dentro de la cabecera Authorization.
+    </p>
+
+<pre><code class="language-http">
+Authorization:
+Basic YWRtaW46MTIzNA==
+</code></pre>
+
+    <div class="warning-box">
+        <p>
+            Debe utilizarse siempre sobre HTTPS para evitar la exposición
+            de credenciales.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="jwt">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>JSON Web Tokens (JWT)</h2>
+
+    <p>
+        JWT es uno de los mecanismos más utilizados para autenticar clientes
+        en APIs modernas.
+    </p>
+
+<pre><code class="language-json">
+{
+    "sub": "12345",
+    "name": "Juan",
+    "roles": ["admin"]
+}
+</code></pre>
+
+    <ul>
+        <li>Sin estado (stateless).</li>
+        <li>Escalable.</li>
+        <li>Incluye fecha de expiración.</li>
+        <li>Puede contener roles y permisos.</li>
+    </ul>
+</section>
+
+<section class="slide" id="consumo-servicios">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Consumo de servicios web</h2>
+
+    <p>
+        Una vez creada una API, otras aplicaciones pueden consumirla usando
+        peticiones HTTP desde JavaScript.
+    </p>
+
+    <ul>
+        <li>AJAX.</li>
+        <li>Fetch API.</li>
+        <li>Axios.</li>
+        <li>Bibliotecas de terceros.</li>
+    </ul>
+</section>
+
+<section class="slide" id="ajax">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>AJAX</h2>
+
+    <p>
+        AJAX permite realizar peticiones asíncronas sin recargar la página.
+    </p>
+
+<pre><code class="language-javascript">
+const xhr = new XMLHttpRequest();
+
+xhr.open(
+    "GET",
+    "https://api.com/usuarios"
+);
+
+xhr.send();
+</code></pre>
+
+    <p>
+        Aunque sigue siendo válido, actualmente se prefiere fetch().
+    </p>
+</section>
+
+<section class="slide" id="fetch">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Fetch API</h2>
+
+    <p>
+        Fetch es la forma moderna de consumir APIs desde JavaScript.
+    </p>
+
+<pre><code class="language-javascript">
+fetch("/usuarios")
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+    });
+</code></pre>
+
+    <div class="info-box">
+        <p>
+            Fetch está basado en promesas y se integra perfectamente
+            con async y await.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="fetch-post">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Enviar datos con fetch()</h2>
+
+    <p>
+        Además de consultar información, fetch permite enviar datos a una API.
+    </p>
+
+<pre><code class="language-javascript">
+fetch("/usuarios", {
+    method: "POST",
+    headers: {
+        "Content-Type":
+        "application/json"
+    },
+    body: JSON.stringify({
+        nombre: "Laura"
+    })
+});
+</code></pre>
+</section>
+
+<section class="slide" id="errores-api">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Manejo de respuestas y errores</h2>
+
+    <p>
+        Una API debe devolver códigos HTTP adecuados y el cliente debe interpretarlos.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Significado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>200</td>
+                <td>Operación correcta.</td>
+            </tr>
+            <tr>
+                <td>201</td>
+                <td>Recurso creado.</td>
+            </tr>
+            <tr>
+                <td>401</td>
+                <td>No autorizado.</td>
+            </tr>
+            <tr>
+                <td>404</td>
+                <td>Recurso no encontrado.</td>
+            </tr>
+            <tr>
+                <td>500</td>
+                <td>Error interno.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="postman">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Postman e Insomnia</h2>
+
+    <p>
+        Estas herramientas permiten probar APIs sin necesidad de desarrollar
+        una interfaz gráfica.
+    </p>
+
+    <ul>
+        <li>Crear colecciones.</li>
+        <li>Gestionar entornos.</li>
+        <li>Automatizar pruebas.</li>
+        <li>Documentar endpoints.</li>
+    </ul>
+</section>
+
+<section class="slide" id="swagger">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>OpenAPI y Swagger</h2>
+
+    <p>
+        OpenAPI define un contrato formal para describir una API REST.
+        Swagger genera documentación interactiva a partir de ese contrato.
+    </p>
+
+<pre><code class="language-yaml">
+paths:
+  /usuarios:
+    get:
+      summary:
+        Obtener usuarios
+</code></pre>
+
+    <div class="info-box">
+        <p>
+            Swagger permite probar endpoints directamente desde el navegador.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad1-api-rest">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial detallado: Actividad 1 · API RESTful básica</h2>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+
+        <p>
+            Diseña y desarrolla una API RESTful básica para la gestión de usuarios,
+            que incluya rutas para operaciones CRUD (Crear, Leer, Actualizar y Eliminar).
+            Implementa el versionado de la API y asegúrate de que las rutas sigan
+            las buenas prácticas REST.
+        </p>
+    </div>
+
+    <p>
+        Antes de escribir código debemos identificar qué recurso va a gestionar
+        nuestra API. En esta práctica trabajaremos con <strong>usuarios</strong>.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso1">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 1. Diseñar el recurso principal</h2>
+
+    <p>
+        En REST todo gira alrededor de los recursos. Un recurso representa una
+        entidad de nuestro sistema.
+    </p>
+
+    <p>
+        En esta actividad el recurso principal será:
+    </p>
+
+<pre><code>
+usuarios
+</code></pre>
+
+    <p>
+        Cada usuario individual tendrá un identificador único:
+    </p>
+
+<pre><code>
+/usuarios/1
+/usuarios/2
+/usuarios/3
+</code></pre>
+
+    <div class="info-box">
+        <p>
+            Piensa siempre primero en los recursos y después en las operaciones
+            que podrás realizar sobre ellos.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso2">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 2. Diseñar las rutas RESTful</h2>
+
+    <p>
+        Ahora debemos definir las rutas que permitirán gestionar los usuarios.
+        Cada ruta utilizará un método HTTP diferente según la operación a realizar.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Ruta</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>GET</td>
+                <td>/usuarios</td>
+                <td>Listar usuarios</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td>/usuarios/:id</td>
+                <td>Obtener un usuario</td>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td>/usuarios</td>
+                <td>Crear usuario</td>
+            </tr>
+            <tr>
+                <td>PUT</td>
+                <td>/usuarios/:id</td>
+                <td>Actualizar usuario</td>
+            </tr>
+            <tr>
+                <td>DELETE</td>
+                <td>/usuarios/:id</td>
+                <td>Eliminar usuario</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="warning-box">
+        <p>
+            No utilices rutas como <code>/crearUsuario</code> o
+            <code>/borrarUsuario</code>. La acción la define el método HTTP,
+            no la URL.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso3">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 3. Incorporar versionado</h2>
+
+    <p>
+        La actividad exige implementar versionado. La forma más sencilla consiste
+        en incluir la versión directamente en la URL.
+    </p>
+
+<pre><code>
+/api/v1/usuarios
+/api/v1/usuarios/1
+</code></pre>
+
+    <p>
+        Si en el futuro realizamos cambios incompatibles podremos crear:
+    </p>
+
+<pre><code>
+/api/v2/usuarios
+</code></pre>
+
+    <div class="info-box">
+        <p>
+            Este sistema evita romper aplicaciones que todavía utilizan
+            versiones anteriores de la API.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso4">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 4. Crear el proyecto Express</h2>
+
+    <p>
+        Para desarrollar la API utilizaremos Node.js y Express.
+    </p>
+
+    <h3>Crear el proyecto</h3>
+<p>Crea una carpeta para tu proyecto y ejecuta los siguientes comandos dentro de ella:</p>
+<pre><code class="language-bash">
+npm init -y
+npm install express
+</code></pre>
+
+    <h3>Archivo principal</h3>
+    <p>Crear un archivo llamado <code>app.js</code> con el siguiente contenido:</p>
+
+<pre><code class="language-javascript">
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+app.listen(3000, () => {
+    console.log("Servidor iniciado");
+});
+</code></pre>
+
+    <p>
+        Con esto ya disponemos de una aplicación Express básica preparada
+        para recibir peticiones.
+    </p>
+    <p>
+        Recuerda que para ejecutar la aplicación debes utilizar:
+    </p>
+<pre><code class="language-bash">node app.js
+</code></pre>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso5">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 5. Crear la ruta GET</h2>
+
+    <p>
+        El primer endpoint permitirá obtener todos los usuarios registrados.
+    </p>
+<p>Para ello añadimos el siguiente código a <code>app.js</code>:</p>
+<pre><code class="language-javascript">
+app.get("/api/v1/usuarios", (req, res) => {
+
+    const usuarios = [
+        { id: 1, nombre: "Juan" },
+        { id: 2, nombre: "Ana" }
+    ];
+
+    res.json(usuarios);
+
+});
+</code></pre>
+
+    <p>
+        Esta ruta responde a peticiones GET devolviendo una colección de usuarios.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso6">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 6. Obtener un usuario concreto</h2>
+
+    <p>
+        Ahora añadiremos una ruta dinámica utilizando parámetros.
+    </p>
+
+<pre><code class="language-javascript">
+app.get(
+    "/api/v1/usuarios/:id",
+    (req, res) => {
+
+        const id = req.params.id;
+
+        res.json({
+            id: id,
+            nombre: "Juan"
+        });
+
+    }
+);
+</code></pre>
+
+    <p>
+        El parámetro <code>:id</code> permite acceder a cualquier usuario
+        utilizando su identificador.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso7">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 7. Crear usuarios con POST</h2>
+
+    <p>
+        El método POST nos permitirá registrar nuevos usuarios.
+    </p>
+
+<pre><code class="language-javascript">
+app.post(
+    "/api/v1/usuarios",
+    (req, res) => {
+
+        const usuario = req.body;
+
+        res.status(201).json({
+            mensaje: "Usuario creado",
+            usuario
+        });
+
+    }
+);
+</code></pre>
+
+    <p>
+        La respuesta utiliza el código HTTP <code>201 Created</code>, que indica
+        que el recurso se ha creado correctamente.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso8">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 8. Actualizar usuarios con PUT</h2>
+
+    <p>
+        La siguiente operación consiste en modificar un usuario existente.
+    </p>
+
+<pre><code class="language-javascript">
+app.put(
+    "/api/v1/usuarios/:id",
+    (req, res) => {
+
+        const id = req.params.id;
+        const datos = req.body;
+
+        res.json({
+            mensaje: "Usuario actualizado",
+            id,
+            datos
+        });
+
+    }
+);
+</code></pre>
+
+    <p>
+        PUT se utiliza para reemplazar completamente la información de un recurso.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso9">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 9. Eliminar usuarios con DELETE</h2>
+
+    <p>
+        Finalmente implementaremos la operación de borrado.
+    </p>
+
+<pre><code class="language-javascript">
+app.delete(
+    "/api/v1/usuarios/:id",
+    (req, res) => {
+
+        res.status(204).send();
+
+    }
+);
+</code></pre>
+
+    <p>
+        El código HTTP 204 indica que la operación se ha realizado correctamente
+        pero no existe contenido que devolver.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad1-paso10">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 10. Comprobar la rúbrica</h2>
+
+    <p>
+        Antes de entregar la actividad debemos verificar que cumplimos todos los
+        criterios de evaluación.
+    </p>
+
+    <ul>
+        <li>✅ Rutas RESTful correctamente diseñadas.</li>
+        <li>✅ Uso de nombres en plural.</li>
+        <li>✅ CRUD completo implementado.</li>
+        <li>✅ Versionado mediante <code>/v1</code>.</li>
+        <li>✅ Uso adecuado de GET, POST, PUT y DELETE.</li>
+        <li>✅ Respuestas en formato JSON.</li>
+        <li>✅ Código organizado y documentado.</li>
+    </ul>
+<p>Para probar la API, puedes utilizar herramientas como Postman o curl.</p>
+<p>Mediante Postman:</p>
+<ul>
+    <li>1. Configura una solicitud GET a la ruta <code>/api/v1/usuarios</code>.</li>
+    <li>2. Configura una solicitud POST a la ruta <code>/api/v1/usuarios</code> con un cuerpo JSON que contenga los datos del nuevo usuario.</li>
+    <li>3. Configura una solicitud PUT a la ruta <code>/api/v1/usuarios/:id</code> con un cuerpo JSON que contenga los datos actualizados del usuario.</li>
+    <li>4. Configura una solicitud DELETE a la ruta <code>/api/v1/usuarios/:id</code>.</li>
+</ul>
+<div class="warning-box">
+        <p>
+            Para obtener la máxima puntuación no basta con que funcione.
+            Debes justificar las decisiones de diseño REST y explicar por qué
+            has utilizado versionado en la API.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad2-http">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial detallado: Actividad 2 · Métodos HTTP y manejo de errores</h2>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+
+        <p>
+            Implementa los métodos HTTP GET, POST, PUT y DELETE en la API
+            desarrollada. Añade manejo adecuado de códigos de estado y mensajes
+            de error claros para el cliente.
+        </p>
+    </div>
+
+    <p>
+        Vamos a continuar exactamente a partir de la API creada en la actividad 1.
+        Si ya tienes implementadas las rutas CRUD, ahora el objetivo es hacer que
+        la API responda de forma profesional utilizando códigos HTTP correctos y
+        gestionando posibles errores.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso1">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 1. Revisar el CRUD de la actividad anterior</h2>
+
+    <p>
+        Antes de añadir control de errores debemos comprobar que ya disponemos
+        de las cuatro operaciones básicas.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Ruta</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>GET</td>
+                <td>/api/v1/usuarios</td>
+                <td>Listar usuarios</td>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td>/api/v1/usuarios</td>
+                <td>Crear usuario</td>
+            </tr>
+            <tr>
+                <td>PUT</td>
+                <td>/api/v1/usuarios/:id</td>
+                <td>Actualizar usuario</td>
+            </tr>
+            <tr>
+                <td>DELETE</td>
+                <td>/api/v1/usuarios/:id</td>
+                <td>Eliminar usuario</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        Si alguna de estas rutas no existe todavía, debes completarla antes de
+        continuar con los siguientes pasos.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso2">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 2. Crear una colección de datos de prueba</h2>
+
+    <p>
+        Para poder comprobar todas las respuestas de la API vamos a trabajar con
+        una lista de usuarios simulada. La añadiremos al principio del archivo <code>app.js</code>:
+    </p>
+
+<pre><code class="language-javascript">
+let usuarios = [
+    {
+        id: 1,
+        nombre: "Juan"
+    },
+    {
+        id: 2,
+        nombre: "Ana"
+    }
+];
+</code></pre>
+
+    <p>
+        Esta estructura servirá como base de datos temporal durante las pruebas.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso3">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 3. Devolver correctamente el código 200</h2>
+    <p>Sustituir el código de la operación GET en app.js por el siguiente:</p>
+
+
+    <p>
+        Cuando una operación GET finaliza correctamente debemos devolver el
+        código HTTP 200.
+    </p>
+
+<pre><code class="language-javascript">
+app.get(
+    "/api/v1/usuarios",
+    (req, res) => {
+
+        res.status(200).json(
+            usuarios
+        );
+
+    }
+);
+</code></pre>
+
+    <p>
+        El código 200 indica que la petición se ha procesado correctamente.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso4">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 4. Gestionar recursos inexistentes</h2>
+    <p>
+        Sustituir el código de la operación GET con parámetro en app.js por el siguiente:
+    </p>
+    <p>
+        Cuando un usuario solicite un recurso que no existe debemos informar del
+        problema mediante un código 404.
+    </p>
+
+<pre><code class="language-javascript">
+app.get(
+    "/api/v1/usuarios/:id",
+    (req, res) => {
+
+        const id =
+        parseInt(req.params.id);
+
+        const usuario =
+        usuarios.find(
+            user => user.id === id
+        );
+
+        if(!usuario){
+
+            return res.status(404)
+            .json({
+                mensaje:
+                "Usuario no encontrado"
+            });
+
+        }
+
+        res.status(200)
+        .json(usuario);
+
+    }
+);
+</code></pre>
+
+    <div class="info-box">
+        <p>
+            El código 404 debe utilizarse siempre que el recurso solicitado no exista.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso5">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 5. Validar datos antes de crear usuarios</h2>
+
+    <p>
+        Antes de ejecutar un POST debemos comprobar que el cliente ha enviado
+        toda la información necesaria.
+    </p>
+
+<pre><code class="language-javascript">
+if(!req.body.nombre){
+
+    return res.status(400)
+    .json({
+        mensaje:
+        "El nombre es obligatorio"
+    });
+
+}
+</code></pre>
+
+    <p>
+        El código HTTP 400 indica que la petición contiene datos incorrectos.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso6">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 6. Devolver correctamente el código 201</h2>
+
+    <p>
+        Cuando se crea un nuevo recurso debemos utilizar el código
+        <code>201 Created</code>.
+    </p>
+
+<pre><code class="language-javascript">
+app.post(
+    "/api/v1/usuarios",
+    (req, res) => {
+
+        const nuevoUsuario = {
+            id: usuarios.length + 1,
+            nombre: req.body.nombre
+        };
+
+        usuarios.push(
+            nuevoUsuario
+        );
+
+        res.status(201).json({
+            mensaje:
+            "Usuario creado",
+            nuevoUsuario
+        });
+
+    }
+);
+</code></pre>
+
+    <p>
+        Este código informa al cliente de que el recurso se ha creado correctamente.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso7">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 7. Gestionar errores en PUT</h2>
+
+    <p>
+        Antes de actualizar un usuario debemos comprobar que realmente existe.
+    </p>
+
+<pre><code class="language-javascript">
+const usuario =
+usuarios.find(
+    user => user.id === id
+);
+
+if(!usuario){
+
+    return res.status(404)
+    .json({
+        mensaje:
+        "Usuario no encontrado"
+    });
+
+}
+</code></pre>
+
+    <p>
+        Solo si el recurso existe realizaremos la modificación.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso8">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 8. Utilizar correctamente DELETE</h2>
+
+    <p>
+        Cuando un recurso se elimina correctamente lo habitual es responder con
+        un código 204.
+    </p>
+
+<pre><code class="language-javascript">
+app.delete(
+    "/api/v1/usuarios/:id",
+    (req, res) => {
+
+        res.status(204)
+        .send();
+
+    }
+);
+</code></pre>
+
+    <p>
+        El código 204 indica que la operación ha finalizado correctamente pero
+        no es necesario devolver ningún contenido.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso9">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 9. Capturar errores inesperados</h2>
+
+    <p>
+        Además de los errores previstos, pueden producirse excepciones durante
+        la ejecución de la aplicación.
+    </p>
+
+<pre><code class="language-javascript">
+try {
+
+    // lógica principal
+
+} catch(error) {
+
+    res.status(500).json({
+        mensaje:
+        "Error interno del servidor"
+    });
+
+}
+</code></pre>
+
+    <p>
+        El código HTTP 500 se utiliza cuando el servidor encuentra un error que
+        impide completar la operación.
+    </p>
+</section>
+
+<section class="slide" id="tutorial-actividad2-paso10">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Paso 10. Probar la API con Postman</h2>
+
+    <p>
+        Una vez implementados todos los métodos debemos comprobar el comportamiento
+        de cada ruta.
+    </p>
+
+    <ul>
+        <li>GET correcto → 200 OK.</li>
+        <li>GET sobre recurso inexistente → 404.</li>
+        <li>POST correcto → 201 Created.</li>
+        <li>POST con datos incorrectos → 400.</li>
+        <li>PUT correcto → 200 OK.</li>
+        <li>DELETE correcto → 204 No Content.</li>
+        <li>Error inesperado → 500 Internal Server Error.</li>
+    </ul>
+
+    <div class="warning-box">
+        <p>
+            La máxima puntuación se obtiene cuando cada escenario devuelve el
+            código HTTP correcto y los mensajes explican claramente qué ha ocurrido.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad3">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 3: JWT y autorización</h2>
+    <H3>NO ES OBLIGATORIA</H3>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+
+        <p>
+            Implementa autenticación basada en JWT y protege rutas
+            mediante mecanismos de autorización.
+        </p>
+    </div>
+
+    <ol>
+        <li>Crea un endpoint de login.</li>
+        <li>Genera un JWT tras validar credenciales.</li>
+        <li>Envía el token al cliente.</li>
+        <li>Valida el token en rutas protegidas.</li>
+        <li>Documenta el flujo de autenticación.</li>
+    </ol>
+</section>
+
+<section class="slide" id="tutorial-actividad4">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 4: consumo de la API</h2>
+    <h3>NO ES OBLIGATORIA</h3>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+
+        <p>
+            Desarrolla un cliente que consuma la API utilizando fetch o AJAX,
+            gestione errores y muestre los datos correctamente.
+        </p>
+    </div>
+
+    <ol>
+        <li>Realiza peticiones GET mediante fetch.</li>
+        <li>Procesa respuestas JSON.</li>
+        <li>Gestiona códigos HTTP.</li>
+        <li>Muestra errores comprensibles.</li>
+        <li>Presenta los datos en una tabla o lista HTML.</li>
+    </ol>
+</section>
+
+<section class="slide" id="resumen">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>¿Qué has aprendido?</h2>
+
+    <ul>
+        <li>Diferencias entre SOAP y REST.</li>
+        <li>Funcionamiento de HTTP y HTTPS.</li>
+        <li>Diseño de rutas RESTful.</li>
+        <li>Uso correcto de los métodos HTTP.</li>
+        <li>Autenticación con JWT.</li>
+        <li>Consumo de APIs mediante fetch y AJAX.</li>
+        <li>Documentación con Swagger.</li>
+        <li>Pruebas con Postman e Insomnia.</li>
+    </ul>
+</section>
+</div>
+<div class="footer">
+    <div class="bar">
+        <small>UT6 · Servicios web y aplicaciones interoperables · LinkiaFP</small>
+        <small>© Vicente Català Ruiz · 2026</small>
+    </div>
+</div>
+</body>
+</html>

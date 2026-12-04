@@ -2,208 +2,456 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RA 4 - Programación Orientada a Objetos</title>
-    <script type="module">
-        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-        mermaid.initialize({ startOnLoad: true });
-    </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Ayudas contextuales, manual de usuario y documentación técnica de aplicaciones con interfaz.">
+    <title>UT7 - Documentación técnica y de usuario para interfaces</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
-    <script>
-        hljs.highlightAll();
-    </script>
-    <link rel="stylesheet" href="/style.css">
+    <script>hljs.highlightAll();</script>
+    <link href="../style.css" rel="stylesheet">
+    <script defer src="../script.js"></script>
+    <script defer src="interactividad-ut.js"></script>
 </head>
 
 <body>
-    <header>
-        <img src="../../assets/linkia/linkia_logo.jpeg" alt="Logo">
-        <h1>UT7 - Documentación técnica y de usuario para interfaces</h1>
-        <h2>Guía completa con ejemplos</h2>
-    </header>
-
-    <main>
-        <!-- SECCIÓN 1: INTRODUCCIÓN -->
-        <section id="introduccion">
-            <h2>Introducción</h2>
-            <p>La documentación técnica y de usuario es un componente esencial en el desarrollo de interfaces. No solo
-                facilita el uso correcto de una aplicación, sino que también mejora su mantenibilidad y escalabilidad.
-                Esta unidad aborda tres pilares fundamentales:</p>
-            <ul>
-                <li>Generación de ayudas contextuales</li>
-                <li>Manual de usuario</li>
-                <li>Documentación técnica del proyecto</li>
-            </ul>
+    <div class="deck">
+        <section class="slide cover" id="portada">
+            <div style="max-width: 60%;">
+                <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                <div class="title">UT7 - Documentación técnica y de usuario para interfaces</div>
+                <div class="subtitle">Desarrollo de Interfaces </div>
+                   </div>
+            <div class="logo-first-page">
+                <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+            </div>
         </section>
 
-        <!-- SECCIÓN 2: GENERACIÓN DE AYUDAS CONTEXTUALES -->
-        <section id="ayudas-contextuales">
+        <script type="module">
+            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+            mermaid.initialize({ startOnLoad: false });
+            await mermaid.run({ querySelector: '.mermaid' });
+        </script>
+
+        <section class="slide" id="introduccion">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>Introducción: documentar para poder usar y mantener</h2>
+            <p>La documentación técnica y de usuario es parte del producto. Facilita el uso correcto, reduce dudas y permite que otras personas instalen, comprendan y mantengan la aplicación.</p>
+            <div class="two-col">
+                <div class="info-box">
+                    <strong>Esta unidad trabaja tres pilares:</strong>
+                    <ol>
+                        <li>Generación de ayudas contextuales.</li>
+                        <li>Manual de usuario.</li>
+                        <li>Documentación técnica del proyecto.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3>Al finalizar podrás</h3>
+                    <ul>
+                        <li>Elegir una ayuda adecuada al contexto y al perfil de usuario.</li>
+                        <li>Redactar procedimientos claros y verificables.</li>
+                        <li>Documentar instalación, configuración y arquitectura.</li>
+                        <li>Describir los datos persistentes y cómo protegerlos.</li>
+                    </ul>
+                </div>
+            </div>
+            <pre class="mermaid">
+flowchart LR
+    A[Ayudar a usar] --> B[Explicar tareas]
+    B --> C[Instalar y configurar]
+    C --> D[Mantener aplicación y datos]
+            </pre>
+        </section>
+
+        <section class="slide" id="ayudas-contextuales">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
             <h2>1. Generación de ayudas contextuales</h2>
-            <p>La ayuda contextual ofrece información útil y breve directamente relacionada con la acción que el usuario
-                está ejecutando, sin interrumpir su flujo de trabajo.</p>
-
-            <h3>1.1 Sistemas de ayuda integrados</h3>
-            <ul>
-                <li><strong>Tooltips:</strong> Mensajes breves que aparecen al pasar el cursor sobre un elemento.
-                    Ejemplo: <em>Guardar cambios</em> al situar el ratón sobre el icono de guardar.</li>
-                <div class="diagram">
-                    <img src="../../assets/linkia/buenas-practicas-tooltip-contraste.webp" alt="Tooltips">
+            <p>La ayuda contextual ofrece información breve y útil relacionada con la acción que la persona realiza. Aparece cuando se necesita y procura no interrumpir el trabajo.</p>
+            <div class="two-col">
+                <div>
+                    <h3>¿Qué formato elegir?</h3>
+                    <ul>
+                        <li><strong>Tooltip:</strong> pista corta al situar el cursor. Ejemplo: «Guardar cambios» sobre el icono de guardar.</li>
+                        <li><strong>Barra de estado:</strong> muestra información del elemento activo en la parte inferior de la ventana.</li>
+                        <li><strong>Panel dinámico:</strong> actualiza su contenido según el elemento seleccionado.</li>
+                        <li><strong>Mensaje emergente:</strong> alerta sobre una acción importante o un riesgo.</li>
+                    </ul>
                 </div>
-                <li><strong>Barras de estado:</strong> Muestran información contextual en la parte inferior de la
-                    ventana.</li>
+                <div>
+                    <h3>Ejemplos visuales</h3>
                     <div class="diagram">
-                    <img src="../../assets/linkia/status_bar.jpeg" alt="Status Bar">
-                </div>
-                <li><strong>Paneles dinámicos:</strong> Actualizan su contenido según el elemento seleccionado.</li>
-                <div class="diagram">
-                    <img src="../../assets/linkia/dynamic_dashboard.jpeg" alt="Dynamic Dashboard">
-                </div>
-                <li><strong>Mensajes emergentes:</strong> Alertas sobre acciones importantes o riesgos.</li>
-                <div class="diagram">
-                    <img src="../../assets/linkia/pop-ups-amigables-01.jpg" alt="Pop-up">
-                </div>
-                <li><strong>Asistentes (Wizards):</strong> Guías paso a paso para procesos complejos.</li>
-                <div class="diagram">
-                    <img src="../../assets/linkia/WizardUI.png" alt="Wizard">
-                </div>
-                <li><strong>Ayuda F1 contextual:</strong> Abre documentación específica del control activo.</li>
-                <div class="diagram">
-                    <img src="../../assets/linkia/f1_help.jpg" alt="F1 Help">
-                </div>
-                <li><strong>Áreas explicativas:</strong> Texto fijo dentro del formulario que explica el uso del
-                    componente.</li>
+                        <img src="../../assets/linkia/buenas-practicas-tooltip-contraste.webp" style="max-width: 80%;" alt="Ejemplo de tooltip legible y con buen contraste">
+                    </div>
                     <div class="diagram">
-                    <img src="../../assets/linkia/placeholder_example.webp" alt="Placeholder exapmple">
+                        <img src="../../assets/linkia/status_bar.jpeg" style="max-width: 80%;" alt="Ejemplo de barra de estado con información contextual">
+                    </div>
+                    <div class="diagram">
+                        <img src="../../assets/linkia/dynamic_dashboard.jpeg" style="max-width: 80%;" alt="Ejemplo de panel dinámico">
+                    </div>
                 </div>
-            </ul>
+            </div>
+            <div class="info-box">
+                <strong>Regla práctica:</strong> una buena ayuda dice qué ocurre y cómo avanzar. «Valor incorrecto» informa poco; «Elige una fecha posterior a la entrada» propone una corrección.
+            </div>
+            <div class="info-box" data-help-demo>
+                <h3>Prueba: cambia la presentación, no el consejo</h3>
+                <p>Enfoca cada campo y compara cómo se muestra la misma explicación en los distintos formatos.</p>
+                <div class="two-col">
+                    <div>
+                        <label style="display: block; margin-bottom: 12px;">Nombre del proyecto
+                            <input type="text" data-demo-field data-label="Nombre del proyecto" data-help="Usa un nombre breve, sin espacios, por ejemplo ReservasCentro." style="display: block; width: 100%; margin-top: 5px; padding: 8px; border: 1px solid #999; border-radius: 4px;">
+                        </label>
+                        <label style="display: block; margin-bottom: 12px;">Fecha de salida
+                            <input type="date" data-demo-field data-label="Fecha de salida" data-help="Debe ser posterior a la fecha de entrada." style="display: block; width: 100%; margin-top: 5px; padding: 8px; border: 1px solid #999; border-radius: 4px;">
+                        </label>
+                    </div>
+                    <div>
+                        <p data-help-output class="success-box" role="status" aria-live="polite"></p>
+                        <p data-help-explanation></p>
+                    </div>
+                </div>
+                <p><strong>Formato de ayuda:</strong></p>
+                <button type="button" data-help-mode="tooltip" aria-pressed="true">Tooltip</button>
+                <button type="button" data-help-mode="status" aria-pressed="false">Barra de estado</button>
+                <button type="button" data-help-mode="panel" aria-pressed="false">Panel dinámico</button>
+                <button type="button" data-help-mode="inline" aria-pressed="false">Texto integrado</button>
+            </div>
+        </section>
 
-            
-<h3>1.2 Formatos comunes de ayuda</h3>
-<p>Los sistemas de ayuda pueden presentarse en diferentes formatos según la plataforma, el tipo de aplicación y el perfil del usuario. Cada formato tiene ventajas y limitaciones que conviene conocer para elegir el más adecuado.</p>
+        <section class="slide" id="ayudas-complementarias">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>1.1. Asistentes, ayuda F1 y texto integrado</h2>
+            <h3>Asistentes (wizards)</h3>
+            <p>Guían paso a paso procesos complejos, como la creación inicial de un proyecto. Cada paso debe indicar qué hacer y cómo continuar.</p>
+            <div class="diagram">
+                <img src="../../assets/linkia/WizardUI.png" style="max-width: 55%;" alt="Ejemplo de asistente paso a paso">
+            </div>
 
-<ul>
-    <li>
-        <strong>HTML/HTML5:</strong> 
-        Ideal para aplicaciones web o manuales interactivos. Permite navegación mediante enlaces, integración de imágenes, vídeos y estilos CSS.
-        <br><em>Ejemplo:</em> Una página de ayuda con buscador y enlaces internos:
-        <pre><code class="html">&lt;div class="help"&gt;
+            <h3>Ayuda F1 contextual</h3>
+            <p>Abre la documentación específica del control o de la pantalla activa, de modo que la persona encuentre instrucciones sin buscar por todo el manual.</p>
+            <div class="diagram">
+                <img src="../../assets/linkia/f1_help.jpg" style="max-width: 55%;" alt="Ejemplo de ayuda contextual F1">
+            </div>
+
+            <h3>Áreas explicativas</h3>
+            <p>Son textos fijos dentro del formulario que explican cómo utilizar un componente o qué información se espera.</p>
+            <div class="diagram">
+                <img src="../../assets/linkia/placeholder_example.webp" style="max-width: 55%;" alt="Ejemplo de texto explicativo junto a un campo">
+            </div>
+
+            <h3>Mensajes emergentes</h3>
+            <p>Presentan una alerta o una confirmación ante una acción importante. El mensaje debe explicar la consecuencia y permitir elegir cómo continuar.</p>
+            <div class="diagram">
+                <img src="../../assets/linkia/pop-ups-amigables-01.jpg" style="max-width: 55%;" alt="Ejemplo de mensaje emergente claro">
+            </div>
+            <h3>Diseñar la ayuda para todas las personas</h3>
+            <ol>
+                <li>Identifica la tarea y la dificultad probable.</li>
+                <li>Coloca la ayuda cerca del control y en el momento oportuno.</li>
+                <li>Escribe instrucciones concretas y fáciles de volver a consultar.</li>
+                <li>Comprueba el uso con teclado y tecnologías de asistencia.</li>
+            </ol>
+            <div class="warning-box">
+                <strong>Accesibilidad:</strong> no comuniques errores solo mediante el color ni escondas información esencial en un tooltip que solo aparece al pasar el ratón. La ayuda debe funcionar también con teclado y pantallas táctiles.
+            </div>
+        </section>
+
+        <section class="slide" id="formatos-ayuda">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>1.2. Formatos comunes de ayuda</h2>
+            <p>El formato se elige según la plataforma, el tipo de aplicación y el perfil de quien consulta. Cada opción tiene ventajas y limitaciones.</p>
+            <h3>HTML/HTML5: ayuda web e interactiva</h3>
+            <p>Permite navegación por enlaces, imágenes, vídeos y estilos CSS. Es adecuado para aplicaciones web y manuales interactivos.</p>
+            <pre><code class="language-html">&lt;div class="help"&gt;
     &lt;h2&gt;¿Cómo crear un proyecto?&lt;/h2&gt;
     &lt;p&gt;Haz clic en &lt;a href="#nuevo"&gt;Nuevo proyecto&lt;/a&gt; en la barra de herramientas.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-    </li>
-
-    <li>
-        <strong>CHM (Compiled HTML Help):</strong> 
-        Formato clásico en Windows que compila varias páginas HTML en un archivo único con índice, buscador y enlaces cruzados.
-        <br><em>Ejemplo:</em> Manual de instalación accesible desde el menú “Ayuda” de una aplicación de escritorio.
-    <div class="diagram">
-                    <img src="../../assets/linkia/CHM editor.png" alt="CHM Editor">
+            <div class="two-col">
+                <div>
+                    <h3>CHM (Compiled HTML Help)</h3>
+                    <p>Formato clásico de Windows que agrupa páginas HTML en un archivo con índice, buscador y enlaces. Ejemplo: manual de instalación abierto desde el menú «Ayuda».</p>
+                    <div class="diagram"><img src="../../assets/linkia/CHM editor.png" style="max-width: 80%;" alt="Editor de ayuda en formato CHM"></div>
                 </div>
-    </li>
-
-    <li>
-        <strong>PDF:</strong> 
-        Perfecto para manuales completos y documentación imprimible. No es interactivo, pero permite incluir imágenes, tablas y enlaces.
-        <br><em>Ejemplo:</em> Un manual de usuario descargable con secciones como “Instalación”, “Configuración” y “Preguntas frecuentes”.
-    <div class="diagram">
-                    <img src="../../assets/linkia/pdf-ejemplo.png" alt="PDF Example">
+                <div>
+                    <h3>PDF</h3>
+                    <p>Adecuado para manuales completos e imprimibles. No suele ofrecer la misma navegación que una web, pero admite imágenes, tablas y enlaces. Ejemplo: guía descargable con instalación, configuración y preguntas frecuentes.</p>
+                    <div class="diagram"><img src="../../assets/linkia/pdf-ejemplo.png" style="max-width: 80%;" alt="Ejemplo de manual PDF"></div>
                 </div>
-    </li>
-
-    <li>
-        <strong>Markdown (.md):</strong> 
-        Muy usado en entornos de desarrollo y repositorios (GitHub, GitLab). Sintaxis sencilla que se convierte fácilmente en HTML.
-        
-        
-<div class="diagram">
-                    <img src="../../assets/linkia/markdown example.png" alt="MK Example">
-                </div>
-    </li>
-
-    <li>
-        <strong>TXT:</strong> 
-        Formato básico para instrucciones rápidas, especialmente en aplicaciones de consola o scripts.
-        <div class="diagram">
-                    <img src="../../assets/linkia/log_txt.png" alt="log_txt">
-                </div>
-    </li>
-
-    <li>
-        <strong>EPUB:</strong> 
-        Orientado a dispositivos móviles y lectores electrónicos. Permite navegación y ajuste de texto.
-        <br><em>Ejemplo:</em> Manual interactivo para una app móvil, con capítulos y enlaces internos.
-        <div class="diagram">
-                    <img src="../../assets/linkia/epub example.png" alt="epub">
-                </div>
-    </li>
-</ul>
-
-<p><strong>Consejo:</strong> Elige el formato según el contexto: HTML para aplicaciones web, CHM para escritorio, PDF para documentación formal, Markdown para desarrolladores, TXT para instrucciones rápidas y EPUB para movilidad.</p>
-
+            </div>
         </section>
 
-        <!-- SECCIÓN 3: MANUAL DE USUARIO -->
-        <section id="manual-usuario">
+        <section class="slide" id="formatos-ayuda-2">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>1.2. Formatos comunes de ayuda (continuación)</h2>
+            <div class="two-col">
+                <div>
+                    <h3>Markdown (.md)</h3>
+                    <p>Muy usado en repositorios como GitHub o GitLab. Su sintaxis sencilla puede convertirse fácilmente a HTML.</p>
+                    <div class="diagram"><img src="../../assets/linkia/markdown example.png" style="max-width: 80%;" alt="Ejemplo de documentación Markdown"></div>
+                    <h3>TXT</h3>
+                    <p>Formato básico para instrucciones rápidas, especialmente en aplicaciones de consola o scripts.</p>
+                    <div class="diagram"><img src="../../assets/linkia/log_txt.png" style="max-width: 80%;" alt="Ejemplo de archivo de texto"></div>
+                </div>
+                <div>
+                    <h3>EPUB</h3>
+                    <p>Orientado a móviles y lectores electrónicos; permite navegación y ajuste del texto. Ejemplo: manual de una aplicación móvil con capítulos y enlaces internos.</p>
+                    <div class="diagram"><img src="../../assets/linkia/epub example.png" style="max-width: 80%;" alt="Ejemplo de manual EPUB"></div>
+                    <div class="note"><strong>Elige según el contexto:</strong> HTML para web, CHM para escritorio Windows, PDF para documentos formales, Markdown para desarrollo, TXT para instrucciones rápidas y EPUB para lectura móvil.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="manual-usuario">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
             <h2>2. Manual de usuario</h2>
-            <p>Documento esencial que guía al usuario final en el uso correcto del sistema.</p>
-
-            <h3>2.1 Contenido mínimo y estructura</h3>
-            <ul>
-                <li><strong>Portada:</strong> Nombre del producto, versión, autor.</li>
-                <li><strong>Índice general:</strong> Listado de contenidos.</li>
-                <li><strong>Introducción:</strong> Finalidad del software y público objetivo.</li>
-                <li><strong>Requisitos del sistema:</strong> Hardware y software necesarios.</li>
-                <li><strong>Instalación:</strong> Pasos detallados con capturas.</li>
-                <li><strong>Interfaz general:</strong> Descripción de menús y botones.</li>
-                <li><strong>Funcionalidades principales:</strong> Operaciones más importantes.</li>
-                <li><strong>Procedimientos operativos:</strong> Ejemplo: crear proyecto, guardar archivo.</li>
-                <li><strong>FAQ:</strong> Preguntas frecuentes.</li>
-                <li><strong>Soporte y contacto:</strong> Datos de asistencia técnica.</li>
-                <li><strong>Apéndices:</strong> Glosario, notas legales.</li>
-            </ul>
-
-            <h3>2.2 Guía paso a paso y ejemplos</h3>
-            <p><strong>Ejemplo:</strong> Crear un nuevo proyecto</p>
-            <ol>
-                <li>Inicia la aplicación.</li>
-                <li>Haz clic en “Nuevo proyecto”.</li>
-                <li>Introduce el nombre del proyecto.</li>
-                <li>Selecciona el tipo de interfaz.</li>
-                <li>Configura parámetros iniciales.</li>
-                <li>Pulsa “Aceptar”.</li>
-            </ol>
+            <p>El manual de usuario guía a las personas en el uso correcto del sistema. Debe ajustarse a su público y explicar las tareas desde el punto de vista de quien utiliza la aplicación.</p>
+            <h3>2.1. Contenido mínimo y estructura</h3>
+            <div class="two-col">
+                <ol>
+                    <li><strong>Portada:</strong> producto, versión y autor.</li>
+                    <li><strong>Índice general:</strong> listado de contenidos.</li>
+                    <li><strong>Introducción:</strong> finalidad del software y público objetivo.</li>
+                    <li><strong>Requisitos del sistema:</strong> hardware y software necesarios.</li>
+                    <li><strong>Instalación:</strong> pasos detallados con capturas.</li>
+                    <li><strong>Interfaz general:</strong> descripción de menús y botones.</li>
+                </ol>
+                <ol start="7">
+                    <li><strong>Funcionalidades principales:</strong> operaciones más importantes.</li>
+                    <li><strong>Procedimientos operativos:</strong> por ejemplo, crear un proyecto o guardar un archivo.</li>
+                    <li><strong>FAQ:</strong> preguntas frecuentes.</li>
+                    <li><strong>Soporte y contacto:</strong> datos de asistencia técnica.</li>
+                    <li><strong>Apéndices:</strong> glosario y notas legales.</li>
+                </ol>
+            </div>
+            <div class="info-box">
+                <strong>Completa la guía con:</strong> fecha de actualización, versión de la aplicación y capturas que correspondan a la interfaz descrita.
+            </div>
         </section>
 
-        <!-- SECCIÓN 4: DOCUMENTACIÓN TÉCNICA -->
-        <section id="documentacion-tecnica">
+        <section class="slide" id="procedimiento">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>2.2. Guía paso a paso: crear un proyecto</h2>
+            <p>Un procedimiento debe ser fácil de seguir y permitir comprobar el resultado.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Pasos del ejemplo</h3>
+                    <ol>
+                        <li>Inicia la aplicación.</li>
+                        <li>Haz clic en <strong>Nuevo proyecto</strong>.</li>
+                        <li>Introduce el nombre del proyecto.</li>
+                        <li>Selecciona el tipo de interfaz.</li>
+                        <li>Configura los parámetros iniciales.</li>
+                        <li>Pulsa <strong>Aceptar</strong>.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3>¿Cómo mejorarlo?</h3>
+                    <p>Añade el nombre de cada control tal como aparece en pantalla e indica qué debe ver la persona al completar cada paso.</p>
+                    <div class="success-box"><strong>Resultado esperado:</strong> el proyecto aparece en la lista con el nombre y el tipo de interfaz seleccionados.</div>
+                </div>
+            </div>
+            <div class="diagram">
+                <img src="../../assets/linkia/WizardUI.png" style="max-width: 55%;" alt="Ejemplo visual de un proceso guiado por pasos">
+            </div>
+
+        </section>
+
+        <section class="slide" id="documentacion-tecnica">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
             <h2>3. Documentación técnica del proyecto</h2>
-            <p>Garantiza que la aplicación pueda ser instalada, configurada y mantenida eficientemente.</p>
-
-            <h3>3.1 Manual de instalación y configuración</h3>
-            <ul>
-                <li><strong>Introducción:</strong> Objetivos del manual.</li>
-                <li><strong>Requisitos previos:</strong> SO, dependencias.</li>
-                <li><strong>Fuentes del software:</strong> Descarga y verificación.</li>
-                <li><strong>Pasos de instalación:</strong> Asistida, manual, en red.</li>
-                <li><strong>Configuración inicial:</strong> Idioma, rutas.</li>
-                <li><strong>Configuración avanzada:</strong> BD, roles, APIs.</li>
-                <li><strong>Errores frecuentes:</strong> Soluciones.</li>
-                <li><strong>Pruebas iniciales:</strong> Verificación.</li>
-                <li><strong>Actualización y desinstalación:</strong> Procedimientos.</li>
-            </ul>
-
-            <h3>3.2 Estructura de la información persistente</h3>
-            <ul>
-                <li><strong>Modelo lógico:</strong> Diagramas ER.</li>
-                <li><strong>Modelo físico:</strong> Tablas, índices.</li>
-                <li><strong>Tecnologías:</strong> Motores y formatos.</li>
-                <li><strong>Seguridad:</strong> Permisos, cifrado.</li>
-                <li><strong>Configuración persistente:</strong> Archivos externos, claves API.</li>
-            </ul>
+            <p>La documentación técnica garantiza que la aplicación pueda instalarse, configurarse, comprenderse y mantenerse eficientemente.</p>
+            <h3>3.1. Manual de instalación y configuración</h3>
+            <div class="two-col">
+                <ul>
+                    <li><strong>Introducción:</strong> objetivos del manual.</li>
+                    <li><strong>Requisitos previos:</strong> sistema operativo y dependencias.</li>
+                    <li><strong>Fuentes del software:</strong> ubicación de descarga y verificación.</li>
+                    <li><strong>Pasos de instalación:</strong> asistida, manual o en red.</li>
+                    <li><strong>Configuración inicial:</strong> idioma y rutas.</li>
+                </ul>
+                <ul>
+                    <li><strong>Configuración avanzada:</strong> base de datos, roles y APIs.</li>
+                    <li><strong>Errores frecuentes:</strong> síntomas y soluciones.</li>
+                    <li><strong>Pruebas iniciales:</strong> cómo verificar la instalación.</li>
+                    <li><strong>Actualización y desinstalación:</strong> procedimientos seguros.</li>
+                </ul>
+            </div>
+            <h3>Ejemplo de flujo de instalación</h3>
+            <pre class="mermaid">
+flowchart LR
+    A[Comprobar requisitos] --> B[Descargar y verificar]
+    B --> C[Instalar]
+    C --> D[Configurar]
+    D --> E[Ejecutar pruebas iniciales]
+            </pre>
+            <div class="warning-box"><strong>Seguridad:</strong> explica qué variables o credenciales hacen falta, pero no publiques claves API, contraseñas ni tokens reales.</div>
         </section>
-    </main>
+
+        <section class="slide" id="arquitectura">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>3.2. Arquitectura y mantenimiento: un complemento necesario</h2>
+            <p>Para mantener un proyecto no basta con saber instalarlo. El equipo técnico necesita entender sus componentes y cómo se relacionan.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Documenta también</h3>
+                    <ul>
+                        <li>Estructura de carpetas y módulos principales.</li>
+                        <li>Responsabilidad de cada componente y comunicación entre ellos.</li>
+                        <li>Dependencias, versiones y herramientas para construir el proyecto.</li>
+                        <li>Interfaces o APIs que conectan la aplicación con otros servicios.</li>
+                        <li>Cómo actualizar y volver a una versión anterior si falla.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Ejemplo: aplicación de reservas</h3>
+                    <pre class="mermaid">
+flowchart LR
+    U[Interfaz] --> A[API de reservas]
+    A --> D[(Base de datos)]
+    A --> N[Servicio de notificaciones]
+                    </pre>
+                    <p>Este esquema ayuda a localizar qué componente revisar si una reserva se guarda, pero no llega el correo de confirmación.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="slide" id="informacion-persistente">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>3.3. Estructura de la información persistente</h2>
+            <p>La información persistente permanece guardada entre sesiones. Su documentación debe permitir comprender cómo se organiza, dónde se almacena y cómo se protege.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Qué describir</h3>
+                    <ul>
+                        <li><strong>Modelo lógico:</strong> entidades y relaciones, normalmente con diagramas ER.</li>
+                        <li><strong>Modelo físico:</strong> tablas, campos e índices.</li>
+                        <li><strong>Tecnologías:</strong> motores de base de datos y formatos de archivo.</li>
+                        <li><strong>Seguridad:</strong> permisos y cifrado.</li>
+                        <li><strong>Configuración persistente:</strong> archivos externos y referencias a claves API.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Ejemplo: cliente y reservas</h3>
+                    <pre><code>CLIENTE (id, nombre, correo)
+RESERVA (id, cliente_id, entrada, salida)
+
+RESERVA.cliente_id → CLIENTE.id</code></pre>
+                    <p>Un cliente puede tener varias reservas; cada reserva se relaciona con un cliente mediante <code>cliente_id</code>.</p>
+                </div>
+            </div>
+            <pre class="mermaid">
+erDiagram
+    CLIENTE ||--o{ RESERVA : realiza
+    CLIENTE {
+        int id PK
+        string nombre
+        string correo
+    }
+    RESERVA {
+        int id PK
+        int cliente_id FK
+        date entrada
+        date salida
+    }
+            </pre>
+            <div class="info-box"><strong>Completa la documentación:</strong> indica cómo se hacen las copias de seguridad y cómo restaurar los datos. No incluyas secretos reales en los ejemplos de configuración.</div>
+        </section>
+
+        <section class="slide" id="repaso">
+            <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 18%; margin-bottom: 10px;" alt="LinkiaFP">
+            <h2>4. Repaso: lista de comprobación documental</h2>
+            <ul>
+                <li>La ayuda aparece junto a la tarea, explica cómo avanzar y se puede utilizar con teclado.</li>
+                <li>El formato elegido responde al público y al entorno de uso.</li>
+                <li>El manual de usuario tiene pasos comprobables, capturas vigentes y datos de versión.</li>
+                <li>La guía técnica explica requisitos, instalación, configuración, errores y pruebas iniciales.</li>
+                <li>La arquitectura, dependencias y relaciones entre componentes se pueden comprender.</li>
+                <li>Los datos persistentes, permisos, copias de seguridad y restauración están documentados.</li>
+            </ul>
+            <h3>Actividad resuelta: aplicación web ReservasCentro</h3>
+            <p>Como ejemplo, documentaremos una aplicación web para gestionar reservas. Se supone que utiliza Node.js 20, PostgreSQL 16 y una interfaz web comunicada con una API; en un proyecto real habría que sustituir estas decisiones por las tecnologías reales.</p>
+
+            <h3>1. Ayuda contextual</h3>
+            <div class="info-box">
+                <p><strong>Campo a documentar:</strong> Fecha de salida de la reserva.</p>
+                <p><strong>Texto de ayuda:</strong> «Selecciona una fecha posterior a la entrada. La reserva debe tener al menos una noche».</p>
+                <p><strong>Mensaje de validación:</strong> «La fecha de salida debe ser posterior a la fecha de entrada. Revisa las fechas e inténtalo de nuevo».</p>
+                <p>El mensaje aparece junto al campo y también se anuncia a tecnologías de asistencia; el error no se comunica únicamente con color.</p>
+            </div>
+
+            <h3>2. Procedimiento: crear una reserva</h3>
+            <ol>
+                <li>Inicia sesión y abre <strong>Reservas</strong>.</li>
+                <li>Pulsa <strong>Nueva reserva</strong> y selecciona un cliente.</li>
+                <li>Elige el servicio y las fechas de entrada y salida.</li>
+                <li>Comprueba el resumen y pulsa <strong>Confirmar reserva</strong>.</li>
+                <li>Verifica el mensaje «Reserva creada» y que la nueva reserva aparece en la lista.</li>
+            </ol>
+            <div class="success-box"><strong>Resultado esperado:</strong> se muestra un identificador de reserva y quedan guardados el cliente, el servicio y las fechas elegidas.</div>
+
+            <h3>3. Instalación y configuración (ejemplo de desarrollo local)</h3>
+            <ul>
+                <li><strong>Requisitos:</strong> Node.js 20, PostgreSQL 16 y acceso al código fuente de la versión que se va a instalar.</li>
+                <li>Instala PostgreSQL y crea una base de datos llamada <code>reservascentro</code>.</li>
+                <li>Descarga o clona la versión del proyecto y entra en su carpeta.</li>
+                <li>Instala las dependencias con <code>npm ci</code>.</li>
+                <li>Copia <code>.env.example</code> a <code>.env</code> y configura host, puerto, base de datos y usuario local. No compartas el archivo con credenciales.</li>
+                <li>Aplica las migraciones con <code>npm run db:migrate</code> e inicia con <code>npm run dev</code>.</li>
+                <li>Abre la dirección local indicada por la aplicación, crea una reserva de prueba y confirma que aparece en la lista.</li>
+            </ul>
+            <pre><code>DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=reservascentro
+DB_USER=&lt;usuario_local&gt;
+DB_PASSWORD=&lt;configurar_localmente&gt;</code></pre>
+            <p><strong>Comprobación:</strong> la aplicación inicia sin errores, conecta con la base de datos y permite crear y consultar una reserva. Los comandos son parte de este ejemplo y deben ajustarse a los scripts reales del proyecto.</p>
+
+            <h3>4. Esquema de arquitectura</h3>
+            <pre class="mermaid">
+flowchart LR
+    U[Usuario] --> W[Interfaz web]
+    W --> A[API de reservas]
+    A --> D[(Base de datos PostgreSQL)]
+    A --> M[Servicio de correo]
+            </pre>
+            <p>La interfaz envía las operaciones a la API; la API valida y guarda los datos, y solicita al servicio de correo que envíe la confirmación.</p>
+
+            <h3>5. Modelo de datos básico</h3>
+            <pre class="mermaid">
+erDiagram
+    CLIENTE ||--o{ RESERVA : realiza
+    SERVICIO ||--o{ RESERVA : corresponde
+    CLIENTE {
+        int id PK
+        string nombre
+        string correo
+    }
+    SERVICIO {
+        int id PK
+        string nombre
+    }
+    RESERVA {
+        int id PK
+        int cliente_id FK
+        int servicio_id FK
+        date entrada
+        date salida
+    }
+            </pre>
+            <p>Las claves foráneas <code>cliente_id</code> y <code>servicio_id</code> relacionan cada reserva con su cliente y servicio. Las copias de seguridad deben incluir la base de datos y probarse mediante una restauración periódica.</p>
+
+        </section>
+    </div>
+
+    <div class="footer">
+        <div class="bar">
+            <small>UT7 - Documentación técnica y de usuario para interfaces - LinkiaFP</small>
+            <small><a style="color: #fff;" href="../../index.html">Índice</a> · <a style="color: #fff;" href="ut8m488.html">UT8</a> · © Vicente Català Ruiz</small>
+        </div>
+    </div>
 </body>
 
 </html>

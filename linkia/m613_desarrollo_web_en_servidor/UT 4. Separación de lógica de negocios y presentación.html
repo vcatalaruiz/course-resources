@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>UT4  · Separación de lógica de negocios y presentación</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+        <link rel="stylesheet" href="../style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+        <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+        <script src="../script.js" defer></script>
+        <style>
+        .didactic-image {
+            max-width: 860px;
+            margin: 10px auto 18px;
+            padding: 8px 14px;
+            border: 1px solid #e0e5ef;
+            border-radius: 12px;
+            background: #f8faff;
+        }
+
+        .didactic-image svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .didactic-image figcaption {
+            margin-top: 4px;
+            color: #444;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .slide table {
+            text-align: left;
+        }
+
+        .slide table th,
+        .slide table td {
+            padding: 8px;
+            border: 1px solid #d8dee8;
+        }
+
+        .slide table th {
+            background: #0a7bec;
+        }
+
+        .slide pre {
+            text-align: left;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="deck">
+            <section class="slide cover" id="portada">
+                <div style="max-width: 70%;">
+                    <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                    <div class="title">UT4 · Separación de lógica de negocios y presentación</div>
+                    <div class="subtitle">Desarrollo web en entorno servidor · JavaScript</div>
+                </div>
+                <div class="logo-first-page">
+                    <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+                </div>
+            </section>
+            <section class="slide" id="objetivos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Objetivos de la unidad</h2>
+                <ul>
+                    <li>Comprender la importancia de separar la lógica de negocio de la presentación.</li>
+                    <li>Conocer el patrón Modelo-Vista-Controlador (MVC).</li>
+                    <li>Utilizar layouts, parciales y motores de vistas.</li>
+                    <li>Implementar formularios dinámicos y eventos server-driven.</li>
+                    <li>Gestionar archivos de configuración y variables de entorno.</li>
+                    <li>Definir rutas y controladores en aplicaciones MVC.</li>
+                    <li>Conocer patrones avanzados como Repository, Service, DTO y Dependency Injection.</li>
+                    <li>Aplicar pruebas y validaciones para mejorar la calidad del software.</li>
+                </ul>
+            </section>
+            <section class="slide" id="separacion-responsabilidades">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Separación de responsabilidades</h2>
+                <p>
+                    La separación de responsabilidades consiste en dividir una aplicación
+        en partes independientes, donde cada una cumple una función concreta.
+                </p>
+                <div class="two-col">
+                    <div>
+                        <h3>Lógica de negocio</h3>
+                        <ul>
+                            <li>Procesamiento de datos.</li>
+                            <li>Reglas de negocio.</li>
+                            <li>Acceso a bases de datos.</li>
+                            <li>Validaciones.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Presentación</h3>
+                        <ul>
+                            <li>Interfaz de usuario.</li>
+                            <li>HTML y estilos.</li>
+                            <li>Interacción visual.</li>
+                            <li>Experiencia de usuario.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <p>
+                        Esta separación facilita el mantenimiento, la escalabilidad y el
+            trabajo colaborativo entre desarrolladores y diseñadores.
+                    </p>
+                </div>
+            </section>
+            <section class="slide" id="mvc">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Patrón Modelo-Vista-Controlador (MVC)</h2>
+                <p>
+                    MVC es una arquitectura que divide la aplicación en tres componentes
+        claramente diferenciados.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Responsabilidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Modelo</td>
+                            <td>Datos y reglas de negocio.</td>
+                        </tr>
+                        <tr>
+                            <td>Vista</td>
+                            <td>Presentación e interfaz.</td>
+                        </tr>
+                        <tr>
+                            <td>Controlador</td>
+                            <td>Coordina modelo y vista.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- imagen mvc -->
+                <div class="didactic-image">
+                    <figure>
+                        <img src="../../assets/linkia/mvc.webp" max-width="70%" alt="Diagrama conceptual de MVC">
+                        <figcaption>Diagrama conceptual de MVC</figcaption>
+                    </figure>
+                </div>
+            </section>
+            <section class="slide" id="beneficios-mvc">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Beneficios y límites de MVC</h2>
+                <div class="two-col">
+                    <div>
+                        <h3>Beneficios</h3>
+                        <ul>
+                            <li>Modularidad.</li>
+                            <li>Reutilización.</li>
+                            <li>Mantenimiento sencillo.</li>
+                            <li>Mejor testabilidad.</li>
+                            <li>Flexibilidad.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Limitaciones</h3>
+                        <ul>
+                            <li>Mayor complejidad inicial.</li>
+                            <li>Curva de aprendizaje.</li>
+                            <li>Sobrecarga en proyectos pequeños.</li>
+                            <li>Posible duplicación de lógica.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <section class="slide" id="mvc-php">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="Logo Linkia">
+                <h2>Ejemplo básico de MVC en PHP</h2>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: left; font-size: 0.75em;">
+                    <div>
+                        <h3>1. Modelo</h3>
+                        <p style="font-size: 0.85em; margin-bottom: 0.5rem;">
+                            <code>models/Usuario.php</code>
+                        </p>
+                        <pre>
+                            <code class="language-php">
+                                &lt;?php
+class Usuario {
+    public function obtenerTodos(): array {
+        return [
+            ['id' => 1, 'nombre' => 'Ana'],
+            ['id' => 2, 'nombre' => 'Carlos']
+        ];
+    }
+}
+                            </code>
+                        </pre>
+                    </div>
+                    <div>
+                        <h3>2. Controlador</h3>
+                        <p style="font-size: 0.85em; margin-bottom: 0.5rem;">
+                            <code>controllers/UsuarioController.php</code>
+                        </p>
+                        <pre>
+                            <code class="language-php">
+                                &lt;?php
+require_once 'models/Usuario.php';
+
+class UsuarioController {
+    public function index(): void {
+        $modelo = new Usuario();
+        $usuarios = $modelo->obtenerTodos();
+        require 'views/usuarios.php';
+    }
+}
+                            </code>
+                        </pre>
+                    </div>
+                    <div>
+                        <h3>3. Vista</h3>
+                        <p style="font-size: 0.85em; margin-bottom: 0.5rem;">
+                            <code>views/usuarios.php</code>
+                        </p>
+                        <pre>
+                            <code class="language-html">
+                                &lt;h1&gt;Usuarios&lt;/h1&gt;
+&lt;ul&gt;
+&lt;?php foreach ($usuarios as $u): ?&gt;
+    &lt;li&gt;
+        &lt;?= htmlspecialchars($u['nombre']) ?&gt;
+    &lt;/li&gt;
+&lt;?php endforeach; ?&gt;
+&lt;/ul&gt;
+                            </code>
+                        </pre>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; text-align: left; font-size: 0.75em;">
+                    <p style="margin-bottom: 0.3rem;">
+                        <strong>
+                            4. Punto de entrada (
+                            <code>index.php</code>
+                            ):
+                        </strong>
+                    </p>
+                    <pre>
+                        <code class="language-php">
+                            &lt;?php
+require_once 'controllers/UsuarioController.php';
+(new UsuarioController())->index();
+                        </code>
+                    </pre>
+                </div>
+            </section>
+            <section class="slide" id="repository-service">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Patrones adicionales</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patrón</th>
+                            <th>Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Repository</td>
+                            <td>Abstraer acceso a datos.</td>
+                        </tr>
+            <tr>
+
+            <td>Service</td>
+                <td>Encapsular lógica de negocio.</td>
+            </tr>
+            <tr>
+                <td>DTO</td>
+                <td>Transportar datos.</td>
+            </tr>
+            <tr>
+                <td>Dependency Injection</td>
+                <td>Desacoplar dependencias.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <!-- 1. PLANTILLAS Y MOTORES DE VISTAS -->
+            <section class="slide" id="plantillas">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Plantillas y motores de vistas</h2>
+                <p>
+                    Permiten separar la presentación (HTML) de la lógica de negocio (PHP/JS), evitando mezclar etiquetas con código complejo y facilitando el mantenimiento.
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; text-align: left;">
+                    <div>
+                        <h3>Conceptos clave</h3>
+                        <ul>
+                            <li>
+                                <strong>Layouts:</strong>
+                                Esqueleto base común (cabecera, menú, pie).
+                            </li>
+                            <li>
+                                <strong>Parciales (Partials):</strong>
+                                Piezas reutilizables (tarjetas, alertas, nav).
+                            </li>
+                            <li>
+                                <strong>Componentes:</strong>
+                                Bloques encapsulados con sus propios datos.
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Ventajas principales</h3>
+                        <ul>
+                            <li>
+                                Sintaxis más limpia y legible que PHP puro (
+                                <code>&lt;?php echo ... ?&gt;</code>
+                                ).
+                            </li>
+                            <li>
+                                Escape automático de datos para prevenir ataques
+                                <strong>XSS</strong>
+                                .
+                            </li>
+                            <li>Compilación y caché para mejorar el rendimiento.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- 2. LAYOUTS -->
+            <section class="slide" id="layouts">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Layouts (Plantillas base)</h2>
+                <p>Un layout es una plantilla base que define la estructura general de la aplicación.</p>
+                <p>
+                    Para entender los layouts, veamos un ejemplo de Blade (Laravel). Laravel es un framework de PHP 
+                                que utiliza Blade como motor de plantillas. A su vez, Blade es un motor de plantillas que permite 
+                                separar la lógica de negocio de la presentación, facilitando el mantenimiento y 
+                                la reutilización de código.
+                </p>
+                <p>Ejemplo de layout en Blade:</p>
+                <pre>
+                    <code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;title&gt;Mi App - @yield('titulo', 'Inicio')&lt;/title&gt;
+    &lt!-- @yield('titulo', 'Inicio') permite definir un título por defecto si la vista hija no lo proporciona --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;@include('partials.nav')&lt;/header&gt;
+    &lt;!-- @include('partials.nav') incluye un parcial de navegación --&gt;
+
+    &lt;main class="contenedor"&gt;
+        @yield('contenido')
+        &lt;!-- @yield('contenido') permite insertar el contenido específico de cada vista --&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;&amp;copy; 2026 Mi Aplicación&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                    </code>
+                </pre>
+                <div class="info-box">
+                    <p>
+                        <strong>DRY (Don't Repeat Yourself):</strong>
+                        Si cambia el contenido de un layout, solo se edita un archivo.
+                    </p>
+                </div>
+            </section>
+            <!-- 3. PARCIALES -->
+            <section class="slide" id="parciales">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Parciales (Partials)</h2>
+                <p>
+                    Son fragmentos pequeños de HTML que se repiten en distintas vistas y pueden recibir variables propias.
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left;">
+                    <div>
+                        <p>
+                            <strong>
+                                1. Definición (
+                                <code>partials/alerta.blade.php</code>
+                                ):
+                            </strong>
+                        </p>
+                        <pre>
+                            <code class="language-html">&lt;div class="alerta alerta-{{ $tipo }}"&gt;
+    &lt;strong&gt;Aviso:&lt;/strong&gt; {{ $mensaje }}
+&lt;/div&gt;
+                            </code>
+                        </pre>
+                    </div>
+                    <div>
+                        <p>
+                            <strong>2. Inclusión en cualquier vista:</strong>
+                        </p>
+                        <pre>
+                            <code class="language-php">&lt;h1&gt;Panel de control&lt;/h1&gt;
+
+@include('partials.alerta', [
+    'tipo' =&gt; 'exito',
+    'mensaje' =&gt; 'Datos guardados'
+])
+                            </code>
+                        </pre>
+                    </div>
+                </div>
+            </section>
+            <!-- 4. BLADE, TWIG Y EJS -->
+            <section class="slide" id="blade-twig-ejs">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Blade, Twig y EJS</h2>
+                <p>Comparativa de los motores de plantillas más extendidos en desarrollo web:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Motor</th>
+                            <th>Ecosistema</th>
+                            <th>Imprimir variable</th>
+                            <th>Estructura de control</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Blade</strong>
+                            </td>
+                            <td>Laravel (PHP)</td>
+                            <td>
+                                <code>{{ $nombre }}</code>
+                            </td>
+                            <td>
+                                <code>@if($activo) ... @endif
+
+                                </code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Twig</strong>
+                            </td>
+                            <td>Symfony (PHP)</td>
+                            <td>
+                                <code>{{ nombre }}</code>
+                            </td>
+                            <td>
+                                <code>{% if activo %} ... {% endif %}</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>EJS</strong>
+                            </td>
+                            <td>Express / Node.js</td>
+                            <td>
+                                <code>&lt;%= nombre %&gt;</code>
+                            </td>
+                            <td>
+                                <code>&lt;% if (activo) { %&gt; ... &lt;% } %&gt;</code>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <!-- 5. SINTAXIS BLADE -->
+            <section class="slide" id="sintaxis-blade">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Ejemplo completo de Blade</h2>
+                <p>Una vista hija hereda del layout principal, inyecta sus secciones y recorre colecciones con directivas limpias:</p>
+                <pre>
+                    <code class="language-php">@extends('layouts.app')
+@section('titulo', 'Catálogo de Productos')
+
+@section('contenido')
+    &lt;h2&gt;Listado de productos&lt;/h2&gt;
+
+    @forelse ($productos as $producto)
+        &lt;p&gt;{{ $producto-&gt;nombre }} - {{ $producto-&gt;precio }} €&lt;/p&gt;
+    @empty
+        &lt;p&gt;No hay productos disponibles en este momento.&lt;/p&gt;
+    @endforelse
+@endsection 
+                    </code>
+                </pre>
+            </section>
+            <!-- 6. FORMULARIOS DINÁMICOS -->
+            <section class="slide" id="formularios-dinamicos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Formularios dinámicos</h2>
+                <p>
+                    Adaptan los campos visibles, validaciones u opciones disponibles en tiempo real según las elecciones previas del usuario.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Enfoque</th>
+                            <th>Funcionamiento</th>
+                            <th>Cuándo usarlo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Cliente (JS)</strong>
+                            </td>
+                            <td>Manipula el DOM sin recargar la página.</td>
+                            <td>Cambios instantáneos de interfaz (mostrar/ocultar inputs).</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Servidor (PHP)</strong>
+                            </td>
+                            <td>Recarga la vista con los nuevos campos tras enviar.</td>
+                            <td>Flujos multipaso sencillos sin dependencia de JS.</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Híbrido (Fetch/AJAX)</strong>
+                            </td>
+                            <td>JS pide datos o fragmentos HTML al servidor en segundo plano.</td>
+                            <td>Selects dependientes (ej. País &rarr; Provincia &rarr; Ciudad).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <!-- 7. EJEMPLO DE FORMULARIO DINÁMICO -->
+            <section class="slide" id="ejemplo-formulario-dinamico">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Ejemplo de formulario dinámico (Cliente)</h2>
+                <p>Al cambiar el tipo de cuenta, mostramos dinámicamente el campo fiscal correspondiente:</p>
+                <pre>
+                    <code class="language-html">&lt;select id="tipoCuenta"&gt;
+    &lt;option value="particular"&gt;Particular&lt;/option&gt;
+    &lt;option value="empresa"&gt;Empresa&lt;/option&gt;
+&lt;/select&gt;
+&lt;div id="contenedorExtra"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("tipoCuenta").addEventListener("change", (e) =&gt; {
+    const contenedor = document.getElementById("contenedorExtra");
+    contenedor.innerHTML = e.target.value === "empresa"
+        ? '&lt;label&gt;CIF:&lt;/label&gt;&lt;input type="text" name="cif" required&gt;'
+        : '&lt;label&gt;DNI:&lt;/label&gt;&lt;input type="text" name="dni" required&gt;';
+});
+&lt;/script&gt;
+                    </code>
+                </pre>
+            </section>
+            <!-- 8. EVENTOS SERVER-DRIVEN -->
+            <section class="slide" id="server-driven">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Eventos server-driven</h2>
+                <p>
+                    Los eventos server-driven permiten que la lógica de negocio se ejecute en el servidor, 
+                    mientras que el cliente solo se encarga de capturar la interacción del usuario y mostrar la respuesta.
+                    
+                </p>
+                <p>El funcionamiento básico consiste en:</p>
+                <ol>
+                    <li>El usuario realiza una acción (clic, envío de formulario, etc.).</li>
+                    <li>El cliente captura el evento y envía una petición al servidor (AJAX, Fetch, etc.).</li>
+                    <li>El servidor procesa la lógica de negocio y devuelve una respuesta.</li>
+                    <li>El cliente recibe la respuesta y actualiza la interfaz según corresponda.</li>
+                </ol>
+
+                <img src="../../assets/linkia/event-driver-amazon.png" style="max-width: 70%;" alt="Diagrama de flujo de eventos server-driven">
+                
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1rem; text-align: left;">
+                    <pre>
+                        <code class="language-javascript">form.addEventListener("submit", async (e) =&gt; {
+    e.preventDefault();
+    const res = await fetch("procesar.php", {
+        method: "POST",
+        body: new FormData(form)
+    });
+    const data = await res.json();
+    mensaje.textContent = data.status;
+});
+                        </code>
+                    </pre>
+                    <div>
+                        <ul>
+                            <li>
+                                <strong>Seguridad:</strong>
+                                Las reglas críticas no se exponen ni manipulan en el navegador.
+                            </li>
+                            <li>
+                                <strong>Consistencia:</strong>
+                                Una única fuente de verdad en el backend.
+                            </li>
+                            <li>
+                                <strong>Desventaja:</strong>
+                                Mayor latencia al depender de cada petición HTTP.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- 9. ARCHIVOS .ENV -->
+            <section class="slide" id="env">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>
+                    Archivos de entorno (
+                    <code>.env</code>
+                    )
+                </h2>
+                <p>
+                    Los archivos de entorno permiten definir variables de configuración sensibles y específicas para cada entorno (desarrollo, pruebas, producción) sin exponerlas en el código fuente.
+                </p>
+                <p>
+                    Separan las credenciales y variables sensibles del código fuente para adaptar la app a cada entorno (local, pruebas, producción).
+                    Es como tener un archivo de configuración que no se sube al repositorio, evitando exponer datos sensibles como contraseñas o claves API.
+                    </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left;">
+                    <div>
+                        <p>
+                            <strong>
+                                Archivo
+                                <code>.env</code>
+                                :
+                            </strong>
+                        </p>
+                        <pre>
+                            <code class="language-ini">APP_ENV=local
+APP_DEBUG=true
+DB_HOST=127.0.0.1
+DB_DATABASE=tienda_db
+DB_USERNAME=root
+DB_PASSWORD=secreto
+                            </code>
+                        </pre>
+                    </div>
+                    <div>
+                        <p>
+                            <strong>Lectura en PHP:</strong>
+                        </p>
+                        <pre>
+                            <code class="language-php">
+                                &lt;?php
+// Con librería vlucas/phpdotenv o Laravel
+$host = $_ENV['DB_HOST'];
+$db   = getenv('DB_DATABASE');
+                            </code>
+                        </pre>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <div class="warning-box">
+                        <p>
+                            <strong>Seguridad:</strong>
+                            Añade siempre
+                            <code>.env</code>
+                            al archivo
+                            <code>.gitignore</code>
+                            y sube solo una plantilla vacía llamada
+                            <code>.env.example</code>
+                            .
+                        </p>
+                    </div>
+                </section>
+                <!-- 10. RUTAS Y CONTROLADORES -->
+                <section class="slide" id="rutas-controladores">
+                    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                    <h2>Rutas y controladores</h2>
+                    <p>Las rutas y controladores son componentes clave en el desarrollo web. En este ejemplo de Laravel vemos cómo se definen las rutas 
+                        y se asocian con los métodos del controlador. Es importante entender cómo funcionan para crear aplicaciones web efectivas.</p>
+                   <pre>
+                        <code class="language-php">// Ruta estática (listado)
+Route::get('/productos', [ProductoController::class, 'index']);
+
+// Ruta dinámica con parámetro {id}
+Route::get('/productos/{id}', [ProductoController::class, 'show']);
+
+// Creación de recurso protegida por middleware de autenticación
+Route::post('/productos', [ProductoController::class, 'store'])
+    -&gt;middleware('auth');
+                        </code>
+                    </pre>
+                    <ul>
+                        <li>
+                            <strong>Verbos REST:</strong>
+                            <code>GET</code>
+                            (leer),
+                            <code>POST</code>
+                            (crear),
+                            <code>PUT/PATCH</code>
+                            (actualizar) y
+                            <code>DELETE</code>
+                            (borrar).
+                        </li>
+                        <li>
+                            <strong>Middleware:</strong>
+                            Filtros intermedios (autenticación, roles, logs) que se ejecutan antes de llegar al controlador.
+                        </li>
+                    </ul>
+                </section>
+                <!-- 11. EJEMPLO DE CONTROLADOR (BONUS PARA CERRAR EL FLUJO) -->
+                <section class="slide" id="ejemplo-controlador">
+                    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                    <h2>Controlador en acción</h2>
+                    <p>El controlador es la parte del código que recibe la petición desde la ruta, 
+                        consulta el modelo y devuelve la vista Blade con los datos listos. Blade es el motor de plantillas de Laravel.</p>
+                    <pre>
+                        <code class="language-php">&lt;?php
+namespace App\Http\Controllers;
+
+use App\Models\Producto;
+use Illuminate\Http\Request;
+
+class ProductoController extends Controller
+{
+    public function index()
+    {
+        $productos = Producto::all();
+        return view('productos.index', compact('productos'));
+    }
+
+    public function show(int $id)
+    {
+        $producto = Producto::findOrFail($id);
+        return view('productos.detalle', compact('producto'));
+    }
+}
+                        </code>
+                    </pre>
+                </section>
+                
+<section class="slide" id="frameworks-mvc">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Frameworks MVC populares</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Framework</th>
+                <th>Lenguaje</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Laravel</td>
+                <td>PHP</td>
+            </tr>
+            <tr>
+                <td>Symfony</td>
+                <td>PHP</td>
+            </tr>
+            <tr>
+                <td>Express</td>
+                <td>Node.js</td>
+            </tr>
+            <tr>
+                <td>Django</td>
+                <td>Python</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+<section class="slide" id="arquitectura-capas">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Arquitectura por capas</h2>
+    <p>La arquitectura por capas divide la aplicación en tres niveles principales:</p>
+    <ul>
+        <li>Capa de presentación.</li>
+        <li>Capa de negocio.</li>
+        <li>Capa de acceso a datos.</li>
+    </ul>
+    <img src="../../assets/linkia/capas-arquitectura.png" style="max-width:50%;" alt="Diagrama de arquitectura por capas">
+    <div class="info-box">
+        <p>
+            Permite mantener cada parte del sistema desacoplada y fácilmente escalable.
+        </p>
+    </div>
+</section>
+<section class="slide" id="arquitectura-capas">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Otras arquitecturas</h2>
+    <p>Existe una variedad de arquitecturas que pueden ser utilizadas en el desarrollo de aplicaciones web:</p>
+    <ul>
+        <li>Arquitectura monolítica.</li>
+        <li>Arquitectura de microservicios.</li>
+        <li>Arquitectura orientada a eventos.</li>
+        <li>Arquitectura basada en servicios (SOA).</li>
+        <li>etc</li>
+    </ul>
+    <img src="../../assets/linkia/capas-arquitectura-animado.gif" style="max-width:50%;" alt="Diagrama de arquitectura por capas">
+    <div class="info-box">
+        <p>
+            Cada arquitectura tiene sus ventajas y desventajas, y la elección depende de los requisitos del proyecto y del equipo de desarrollo.
+        </p>
+    </div>
+</section>
+<section class="slide" id="pruebas-http">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Pruebas HTTP</h2>
+    <p>
+        Las pruebas de controladores y vistas, conocidas también como pruebas funcionales o
+pruebas HTTP, son aquellas que simulan el comportamiento real de un usuario al
+interactuar con la aplicación a través de peticiones HTTP. Estas pruebas permiten verificar
+que las rutas, controladores y vistas trabajan en conjunto para ofrecer la funcionalidad
+esperada, validando tanto la lógica de negocio como la presentación.</p>
+    <pre>
+        <code class="language-php">$response = $this->get('/productos');
+$response->assertStatus(200);
+$response->assertSee('Listado de productos');
+        </code>
+    </pre>
+    <p>Importancia y objetivos de las pruebas HTTP:</p>
+    <ul>
+        <li>Verificar que las rutas estén correctamente definidas y respondan con el código de estado esperado.</li>
+        <li>Asegurar que los controladores procesen las solicitudes adecuadamente y devuelvan la respuesta correcta.</li>
+        <li>Comprobar que las vistas rendericen la información esperada y muestren los datos correctos al usuario.</li>
+        <li>Detectar errores en la integración entre las diferentes capas de la aplicación.</li>
+    </ul>
+    
+</section>
+<section class="slide" id="validacion">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Validación de modelos</h2>
+    <pre>
+        <code class="language-php">$request->validate([
+    'nombre' => 'required|max:255',
+    'precio' => 'required|numeric|min:0'
+]);
+        </code>
+    </pre>
+    <ul>
+        <li><strong>Validación de atributos:</strong> asegura que los datos cumplan con las reglas definidas antes de ser procesados o almacenados.</li>
+        <li><strong>Validación de negocio:</strong> verifica que los datos cumplan con las reglas de negocio específicas.</li>
+        <li><strong>Validación en múltiples capas:</strong> implementa validaciones en diferentes niveles de la aplicación.</li>
+    </ul>
+</section>
+<!-- ACTIVIDADES -->
+<section class="slide" id="tutorial-actividad1">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 1: patrón MVC</h2>
+    <div class="info-box">
+        <strong>Enunciado</strong>
+        <p>
+            Explicar los componentes Modelo, Vista y Controlador.
+            Implementar un ejemplo básico de MVC en PHP.
+            Describir los beneficios y límites del patrón MVC.
+        </p>
+    </div>
+    <ol>
+        <li>Explica la función de cada componente MVC.</li>
+        <li>Crea una clase Modelo sencilla.</li>
+        <li>Crea un Controlador que consulte el modelo.</li>
+        <li>Crea una Vista que muestre los datos.</li>
+        <li>Explica ventajas y limitaciones de MVC.</li>
+    </ol>
+</section>
+<section class="slide" id="tutorial-actividad2">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 2: plantillas y motores de vistas</h2>
+    <div class="info-box">
+        <strong>Enunciado</strong>
+        <p>
+            Explicar la estructura de layouts y parciales.
+            Implementar ejemplos con Blade, Twig o EJS.
+            Analizar ventajas y desventajas.
+        </p>
+    </div>
+    <h2>Ejercicio opcional</h2>
+</section>
+<section class="slide" id="tutorial-actividad3">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 3: formularios dinámicos y eventos</h2>
+    <div class="info-box">
+        <strong>Enunciado</strong>
+        <p>
+            Implementar generación dinámica de inputs.
+            Desarrollar manejo de eventos server-driven con AJAX.
+            Comparar ventajas y desventajas de ambas técnicas.
+        </p>
+        <h2>Ejercicio opcional</h2>
+    </div>
+   
+</section>
+<section class="slide" id="tutorial-actividad4">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 4: configuración, rutas y controladores</h2>
+    <div class="info-box">
+        <strong>Enunciado</strong>
+        <p>
+            Explicar la gestión de archivos .env.
+            Definir rutas estáticas y dinámicas.
+            Implementar controladores con validación y middleware.
+        </p>
+    </div>
+    <ol>
+        <li>Crea un archivo .env de ejemplo.</li>
+        <li>Define rutas GET y POST.</li>
+        <li>Crea un controlador sencillo.</li>
+        <li>Añade validación de datos.</li>
+        <li>Protege una ruta utilizando middleware.</li>
+    </ol>
+</section>
+<section class="slide" id="resumen">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>¿Qué has aprendido?</h2>
+    <ul>
+        <li>Separar lógica de negocio y presentación.</li>
+        <li>Aplicar el patrón MVC.</li>
+        <li>Utilizar layouts, parciales y motores de vistas.</li>
+        <li>Crear formularios dinámicos y eventos server-driven.</li>
+        <li>Gestionar configuración mediante .env.</li>
+        <li>Definir rutas y controladores.</li>
+        <li>Aplicar patrones avanzados y pruebas de calidad.</li>
+    </ul>
+</section>
+</div>
+<div class="footer">
+    <div class="bar">
+        <small>UT4 · Separación de lógica de negocios y presentación · LinkiaFP</small>
+        <small>© Vicente Català Ruiz · 2026</small>
+    </div>
+</div>
+</body>
+</html>

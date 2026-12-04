@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>UT7 · AJAX y aplicaciones dinámicas · LinkiaFP</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+        <link rel="stylesheet" href="../style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+        <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+        <script src="../script.js" defer></script>
+        <style>
+        .didactic-image {
+            max-width: 860px;
+            margin: 10px auto 18px;
+            padding: 8px 14px;
+            border: 1px solid #e0e5ef;
+            border-radius: 12px;
+            background: #f8faff;
+        }
+
+        .didactic-image svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .didactic-image figcaption {
+            margin-top: 4px;
+            color: #444;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .slide table {
+            text-align: left;
+        }
+
+        .slide table th,
+        .slide table td {
+            padding: 8px;
+            border: 1px solid #d8dee8;
+        }
+
+        .slide table th {
+            background: #007fff;
+        }
+
+        .slide pre {
+            text-align: left;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="deck">
+            <section class="slide cover" id="portada">
+                <div style="max-width: 70%;">
+                    <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                    <div class="title">UT7 · AJAX y aplicaciones dinámicas</div>
+                    <div class="subtitle">Desarrollo web en entorno cliente · JavaScript</div>
+                </div>
+                <div class="logo-first-page">
+                    <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+                </div>
+            </section>
+           <section class="slide" id="objetivos">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Objetivos de la unidad</h2>
+
+    <ul>
+        <li>Comprender qué es AJAX y sus ventajas frente a las peticiones tradicionales.</li>
+        <li>Entender el funcionamiento de la comunicación asíncrona.</li>
+        <li>Utilizar XMLHttpRequest y fetch() para intercambiar datos con un servidor.</li>
+        <li>Trabajar con formatos de intercambio como JSON, XML y texto plano.</li>
+        <li>Actualizar el DOM dinámicamente sin recargar la página.</li>
+        <li>Gestionar errores en peticiones asíncronas.</li>
+        <li>Conocer librerías como jQuery y Axios para simplificar el trabajo con AJAX.</li>
+    </ul>
+</section>
+
+<section class="slide" id="ajax-introduccion">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+   <div class="two-col">
+    <div>
+        <h2>¿Qué es AJAX?</h2>
+
+    <p>
+        AJAX (Asynchronous JavaScript And XML) es un conjunto de técnicas que permite
+        intercambiar información entre el navegador y el servidor sin necesidad de
+        recargar completamente la página.
+    </p>
+
+    <p>
+        Gracias a AJAX es posible actualizar únicamente la parte de la interfaz que
+        necesita cambios, mejorando la experiencia del usuario.
+    </p>
+    </div>
+    <div>
+        <img src="../../assets/linkia/AJAX_logo.svg.webp" style="max-width:100%;" alt="AJAX"></img>
+    </div>
+    
+   </div>
+    
+
+    <div class="info-box">
+        <p>
+            Cuando una aplicación muestra nuevos datos sin recargar toda la página,
+            normalmente está utilizando comunicación asíncrona mediante AJAX.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="ventajas-ajax">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Ventajas e inconvenientes de AJAX</h2>
+
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ventajas</th>
+                    <th>Inconvenientes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="color: green; font-weight: bold;">Mejor experiencia de usuario.</td>
+                    <td style="color: red;">Mayor complejidad del código.</td>
+                </tr>
+                <tr>
+                    <td style="color: green; font-weight: bold;">Actualizaciones parciales del contenido.</td>
+                    <td style="color: red;">Más dificultad para depurar errores.</td>
+                </tr>
+                <tr>
+                    <td style="color: green; font-weight: bold;">Menor consumo de ancho de banda.</td>
+                    <td style="color: red;">Problemas de compatibilidad antiguos.</td>
+                </tr>
+                <tr>
+                    <td style="color: green; font-weight: bold;">Aplicaciones más dinámicas.</td>
+                    <td style="color: red;">Necesidad de controlar la seguridad.</td>
+                </tr>
+                <tr>
+                    <td style="color: green; font-weight: bold;">Mayor sensación de rapidez.</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+</section>
+
+<section class="slide" id="comunicacion-asincrona">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Comunicación síncrona y asíncrona</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Comunicación síncrona</th>
+                <th>Comunicación asíncrona</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Bloquea la ejecución.</td>
+                <td>No bloquea al usuario.</td>
+            </tr>
+            <tr>
+                <td>Recarga la página completa.</td>
+                <td>Actualiza solo una parte.</td>
+            </tr>
+            <tr>
+                <td>Menor complejidad.</td>
+                <td>Mayor flexibilidad.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="info-box">
+        
+    <p>
+        AJAX utiliza comunicación asíncrona para que el usuario pueda seguir
+        interactuando con la aplicación mientras se reciben datos del servidor.
+    </p>
+    </div>
+</section>
+
+
+
+ <section class="slide" id="ajax-visual">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Ejemplo visual de AJAX</h2>
+
+    <div class="didactic-image">
+        <figure>
+            <img src="../../assets/linkia/ajax-example.gif" style="max-width:80%;" alt="Ejemplo visual de AJAX">
+            <figcaption>Ejemplo visual de cómo AJAX permite actualizar parte de la página sin recargarla.</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="slide" id="xmlhttprequest">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>XMLHttpRequest (XHR)</h2>
+
+    <p>
+        Fue el primer mecanismo ampliamente utilizado para realizar peticiones AJAX.
+    </p>
+
+    <pre><code class="language-javascript">
+const xhr = new XMLHttpRequest();
+xhr.open("GET", "datos.json", true);
+
+xhr.onload = function() {
+    console.log(xhr.responseText);
+};
+
+xhr.send();
+    </code></pre>
+
+    <div class="warning-box">
+        <p>
+            Aunque sigue existiendo en los navegadores actuales, normalmente se
+            prefiere utilizar fetch() por su sintaxis más sencilla.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="fetch">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>La API fetch()</h2>
+
+    <p>
+        fetch() es la alternativa moderna a XMLHttpRequest y está basada en promesas.
+    </p>
+
+    <pre><code class="language-javascript">
+fetch("datos.json")
+    .then(response => response.json())
+    .then(datos => {
+        console.log(datos);
+    })
+    .catch(error => {
+        console.error(error);
+    });
+    </code></pre>
+
+    <ul>
+        <li>Sintaxis más limpia.</li>
+        <li>Basada en promesas.</li>
+        <li>Fácil integración con async/await.</li>
+        <li>Mayor legibilidad.</li>
+    </ul>
+</section>
+
+<section class="slide" id="xhr-vs-fetch">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>XMLHttpRequest vs fetch()</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>XMLHttpRequest</th>
+                <th>fetch()</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Sintaxis más extensa.</td>
+                <td>Sintaxis moderna.</td>
+            </tr>
+            <tr>
+                <td>Basado en eventos.</td>
+                <td>Basado en promesas.</td>
+            </tr>
+            <tr>
+                <td>Más complejo.</td>
+                <td>Más legible.</td>
+            </tr>
+            <tr>
+                <td>Compatible con navegadores antiguos.</td>
+                <td>API actual recomendada.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="formatos-datos">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Formatos de intercambio de datos</h2>
+
+    <p>
+        Los datos enviados y recibidos mediante AJAX deben seguir un formato
+        estructurado que permita interpretarlos correctamente.
+    </p>
+
+    <ul>
+        <li><strong>JSON:</strong> formato más utilizado actualmente.</li>
+        <li><strong>XML:</strong> formato clásico con estructura jerárquica.</li>
+        <li><strong>Texto plano:</strong> útil para respuestas simples.</li>
+    </ul>
+</section>
+
+<section class="slide" id="json">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>JSON</h2>
+
+    <p>
+        JSON es el formato más utilizado actualmente por su simplicidad y
+        compatibilidad con JavaScript.
+    </p>
+
+    <pre><code class="language-json">
+{
+    "nombre": "Teclado",
+    "precio": 45
+}
+    </code></pre>
+
+    <pre><code class="language-javascript">
+const producto = JSON.parse(textoJSON);
+console.log(producto.nombre);
+    </code></pre>
+</section>
+
+<section class="slide" id="xml">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>XML</h2>
+
+    <p>
+        XML fue uno de los formatos más utilizados en los primeros años de AJAX.
+    </p>
+
+    <pre><code class="language-xml">
+<producto>
+    <nombre>Teclado</nombre>
+    <precio>45</precio>
+</producto>
+    </code></pre>
+
+    <p>
+        Actualmente se utiliza menos que JSON debido a su mayor complejidad.
+    </p>
+</section>
+
+<section class="slide" id="texto-plano">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Texto plano</h2>
+
+    <p>
+        Se utiliza cuando la información intercambiada es sencilla y no requiere
+        una estructura compleja.
+    </p>
+
+    <pre><code>
+Operación realizada correctamente
+    </code></pre>
+</section>
+
+<section class="slide" id="procesamiento-respuestas">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Procesamiento de respuestas</h2>
+
+    <p>
+        Cuando el servidor devuelve datos, JavaScript puede procesarlos y utilizarlos
+        para actualizar la página dinámicamente.
+    </p>
+
+    <pre><code class="language-javascript">
+fetch("productos.json")
+    .then(response => response.json())
+    .then(productos => {
+        console.log(productos);
+    });
+    </code></pre>
+</section>
+
+<section class="slide" id="actualizacion-dom">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Actualización dinámica del DOM</h2>
+
+    <p>
+        Una vez recibidos los datos, podemos crear elementos HTML
+        automáticamente sin recargar la página.
+    </p>
+
+    <pre><code class="language-javascript">
+productos.forEach(producto => {
+
+    const li = document.createElement("li");
+
+    li.textContent =
+        producto.nombre +
+        " - " +
+        producto.precio +
+        " €";
+
+    lista.appendChild(li);
+});
+    </code></pre>
+
+    <div class="info-box">
+        <p>
+            Este es uno de los usos más habituales de AJAX en aplicaciones modernas.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="gestion-errores">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Gestión de errores</h2>
+
+    <p>
+        Siempre deben controlarse los posibles fallos de red o errores de lectura.
+    </p>
+
+    <pre><code class="language-javascript">
+fetch("datos.json")
+    .then(response => response.json())
+    .catch(error => {
+        console.error(error);
+    });
+    </code></pre>
+
+    <ul>
+        <li>Evita fallos inesperados.</li>
+        <li>Facilita la depuración.</li>
+        <li>Mejora la experiencia del usuario.</li>
+    </ul>
+</section>
+
+<section class="slide" id="jquery-ajax">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>AJAX con jQuery</h2>
+
+    <p>
+        jQuery simplificó durante años las peticiones AJAX mediante métodos específicos.
+    </p>
+
+    <pre><code class="language-javascript">
+$.get("datos.json", function(datos) {
+    console.log(datos);
+});
+    </code></pre>
+
+    <ul>
+        <li>Sintaxis sencilla.</li>
+        <li>Amplia compatibilidad.</li>
+        <li>Muy utilizado en aplicaciones antiguas.</li>
+    </ul>
+</section>
+
+<section class="slide" id="axios">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Axios</h2>
+
+    <p>
+        Axios es una librería moderna para realizar peticiones HTTP basada en promesas.
+    </p>
+
+    <pre><code class="language-javascript">
+axios.get("datos.json")
+    .then(response => {
+        console.log(response.data);
+    })
+    .catch(error => {
+        console.error(error);
+    });
+    </code></pre>
+
+    <ul>
+        <li>Gestión automática de JSON.</li>
+        <li>Sintaxis clara.</li>
+        <li>Muy utilizado en proyectos actuales.</li>
+    </ul>
+</section>
+
+<section class="slide" id="comparativa-librerias">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>fetch(), jQuery y Axios</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tecnología</th>
+                <th>Características</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>fetch()</td>
+                <td>API nativa moderna.</td>
+            </tr>
+            <tr>
+                <td>jQuery</td>
+                <td>Compatible con sistemas antiguos.</td>
+            </tr>
+            <tr>
+                <td>Axios</td>
+                <td>Muy utilizado en aplicaciones modernas.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="slide" id="buenas-practicas">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Buenas prácticas</h2>
+
+    <ul>
+        <li>Gestionar errores mediante catch().</li>
+        <li>Validar siempre los datos recibidos.</li>
+        <li>Mostrar mensajes de carga al usuario.</li>
+        <li>Usar JSON cuando sea posible.</li>
+        <li>Actualizar únicamente las partes necesarias de la página.</li>
+        <li>Mantener funciones pequeñas y reutilizables.</li>
+    </ul>
+</section>
+
+<section class="slide" id="resumen">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>¿Qué has aprendido?</h2>
+
+    <ul>
+        <li>Qué es AJAX y para qué se utiliza.</li>
+        <li>Cómo funciona la comunicación asíncrona.</li>
+        <li>Cómo realizar peticiones con fetch().</li>
+        <li>Cómo trabajar con JSON, XML y texto plano.</li>
+        <li>Cómo actualizar el DOM dinámicamente.</li>
+        <li>Cómo gestionar errores en las peticiones.</li>
+        <li>Qué aportan librerías como jQuery y Axios.</li>
+    </ul>
+</section>
+
+<section class="slide" id="glosario">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Glosario esencial</h2>
+
+    <ul>
+        <li><strong>AJAX:</strong> técnica de comunicación asíncrona.</li>
+        <li><strong>fetch():</strong> API moderna para realizar peticiones HTTP.</li>
+        <li><strong>XMLHttpRequest:</strong> objeto clásico para AJAX.</li>
+        <li><strong>JSON:</strong> formato ligero de intercambio de datos.</li>
+        <li><strong>Promise:</strong> objeto que representa una operación asíncrona.</li>
+        <li><strong>Axios:</strong> librería para peticiones HTTP.</li>
+        <li><strong>jQuery:</strong> librería que simplifica AJAX y manipulación del DOM.</li>
+    </ul>
+</section>
+
+<!-- TUTORIALES DE ACTIVIDADES -->
+
+<section class="slide" id="tutorial-actividad1-ut7">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 1: introducción a AJAX</h2>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+        <p>
+            Crea una página con un botón "Cargar datos" que, al hacer clic,
+            muestre en consola el contenido de un archivo datos.json usando fetch().
+        </p>
+    </div>
+
+    <ol>
+        <li>Crea el botón.</li>
+        <li>Crea el archivo datos.json.</li>
+        <li>Captura el click mediante addEventListener().</li>
+        <li>Utiliza fetch().</li>
+        <li>Convierte la respuesta mediante response.json().</li>
+        <li>Muestra el resultado con console.log().</li>
+        <li>Añade catch() para controlar errores.</li>
+    </ol>
+</section>
+
+<section class="slide" id="tutorial-actividad2-ut7">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 2: formatos de datos</h2>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+        <p>
+            Crea un archivo productos.json con tres productos.
+            Carga el archivo mediante fetch() y muestra en consola el nombre y el precio de cada producto.
+        </p>
+    </div>
+
+    <ol>
+        <li>Construye el archivo JSON correctamente.</li>
+        <li>Utiliza fetch() para leerlo.</li>
+        <li>Convierte la respuesta con response.json().</li>
+        <li>Recorre los productos utilizando forEach().</li>
+        <li>Muestra nombre y precio mediante console.log().</li>
+    </ol>
+</section>
+
+<section class="slide" id="tutorial-actividad3-ut7">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 3: actualización dinámica</h2>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+
+        <p>
+            Utiliza el archivo productos.json para mostrar los productos en una lista
+            HTML al pulsar un botón. Cada elemento debe mostrar:
+            nombre - precio €.
+        </p>
+    </div>
+
+    <ol>
+        <li>Crea un botón y una lista vacía.</li>
+        <li>Captura el evento click.</li>
+        <li>Obtén los datos mediante fetch().</li>
+        <li>Recorre los productos.</li>
+        <li>Crea un &lt;li&gt; mediante createElement().</li>
+        <li>Inserta el texto usando textContent.</li>
+        <li>Añade los elementos a la lista mediante appendChild().</li>
+        <li>Gestiona errores y limpia el contenido antes de volver a cargarlo.</li>
+    </ol>
+</section>
+        </div>
+        <div class="footer">
+            <div class="bar">
+                <small>UT7 · AJAX y aplicaciones dinámicas · LinkiaFP</small>
+                <small>© Vicente Català Ruiz · 2026</small>
+            </div>
+        </div>
+    </body>
+</html>

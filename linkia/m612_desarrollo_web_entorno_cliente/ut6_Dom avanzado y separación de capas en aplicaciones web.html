@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>UT6 · DOM avanzado y separación de capas en aplicaciones web · LinkiaFP</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+        <link rel="stylesheet" href="../style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+        <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+        <script src="../script.js" defer></script>
+        <style>
+        .didactic-image {
+            max-width: 860px;
+            margin: 10px auto 18px;
+            padding: 8px 14px;
+            border: 1px solid #e0e5ef;
+            border-radius: 12px;
+            background: #f8faff;
+        }
+
+        .didactic-image svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .didactic-image figcaption {
+            margin-top: 4px;
+            color: #444;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .slide table {
+            text-align: left;
+        }
+
+        .slide table th,
+        .slide table td {
+            padding: 8px;
+            border: 1px solid #d8dee8;
+        }
+
+        .slide table th {
+            background: #007fff;
+        }
+
+        .slide pre {
+            text-align: left;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="deck">
+            <section class="slide cover" id="portada">
+                <div style="max-width: 70%;">
+                    <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                    <div class="title">UT6 · DOM avanzado y separación de capas</div>
+                    <div class="subtitle">Desarrollo web en entorno cliente · JavaScript</div>
+                </div>
+                <div class="logo-first-page">
+                    <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+                </div>
+            </section>
+            <section class="slide" id="objetivos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Objetivos de la unidad</h2>
+                <ul>
+                    <li>Comprender la estructura jerárquica del DOM.</li>
+                    <li>Acceder a elementos mediante distintos métodos de selección.</li>
+                    <li>Crear, modificar y eliminar nodos dinámicamente.</li>
+                    <li>Gestionar atributos, clases y estilos desde JavaScript.</li>
+                    <li>Aplicar la delegación de eventos para optimizar aplicaciones.</li>
+                    <li>Garantizar la compatibilidad entre navegadores.</li>
+                    <li>Separar correctamente HTML, CSS y JavaScript.</li>
+                </ul>
+            </section>
+            <section class="slide" id="dom">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>¿Qué es el DOM?</h2>
+                <p>
+                    El DOM (Document Object Model) es una representación estructurada
+        de una página HTML. Cada elemento, atributo y texto se convierte
+        en un nodo dentro de un árbol jerárquico.
+                </p>
+                <div class="two-col">
+                    <div>
+                        <figure>
+                            <img src="../../assets/linkia/que-es-dom.png" alt="Ejemplo de DOM web" style="width:100%; max-width:450px;">
+                        </figure>
+                    </div>
+                    <div>
+                        <div class="info-box">
+                            <p>
+                                Gracias al DOM, JavaScript puede acceder, modificar y crear elementos sin necesidad de recargar la página.
+                            </p>
+                        </div>
+                        <ul>
+                            <li>Cada etiqueta HTML es un nodo.</li>
+                            <li>Los nodos mantienen relaciones jerárquicas.</li>
+                            <li>Permite interacción dinámica con la página.</li>
+                        </ul>
+                    </div>
+                </section>
+                <section class="slide" id="jerarquia-dom">
+                    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                    <h2>Navegación jerárquica del DOM</h2>
+                    <p>
+                        Cada nodo mantiene relaciones con otros nodos dentro del árbol DOM.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Propiedad</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <code>parentNode</code>
+                                </td>
+                                <td>Accede al nodo padre.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <code>children</code>
+                                </td>
+                                <td>Obtiene los nodos hijos.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <code>firstChild</code>
+                                </td>
+                                <td>Primer hijo del nodo.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <code>nextSibling</code>
+                                </td>
+                                <td>Nodo hermano siguiente.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <pre>
+                        <code class="language-javascript">
+                            // Ejemplo de navegación jerárquica
+const menu = document.getElementById("menu");
+console.log(menu.parentNode); // Nodo padre
+console.log(menu.children[0]); // Primer hijo
+console.log(menu.firstChild); // Primer nodo hijo (puede ser texto)
+                        </code>
+                    </pre>
+                </section>
+                <section class="slide" id="metodos-seleccion-dom">
+                    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                    <h2>Los 5 métodos de selección del DOM</h2>
+                    <p>
+                        JavaScript proporciona diferentes métodos para localizar elementos dentro
+        del documento HTML. Algunos devuelven un único elemento y otros
+        devuelven colecciones completas.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Método</th>
+                                <th>¿Qué selecciona?</th>
+                                <th>Resultado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <code>getElementById()</code>
+                                </td>
+                                <td>Un elemento por su ID.</td>
+                                <td>
+                                    Elemento o
+                                    <code>null</code>
+                                    .
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <code>getElementsByClassName()</code>
+                                </td>
+                                <td>Todos los elementos de una clase.</td>
+                                <td>
+                                    <code>HTMLCollection</code>
+                                    .
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <code>getElementsByTagName()</code>
+                                </td>
+                                <td>Todos los elementos de una etiqueta.</td>
+                                <td>
+                                    <code>HTMLCollection</code>
+                                    .
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <code>querySelector()</code>
+                                </td>
+                                <td>Primera coincidencia de un selector CSS.</td>
+                                <td>
+                                    Elemento o
+                                    <code>null</code>
+                                    .
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <code>querySelectorAll()</code>
+                                </td>
+                                <td>Todas las coincidencias de un selector CSS.</td>
+                                <td>
+                                    <code>NodeList</code>
+                                    .
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="info-box">
+                        <p>
+                            Regla rápida:
+                            <strong>getElementById()</strong>
+                            y
+                            <strong>querySelector()</strong>
+                            devuelven un único elemento.
+            Los demás métodos devuelven colecciones de elementos.
+                        </p>
+                    </div>
+                    <div class="two-col">
+                        <div>
+                            <h3>1. getElementById()</h3>
+                            <pre>
+                                <code class="language-javascript">const titulo = document.getElementById("titulo");</code>
+                            </pre>
+                            <p>
+                                Busca un único elemento mediante su atributo
+                                <code>id</code>
+                                .
+                            </p>
+                            <pre>
+                                <code class="language-html">&lt;h1 id="titulo"&gt;Bienvenido&lt;/h1&gt;</code>
+                            </pre>
+                        </div>
+                        <div>
+                            <h3>2. getElementsByClassName()</h3>
+                            <pre>
+                                <code class="language-javascript">const avisos = document.getElementsByClassName("aviso");</code>
+                            </pre>
+                            <p>
+                                Selecciona todos los elementos que comparten una misma clase.
+                            </p>
+                            <pre>
+                                <code class="language-html">
+                                    &lt;p class="aviso"&gt;&lt;/p&gt;
+&lt;div class="aviso"&gt;&lt;/div&gt;
+                                </code>
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+                <section class="slide" id="metodos-seleccion-dom-2">
+                    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                    <h2>Métodos de selección del DOM (continuación)</h2>
+                    <div class="two-col">
+                        <div>
+                            <h3>3. getElementsByTagName()</h3>
+                            <pre>
+                                <code class="language-javascript">const parrafos = document.getElementsByTagName("p");</code>
+                            </pre>
+                            <p>
+                                Obtiene todos los elementos de una determinada etiqueta HTML.
+                            </p>
+                            <pre>
+                                <code class="language-html">
+                                    &lt;p&gt;Primero&lt;/p&gt;
+&lt;p&gt;Segundo&lt;/p&gt;
+                                </code>
+                            </pre>
+                        </div>
+                        <div>
+                            <h3>4. querySelector()</h3>
+                            <pre>
+                                <code class="language-javascript">const tarjeta = document.querySelector(".tarjeta");</code>
+                            </pre>
+                            <p>
+                                Devuelve únicamente la primera coincidencia encontrada.
+                            </p>
+                            <pre>
+                                <code class="language-html">
+                                    &lt;div class="tarjeta"&gt;&lt;/div&gt;
+&lt;div class="tarjeta"&gt;&lt;/div&gt;
+                                </code>
+                            </pre>
+                        </div>
+                    </div>
+                    <br>
+                    <h3>5. querySelectorAll()</h3>
+                    <pre>
+                        <code class="language-javascript">const tarjetas = document.querySelectorAll(".tarjeta");</code>
+                    </pre>
+                    <p>
+                        Utiliza selectores CSS y devuelve todas las coincidencias encontradas
+        en forma de
+                        <code>NodeList</code>
+                        .
+                    </p>
+                    <pre>
+                        <code class="language-javascript">
+                            tarjetas.forEach(tarjeta =&gt; {
+    tarjeta.style.fontWeight = "bold";
+});
+                        </code>
+                    </pre>
+                </section>
+                <section class="slide" id="comparacion-metodos-dom">
+                    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                    <h2>¿Cuál debo utilizar?</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Situación</th>
+                                <th>Método recomendado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Existe un ID único</td>
+                                <td>
+                                    <code>getElementById()</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Quiero seleccionar por clase</td>
+                                <td>
+                                    <code>querySelector()</code>
+                                    o
+                                    <code>querySelectorAll()</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Necesito la primera coincidencia</td>
+                                <td>
+                                    <code>querySelector()</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Necesito todas las coincidencias</td>
+                                <td>
+                                    <code>querySelectorAll()</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Trabajo con etiquetas HTML</td>
+                                <td>
+                                    <code>getElementsByTagName()</code>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="warning-box">
+                        <p>
+                            En el desarrollo moderno suele preferirse
+                            <code>querySelector()</code>
+                            y
+                            <code>querySelectorAll()</code>
+                            porque permiten utilizar toda la
+            potencia de los selectores CSS y producen un código más flexible.
+                        </p>
+                    </div>
+                </section>
+            </section>
+            <section class="slide" id="manipulacion-dom">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Manipulación del DOM</h2>
+                <p>
+                    JavaScript permite crear, modificar y eliminar elementos de forma
+        dinámica sin recargar la página.
+                </p>
+                <ul>
+                    <li>Creación de nodos.</li>
+                    <li>Modificación del contenido.</li>
+                    <li>Eliminación de elementos.</li>
+                    <li>Actualización en tiempo real.</li>
+                </ul>
+            </section>
+            <section class="slide" id="crear-nodos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Manipulación del DOM</h2>
+                <div>
+                    <figure>
+                        <img src="../../assets/linkia/dom-moderno-javascript.webp" alt="Ejemplo de DOM web" style="width:100%;">
+                    </figure>
+                </div>
+            </section>
+            <section class="slide" id="crear-modificar-eliminar">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Crear, modificar y eliminar nodos</h2>
+                
+                    <div>
+                        <h3>Crear</h3>
+                        <pre>
+                            <code class="language-javascript">const nuevoParrafo = document.createElement("p");
+nuevoParrafo.textContent = "Creado dinámicamente";
+document.body.appendChild(nuevoParrafo);
+                            </code>
+                        </pre>
+                    </div>
+                    <div>
+                        <h3>Modificar</h3>
+                        <pre>
+                            <code class="language-javascript">titulo.textContent = "Nuevo título";
+                            </code>
+                        </pre>
+                        <h3>Eliminar</h3>
+                        <pre>
+                            <code class="language-javascript">elemento.remove();
+                            </code>
+                        </pre>
+                    </div>
+                
+            </section>
+            <section class="slide" id="atributos-estilos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Atributos, clases y estilos</h2>
+                <pre>
+                    <code class="language-javascript">const imagen = document.getElementById("foto");
+imagen.setAttribute("src", "nueva.jpg");
+imagen.classList.add("destacada");
+imagen.style.border = "2px solid black";
+                    </code>
+                </pre>
+                <ul>
+                    <li>Modificar atributos.</li>
+                    <li>Gestionar clases CSS.</li>
+                    <li>Aplicar estilos dinámicos.</li>
+                    <li>Cambiar el aspecto visual en tiempo real.</li>
+                </ul>
+            </section>
+            <section class="slide" id="delegacion-eventos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Delegación de eventos</h2>
+                <p>
+                    Consiste en asignar un único manejador a un elemento contenedor
+        para gestionar eventos de varios elementos internos.
+                </p>
+                <pre>
+                    <code class="language-javascript">document.getElementById("lista")
+    .addEventListener("click", function(e) { 
+        if (e.target.tagName === "LI") { 
+            console.log(e.target.textContent); 
+        } 
+    });
+                    </code>
+                </pre>
+                <div class="info-box">
+                    <p>
+                        Reduce el número de listeners y mejora el rendimiento de la aplicación.
+                    </p>
+                </div>
+            </section>
+            <section class="slide" id="ventajas-delegacion">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Ventajas de la delegación de eventos</h2>
+                <ul>
+                    <li>Mejor rendimiento.</li>
+                    <li>Menor consumo de memoria.</li>
+                    <li>Simplificación del código.</li>
+                    <li>Permite gestionar elementos creados dinámicamente.</li>
+                    <li>Facilita el mantenimiento de grandes aplicaciones.</li>
+                </ul>
+            </section>
+            <section class="slide" id="compatibilidad">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Compatibilidad entre navegadores</h2>
+                <p>
+                    Los navegadores pueden implementar algunas características de forma
+        diferente, por lo que es importante seguir buenas prácticas.
+                </p>
+                <ul>
+                    <li>Utilizar addEventListener().</li>
+                    <li>Probar en Chrome, Firefox, Edge y Safari.</li>
+                    <li>Utilizar Polyfills cuando sea necesario.</li>
+                    <li>Evitar métodos obsoletos.</li>
+                </ul>
+            </section>
+            <section class="slide" id="metodos-obsoletos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Métodos obsoletos y alternativas</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Obsoleto</th>
+                            <th>Alternativa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>document.write()</td>
+                            <td>createElement() / innerHTML</td>
+                        </tr>
+                        <tr>
+                            <td>document.all</td>
+                            <td>querySelectorAll()</td>
+                        </tr>
+                        <tr>
+                            <td>attachEvent()</td>
+                            <td>addEventListener()</td>
+                        </tr>
+                        <tr>
+                            <td>event.returnValue</td>
+                            <td>preventDefault()</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section class="slide" id="separacion-capas">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Separación de capas</h2>
+                <p>
+                    El desarrollo web moderno divide una aplicación en tres capas
+        claramente diferenciadas.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Capa</th>
+                            <th>Función</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HTML</td>
+                            <td>Estructura y contenido.</td>
+                        </tr>
+                        <tr>
+                            <td>CSS</td>
+                            <td>Presentación visual.</td>
+                        </tr>
+                        <tr>
+                            <td>JavaScript</td>
+                            <td>Comportamiento e interactividad.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section class="slide" id="estructura-proyecto">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Estructura recomendada de un proyecto</h2>
+                <pre>
+                    <code>/mi-proyecto/
+│
+├── index.html
+├── css/
+│   └── estilos.css
+├── js/
+│   └── script.js
+└── img/
+    └── logo.png
+                    </code>
+                </pre>
+                <div class="info-box">
+                    <p>
+                        Esta organización facilita el mantenimiento,
+            la reutilización del código y el trabajo colaborativo.
+                    </p>
+                </div>
+            </section>
+            <section class="slide" id="conexion-capas">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Cómo conectar HTML, CSS y JavaScript</h2>
+                <div class="two-col">
+                    <div>
+                        <h3>CSS</h3>
+                        <pre>
+                            <code class="language-html">&lt;link rel="stylesheet" href="css/estilos.css"&gt;</code>
+                        </pre>
+                    </div>
+                    <div>
+                        <h3>JavaScript</h3>
+                        <pre>
+                            <code class="language-html">&lt;script src="js/script.js" defer&gt;&lt;/script&gt;
+                            </code>
+                        </pre>
+                    </div>
+                </div>
+                <p>
+                    El HTML actúa como punto de unión entre la estructura, los estilos
+        y la lógica de la aplicación.
+                </p>
+            </section>
+            <section class="slide" id="proyecto-completo">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Ejemplo completo de proyecto</h2>
+                <pre>
+                    <code class="language-html">&lt;h1&gt;Bienvenido&lt;/h1&gt;
+&lt;button id="boton"&gt;Mostrar mensaje&lt;/button&gt;
+                    </code>
+                </pre>
+                <pre>
+                    <code class="language-javascript">document.getElementById("boton")
+    .addEventListener("click", () => { 
+        alert("Has hecho clic"); 
+    });
+                    </code>
+                </pre>
+                <p>
+                    HTML define la estructura, CSS aplica estilos y JavaScript gestiona
+        la interacción del usuario.
+                </p>
+            </section>
+            <section class="slide" id="buenas-practicas">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Buenas prácticas</h2>
+                <ul>
+                    <li>Evitar CSS embebido cuando sea posible.</li>
+                    <li>No utilizar onclick u otros atributos de evento.</li>
+                    <li>Usar addEventListener().</li>
+                    <li>Organizar archivos por capas.</li>
+                    <li>Utilizar nombres descriptivos.</li>
+                    <li>Validar HTML, CSS y JavaScript.</li>
+                </ul>
+            </section>
+            <section class="slide" id="resumen">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>¿Qué has aprendido?</h2>
+                <ul>
+                    <li>Cómo funciona el DOM y su estructura jerárquica.</li>
+                    <li>Cómo acceder a cualquier elemento del documento.</li>
+                    <li>Cómo crear, modificar y eliminar nodos dinámicamente.</li>
+                    <li>Cómo utilizar delegación de eventos.</li>
+                    <li>Cómo desarrollar código compatible entre navegadores.</li>
+                    <li>Cómo separar correctamente HTML, CSS y JavaScript.</li>
+                </ul>
+            </section>
+            <section class="slide" id="glosario">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+                <h2>Glosario esencial</h2>
+                <ul>
+                    <li>
+                        <strong>DOM:</strong> representación de una página como árbol de objetos.
+                    </li>
+                    <li>
+                        <strong>Nodo:</strong> elemento dentro del árbol DOM.
+                    </li>
+                    <li>
+                        <strong>querySelector():</strong> selecciona elementos mediante CSS.
+                    </li>
+                    <li>
+                        <strong>appendChild():</strong> inserta un nodo hijo.
+                    </li>
+                    <li>
+                        <strong>Delegación de eventos:</strong> gestión centralizada de eventos.
+                    </li>
+                    <li>
+                        <strong>Polyfill:</strong> código que aporta compatibilidad adicional.
+                    </li>
+                    <li>
+                        <strong>Separación de capas:</strong> organización en HTML, CSS y JavaScript.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- ACTIVIDADES -->
+             <section class="slide" id="tutorial-actividad1">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 1: estructura del DOM y navegación</h2>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+
+        <p>
+            Crea una página con la estructura proporcionada y completa el script
+            para navegar por el DOM.
+        </p>
+
+        <ul>
+            <li>Cuenta cuántas etiquetas <code>section</code> existen.</li>
+            <li>Desde el segundo <code>section</code>, obtén el padre, el primer hijo y el hermano siguiente.</li>
+            <li>Muestra en consola <code>document.documentElement</code>, <code>document.body</code> y el nodo <code>#cabecera</code>.</li>
+        </ul>
+    </div>
+
+    <h3>Cómo resolverla</h3>
+
+    <ol>
+        <li>Selecciona todas las etiquetas <code>section</code> mediante <code>querySelectorAll("section")</code>.</li>
+        <li>Utiliza <code>length</code> para contar cuántas hay.</li>
+        <li>Guarda el segundo elemento usando el índice <code>[1]</code>.</li>
+        <li>Utiliza <code>parentElement</code> para obtener el nodo padre.</li>
+        <li>Utiliza <code>children[0]</code> para obtener el primer hijo.</li>
+        <li>Utiliza <code>nextElementSibling</code> para obtener el siguiente hermano.</li>
+        <li>Muestra los resultados mediante <code>console.log()</code>.</li>
+    </ol>
+
+    <pre><code class="language-javascript">
+const secciones = document.querySelectorAll("section");
+console.log(secciones.length);
+
+const segunda = secciones[1];
+console.log(segunda.parentElement);
+console.log(segunda.children[0]);
+console.log(segunda.nextElementSibling);
+
+console.log(document.documentElement);
+console.log(document.body);
+console.log(document.getElementById("cabecera"));
+    </code></pre>
+
+    <div class="info-box">
+        <p>
+            Para obtener la máxima puntuación utiliza expresamente
+            <code>querySelector()</code>, <code>parentElement</code>,
+            <code>children</code> y <code>nextElementSibling</code>.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad2">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 2: manipulación de nodos, atributos y estilos</h2>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+
+        <p>
+            Al pulsar el botón <strong>Crear tarjeta</strong> debes generar
+            contenido dinámicamente dentro de un contenedor vacío.
+        </p>
+
+        <ul>
+            <li>Crear un <code>h3</code> y un <code>p</code>.</li>
+            <li>Insertarlos dentro del div <code>#tarjeta</code>.</li>
+            <li>Asignar el atributo <code>data-autor="Ana"</code>.</li>
+            <li>Añadir la clase <code>destacada</code>.</li>
+        </ul>
+    </div>
+
+    <h3>Cómo resolverla</h3>
+
+    <ol>
+        <li>Selecciona el botón y el contenedor.</li>
+        <li>Añade un evento <code>click</code> al botón.</li>
+        <li>Crea los elementos mediante <code>createElement()</code>.</li>
+        <li>Introduce texto mediante <code>textContent</code>.</li>
+        <li>Inserta los nodos usando <code>appendChild()</code> o <code>append()</code>.</li>
+        <li>Asigna atributos mediante <code>setAttribute()</code>.</li>
+        <li>Aplica la clase CSS usando <code>classList.add()</code>.</li>
+    </ol>
+
+    <pre><code class="language-javascript">
+const boton = document.getElementById("crear");
+const tarjeta = document.getElementById("tarjeta");
+
+boton.addEventListener("click", () => {
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Título de ejemplo";
+
+    const texto = document.createElement("p");
+    texto.textContent = "Contenido generado dinámicamente";
+
+    tarjeta.appendChild(titulo);
+    tarjeta.appendChild(texto);
+
+    tarjeta.setAttribute("data-autor", "Ana");
+    tarjeta.classList.add("destacada");
+
+});
+    </code></pre>
+
+    <div class="warning-box">
+        <p>
+            La rúbrica penaliza el uso excesivo de estilos inline. Aplica los
+            cambios visuales mediante clases CSS.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad3">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 3: delegación de eventos</h2>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+
+        <p>
+            Crea una lista dinámica que utilice un único listener en el
+            contenedor.
+        </p>
+
+        <ul>
+            <li>Al pulsar un elemento de la lista debe alternarse la clase <code>activo</code>.</li>
+            <li>Debe funcionar también con elementos creados después.</li>
+            <li>El botón <code>#add</code> debe añadir un nuevo elemento <code>li</code>.</li>
+        </ul>
+    </div>
+
+    <h3>Cómo resolverla</h3>
+
+    <ol>
+        <li>Selecciona la lista y el botón.</li>
+        <li>Asigna un único <code>addEventListener("click")</code> a <code>#lista</code>.</li>
+        <li>Utiliza <code>event.target</code> para saber qué elemento ha recibido el clic.</li>
+        <li>Comprueba que realmente sea un <code>li</code>.</li>
+        <li>Aplica <code>classList.toggle("activo")</code>.</li>
+        <li>Programa el botón para crear nuevos elementos usando <code>createElement()</code>.</li>
+    </ol>
+
+    <pre><code class="language-javascript">
+lista.addEventListener("click", function(event) {
+
+    if (event.target.tagName === "LI") {
+        event.target.classList.toggle("activo");
+    }
+
+});
+
+add.addEventListener("click", () => {
+
+    const nuevo = document.createElement("li");
+    nuevo.textContent = "Nuevo ítem";
+
+    lista.appendChild(nuevo);
+
+});
+    </code></pre>
+
+    <div class="info-box">
+        <p>
+            Si añades un listener individual a cada elemento nuevo, no estarás
+            utilizando delegación de eventos correctamente.
+        </p>
+    </div>
+</section>
+
+<section class="slide" id="tutorial-actividad4">
+    <img src="../../assets/linkia/logo_linkia_black.png" style="max-width:20%;" alt="">
+    <h2>Tutorial actividad 4: separación de capas</h2>
+
+    <div class="info-box">
+        <strong>Enunciado</strong>
+
+        <p>
+            Crea una miniaplicación utilizando tres archivos independientes:
+        </p>
+
+        <ul>
+            <li><strong>index.html</strong> → estructura.</li>
+            <li><strong>styles.css</strong> → estilos.</li>
+            <li><strong>app.js</strong> → comportamiento.</li>
+        </ul>
+    </div>
+
+    <h3>Cómo resolverla</h3>
+
+    <ol>
+        <li>Coloca únicamente el contenido HTML dentro de <code>index.html</code>.</li>
+        <li>Mueve todos los estilos a <code>styles.css</code>.</li>
+        <li>Mueve toda la lógica JavaScript a <code>app.js</code>.</li>
+        <li>Vincula la hoja de estilos mediante <code>&lt;link&gt;</code>.</li>
+        <li>Vincula JavaScript mediante <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code>.</li>
+        <li>No utilices estilos inline ni atributos <code>onclick</code>.</li>
+    </ol>
+
+    <pre><code>
+mi-proyecto/
+│
+├── index.html
+├── styles.css
+└── app.js
+    </code></pre>
+
+    <pre><code class="language-html">
+&lt;link rel="stylesheet" href="styles.css"&gt;
+
+&lt;script src="app.js" defer&gt;&lt;/script&gt;
+    </code></pre>
+
+    <div class="warning-box">
+        <p>
+            La rúbrica de máxima puntuación exige una separación real entre
+            estructura, estilos y comportamiento. Evita mezclar CSS y
+            JavaScript dentro del archivo HTML.
+        </p>
+    </div>
+</section>
+        </div>
+        <div class="footer">
+            <div class="bar">
+                <small>UT6 · DOM avanzado y separación de capas en aplicaciones web · LinkiaFP</small>
+                <small>© Vicente Català Ruiz · 2026</small>
+            </div>
+        </div>
+    </body>
+</html>

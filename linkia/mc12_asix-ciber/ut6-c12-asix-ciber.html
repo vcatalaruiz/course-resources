@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>UT6 · Seguridad en dispositivos móviles e IoT · LinkiaFP</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+        <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+        <link rel="stylesheet" href="../style.css">
+        <script defer src="../script.js"></script>
+        <style>
+        .deck { padding-bottom: 24px; }
+        .footer { position: static; }
+        .table-wrap { max-width: 100%; overflow-x: auto; }
+        .slide pre, .slide pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .flow { display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
+        .flow .node { flex: 1 1 130px; min-height: 64px; padding: 12px; border: 1px solid #ded5e5; border-top: 4px solid #c00078; border-radius: 10px; background: #fbf8fc; text-align: center; font-weight: 700; }
+        .flow .node small { display: block; margin-top: 6px; color: #555; font-size: .82em; font-weight: 400; }
+        .flow > b { align-self: center; color: #c00078; font-size: 1.5rem; }
+        .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; margin: 18px 0; }
+        .diagram { flex-direction: column; align-items: center; }
+        .diagram img { display: block; width: auto; max-width: 80%; max-height: 260px; object-fit: contain; }
+        .diagram figcaption, .image-slot figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; text-align: center; }
+        .media-grid .diagram { min-width: 0; margin: 0; padding: 14px; border: 1px solid #e3dce7; border-radius: 12px; background: #fff; }
+        .image-slot { display: flex; flex-direction: column; justify-content: center; border: 2px dashed #c00078; background: #fff8fc; }
+        .image-slot-frame { display: grid; place-items: center; min-height: 130px; aspect-ratio: 16 / 7; border: 1px dashed #b7a9bd; border-radius: 8px; background: repeating-linear-gradient(135deg, #fff 0, #fff 12px, #f7f1f8 12px, #f7f1f8 24px); color: #76526d; font-weight: 700; letter-spacing: .04em; }
+        .image-slot figcaption strong { display: block; color: #6b284e; }
+        .example-card { margin: 16px 0; padding: 14px 18px; border: 1px solid #d9e6ef; border-radius: 10px; background: #f5faff; }
+        @media (max-width: 760px) {
+            .slide .two-col { grid-template-columns: 1fr; }
+            .media-grid { grid-template-columns: 1fr; }
+            .table-wrap table { min-width: 560px; }
+            .flow > b { transform: rotate(90deg); }
+        }
+        </style>
+    </head>
+    <body>
+        <div class="deck">
+            <section class="slide cover" id="slide-1">
+                <div style="max-width: 60%;">
+                    <img src="../../assets/linkia/logo_linkia_white.png" style="max-width: 50%;" alt="LinkiaFP">
+                    <div class="title">UT6 · Seguridad en dispositivos móviles e IoT</div>
+                    <div class="subtitle">C037 · Seguridad en Sistemas, Redes y Servicios</div>
+                </div>
+                <div class="logo-first-page">
+                    <img src="../../assets/linkia/logo_linkia_ppt.png" style="max-width: 90%;" alt="LinkiaFP">
+                </div>
+            </section>
+            <section class="slide" id="objetivos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>¿Qué aprenderemos?</h2>
+                <div class="diagram">
+                    <img src="../../assets/linkia/IOT.jpg" style="max-width: 40%;" alt="Ilustración de dispositivos conectados en un hogar inteligente">
+                </div>
+                <div class="info-box">
+                    <p>Un móvil o un sensor conectado es un ordenador con datos, software y comunicaciones que hay que proteger.</p>
+                </div>
+                <div class="two-col">
+                    <div>
+                        <h3>Al terminar podrás</h3>
+                        <ul>
+                            <li>Explicar las capas de seguridad de Android e iOS.</li>
+                            <li>Reconocer amenazas habituales en móviles y dispositivos IoT.</li>
+                            <li>Relacionar arquitectura y protocolos IoT con sus controles de seguridad.</li>
+                            <li>Describir cómo mantener y recuperar un dispositivo de forma segura.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Recorrido</h3>
+                        <ol>
+                            <li>Móviles: amenazas, aislamiento y protección.</li>
+                            <li>IoT: arquitectura, conectividad y riesgos.</li>
+                            <li>PLC, MQTT, TLS y certificados.</li>
+                            <li>Ciclo de vida y respuesta a incidentes.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+            <section class="slide" id="moviles-superficie">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>1. Seguridad de dispositivos móviles</h2>
+                <div class="diagram">
+                    <img src="../../assets/linkia/seguridad en moviles.jpeg" style="max-width: 40%;" alt="Teléfono móvil protegido mediante bloqueo de pantalla">
+                </div>
+                <div class="info-box">Un móvil es un ordenador con pantalla, batería y conexión. Sus riesgos y controles son similares a los de otros sistemas, aunque la forma de aplicarlos depende del modelo, versión y fabricante.</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activo</th>
+                                <th>Riesgo</th>
+                                <th>Control inicial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Sesiones y tokens</strong>
+                                </td>
+                                <td>Robo de cuenta o acceso a correo y nube.</td>
+                                <td>Bloqueo de pantalla, MFA (Multi-Factor Authentication) y revocación de sesiones.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Fotos, mensajes y documentos</strong>
+                                </td>
+                                <td>Exposición al perderse o compartirse el equipo.</td>
+                                <td>Cifrado, copia protegida y borrado remoto planificado.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Micrófono, cámara y ubicación</strong>
+                                </td>
+                                <td>Acceso excesivo o vigilancia no autorizada.</td>
+                                <td>Permisos mínimos y revisión periódica.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Sistema y aplicaciones</strong>
+                                </td>
+                                <td>Explotación de fallos sin corregir.</td>
+                                <td>Actualizaciones y retirada de versiones sin soporte.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="info-box">
+                    <strong>Ejemplo:</strong>
+                    una aplicación de mapas necesita ubicación durante su uso; una calculadora normalmente no. El permiso debe corresponder a una función concreta.
+                </div>
+            </section>
+            <section class="slide" id="modelo-movil">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>2. ¿Cómo se protege una aplicación?</h2>
+                <p>Los sistemas actuales combinan controles de hardware, sistema operativo, aplicaciones y servicios. Ninguna capa sustituye a las demás.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Capa</th>
+                                <th>Android</th>
+                                <th>iOS</th>
+                                <th>Qué aporta</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Aislamiento</td>
+                                <td>UID y sandbox por aplicación; SELinux refuerza el control del sistema.</td>
+                                <td>Sandbox y separación de datos de cada aplicación.</td>
+                                <td>Limita el acceso entre procesos y a los recursos.</td>
+                            </tr>
+                            <tr>
+                                <td>Permisos</td>
+                                <td>Permisos declarados y concedidos según función y versión.</td>
+                                <td>Autorizaciones del sistema y descripciones de uso.</td>
+                                <td>Controla cámara, ubicación, contactos y otros datos.</td>
+                            </tr>
+                            <tr>
+                                <td>Claves y datos</td>
+                                <td>Android Keystore puede respaldarse en hardware.</td>
+                                <td>Keychain y Secure Enclave cuando el dispositivo los incorpora.</td>
+                                <td>Reduce la exposición de credenciales y claves.</td>
+                            </tr>
+                            <tr>
+                                <td>Integridad</td>
+                                <td>Arranque verificado y actualizaciones del fabricante.</td>
+                                <td>Cadena de arranque segura y actualizaciones firmadas.</td>
+                                <td>Ayuda a detectar modificaciones del sistema.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="media-grid">
+                    <figure class="diagram">
+                        <img src="../../assets/linkia/application-sandbox.png" alt="Comparación visual entre una aplicación aislada por sandbox y una aplicación sin aislamiento">
+                        <figcaption>
+                            <strong>Sandbox:</strong>
+                            la app usa sus propios datos y solo accede a otros recursos mediante permisos.
+                        </figcaption>
+                    </figure>
+                    <figure class="image-slot">
+                        <img src="../../assets/linkia/Arquitectura-seguridad-android-ios.avif" alt="Esquema de capas de seguridad en Android e iOS">
+                        <figcaption>Esquema propio de las capas de seguridad de Android e iOS, desde el hardware hasta la aplicación.</figcaption>
+                    </figure>
+                </div>
+                <div class="note">
+                    <strong>Idea clave:</strong>
+                    los detalles dependen del modelo, versión y fabricante. Un mecanismo anunciado no garantiza que esté disponible o configurado igual en todos los dispositivos.
+                </div>
+            </section>
+            <section class="slide" id="permisos-movil">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>3. Permisos: conceder solo lo necesario</h2>
+                <div class="diagram">
+                    <img src="../../assets/linkia/android-8-permissions-guide-sms-MX.png" style="max-width: 40%;" alt="Ilustración de un candado que protege el acceso a recursos del sistema">
+                </div>
+                <p>Un permiso es una decisión del sistema operativo que limita el acceso a un recurso. La aplicación debe pedirlo cuando el usuario inicia la función que lo necesita y explicar para qué lo utilizará.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Función</th>
+                                <th>Permiso necesario</th>
+                                <th>Petición razonable</th>
+                                <th>Señal de alerta</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Escanear un QR</td>
+                                <td>Cámara</td>
+                                <td>Al pulsar «Escanear».</td>
+                                <td>Solicitar cámara en la primera pantalla sin explicación.</td>
+                            </tr>
+                            <tr>
+                                <td>Mostrar una ruta</td>
+                                <td>Ubicación al usar la app</td>
+                                <td>Al iniciar la navegación.</td>
+                                <td>Solicitar ubicación permanente si no existe esa función.</td>
+                            </tr>
+                            <tr>
+                                <td>Enviar una foto</td>
+                                <td>Acceso al elemento seleccionado</td>
+                                <td>Al elegir la imagen.</td>
+                                <td>Solicitar acceso completo a toda la biblioteca sin necesidad.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="two-col">
+                    <div>
+                        <h3>Android · permiso declarado</h3>
+                        <pre>
+                            <code class="language-xml">&lt;uses-permission android:name="android.permission.CAMERA" /&gt;</code>
+                        </pre>
+                        <p>Declararlo no sustituye la petición en tiempo de ejecución cuando Android la exige.</p>
+                    </div>
+                    <div>
+                        <h3>iOS · motivo visible</h3>
+                        <pre>
+                            <code class="language-xml">
+                                &lt;key&gt;NSCameraUsageDescription&lt;/key&gt;
+&lt;string&gt;Usamos la cámara para escanear el código QR.&lt;/string&gt;
+                            </code>
+                        </pre>
+                        <p>El texto debe describir el uso real, no pedir confianza de forma genérica.</p>
+                    </div>
+                </div>
+                <div class="flow" aria-label="Decisión de permiso en una aplicación">
+                    <div class="node">Usuario inicia función</div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">App explica el uso</div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">Sistema pide permiso</div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">App adapta su respuesta</div>
+                </div>
+            </section>
+            <section class="slide" id="amenazas-movil">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>4. Spyware: software que vigila y recopila datos</h2>
+                <div class="diagram">
+                    <img src="../../assets/linkia/spywareCM.jpg" style="max-width: 40%;" alt="Ilustración de un software espía que recopila información de un dispositivo móvil">
+                </div>
+                <p>
+                    El
+                    <strong>spyware</strong>
+                    es software que recoge información de un dispositivo sin conocimiento o consentimiento válido de la persona afectada. Según el programa y sus permisos, puede registrar actividad, ubicación, credenciales o comunicaciones. No todo spyware funciona igual ni todos los ejemplos requieren los mismos permisos.
+                </p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Ejemplo</th>
+                                <th>Qué puede recopilar</th>
+                                <th>Idea clave</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Aplicación troyanizada</strong>
+                                </td>
+                                <td>Una app que parece una linterna solicita acceso innecesario a ubicación, contactos o micrófono.</td>
+                                <td>Datos asociados a los permisos concedidos y actividad del dispositivo.</td>
+                                <td>Revisar el editor, el origen y si los permisos son coherentes con su función.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Stalkerware</strong>
+                                </td>
+                                <td>Alguien con acceso al móvil instala una herramienta de seguimiento sin informar a la persona usuaria.</td>
+                                <td>Por ejemplo, ubicación o actividad del teléfono, según la configuración.</td>
+                                <td>Puede formar parte de una situación de acoso; priorizar la seguridad de la persona afectada.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Capturador de credenciales</strong>
+                                </td>
+                                <td>Un componente malicioso registra lo que se escribe o roba datos guardados.</td>
+                                <td>Contraseñas, códigos o datos de sesión.</td>
+                                <td>El robo mediante una página falsa, por sí solo, es phishing; no demuestra que se haya instalado spyware.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Spyware comercial de vigilancia</strong>
+                                </td>
+                                <td>Una herramienta avanzada se usa contra objetivos concretos.</td>
+                                <td>La información accesible depende de la versión y del acceso conseguido.</td>
+                                <td>Algunas campañas aprovechan vulnerabilidades; Pegasus se estudia en la siguiente sección.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="two-col">
+                    <div class="info-box">
+                        <strong>No confundir spyware con cualquier vigilancia</strong>
+                        <p>La gestión de un dispositivo corporativo o una herramienta de control parental no son automáticamente spyware: importan la transparencia, la autorización, la finalidad y la proporcionalidad. En cambio, ocultar la vigilancia o recopilar datos sin autorización cambia el escenario.</p>
+                    </div>
+                    <div class="success-box">
+                        <strong>Hábitos que reducen el riesgo</strong>
+                        <ul>
+                            <li>Mantener el sistema y las aplicaciones actualizados.</li>
+                            <li>Instalar aplicaciones de fuentes confiables y comprobar quién las publica.</li>
+                            <li>Conceder solo los permisos necesarios y revisar los que ya están activos.</li>
+                            <li>Si hay una sospecha concreta, pedir ayuda especializada antes de borrar o restablecer el dispositivo.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flow" aria-label="Modelo conceptual de funcionamiento del spyware">
+                    <div class="node">
+                        Vía de acceso
+                        <small>varía según la amenaza</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Acceso al dispositivo
+                        <small>con o sin interacción</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Recopilación
+                        <small>según permisos y capacidades</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Exposición de datos
+                        <small>riesgo para la privacidad</small>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <strong>Nota:</strong>
+                    la presencia de spyware no siempre es evidente. Algunos programas avanzados no muestran iconos ni notificaciones y pueden funcionar en segundo plano. El consumo elevado de batería o un móvil lento no prueban por sí solos que haya spyware.
+                </div>
+            </section>
+            <section class="slide" id="pegasus">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>5. Caso de estudio: Pegasus</h2>
+                <div class="two-col">
+                    <div>
+                        <p>
+                            <strong>Pegasus</strong>
+                            es un spyware comercial de vigilancia desarrollado por NSO Group:
+                        </p>
+                        <ul>
+                            <li>Se ha usado en campañas de espionaje dirigidas a periodistas, activistas y personas de interés político.</li>
+                            <li>Existen versiones que explotan vulnerabilidades sin interacción del usuario y otras que requieren abrir un enlace o archivo.</li>
+                            <li>Puede acceder a mensajes, llamadas, ubicación, cámara y micrófono según la versión y los permisos concedidos.</li>
+                        </ul>
+                    </div>
+                    <div class="diagram">
+                        <img src="../../assets/linkia/nso group pegasus.webp" alt="Ilustración de un spyware comercial de vigilancia llamado Pegasus">
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Investigación publicada</th>
+                                <th>Qué informó</th>
+                                <th>Cómo interpretar el dato</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <a href="https://www.amnesty.org/es/latest/news/2021/07/the-pegasus-project/" target="_blank" rel="noopener noreferrer">Proyecto Pegasus — Amnistía Internacional (2021)</a>
+                                </td>
+                                <td>La investigación periodística analizó una filtración de 50.000 números de teléfono de posibles objetivos de vigilancia.</td>
+                                <td>La aparición de un número en una lista de posibles objetivos no demuestra por sí sola que el teléfono fuera infectado.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a href="https://catalonia.citizenlab.ca/es/#whatif" target="_blank" rel="noopener noreferrer">CatalanGate — The Citizen Lab (2022)</a>
+                                </td>
+                                <td>El informe identificó al menos 65 personas como objetivo o afectadas por spyware mercenario; examinó Pegasus y Candiru en el contexto de Cataluña.</td>
+                                <td>La cifra se refiere al conjunto investigado y no significa que las 65 personas fueran infectadas con Pegasus.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a href="https://www.lavanguardia.com/internacional/20261202/11699292/tusk-acusa-anterior-gobierno-espiarlo-pegasus-presidia-consejo-europeo.html" target="_blank" rel="noopener noreferrer">Tusk acusa al anterior gobierno de espiarlo con Pegasus, presidia Consejo Europeo</a>
+                                </td>
+                                <td>Tusk acusa al anterior Gobierno de espiarlo con Pegasus cuando presidía el Consejo Europeo</td>
+                                <td>La acusación se basa en la supuesta instalación de Pegasus en su dispositivo móvil sin su conocimiento.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="two-col">
+                    <div class="warning-box">
+                        <strong>Qué enseña este caso</strong>
+                        <p>Las amenazas avanzadas pueden explotar fallos desconocidos o no corregidos y no siempre dejan señales visibles para la persona usuaria. Por eso, las medidas habituales reducen riesgos, pero no garantizan protección frente a una operación altamente dirigida.</p>
+                    </div>
+                    <div class="success-box">
+                        <strong>Qué hacer ante una sospecha seria</strong>
+                        <ul>
+                            <li>Actualizar el dispositivo y seguir las indicaciones del equipo de seguridad.</li>
+                            <li>Conservar el dispositivo y anotar hechos relevantes; evitar restablecerlo antes de recibir asesoramiento.</li>
+                            <li>Solicitar análisis a especialistas en seguridad móvil y análisis forense.</li>
+                            <li>No concluir que existe infección basándose solo en síntomas generales.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <section class="slide" id="configuracion-movil">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>6. Configuración y gestión segura</h2>
+                <p>Se centra en las prácticas recomendadas para proteger los dispositivos móviles en entornos corporativos.</p>
+                <div class="diagram">
+                    <img src="../../assets/linkia/mdm-vs-mam-4.avif"  alt="Ilustración de un teléfono móvil protegido mediante gestión segura">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medida</th>
+                                <th>Aplicación técnica</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Bloqueo y cifrado</td>
+                                <td>PIN robusto, bloqueo automático y cifrado activo.</td>
+                                <td>Un teléfono perdido no expone directamente los archivos locales.</td>
+                            </tr>
+                            <tr>
+                                <td>Actualizaciones</td>
+                                <td>Definir versión mínima y comprobar estado.</td>
+                                <td>Un equipo fuera de soporte pierde acceso al correo corporativo.</td>
+                            </tr>
+                            <tr>
+                                <td>MDM (Mobile Device Management)</td>
+                                <td>Gestionar configuración y cumplimiento del dispositivo.</td>
+                                <td>Exigir bloqueo, cifrado y sistema actualizado.</td>
+                            </tr>
+                            <tr>
+                                <td>MAM (Mobile Application Management)</td>
+                                <td>Proteger las aplicaciones y los datos de trabajo.</td>
+                                <td>Evitar copiar un documento corporativo a una app personal.</td>
+                            </tr>
+                            <tr>
+                                <td>BYOD (Bring Your Own Device)</td>
+                                <td>Permitir el uso de dispositivos personales para tareas laborales.</td>
+                                <td>Un empleado usa su teléfono personal para acceder a aplicaciones corporativas.</td>
+                            </tr>
+                            <tr>
+                                <td>Borrado selectivo</td>
+                                <td>Retirar el contenedor o perfil laboral.</td>
+                                <td>En BYOD se borran los datos de empresa, no las fotos personales.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="info-box">
+                    <strong>Flujo corporativo:</strong>
+                    inscribir → verificar cifrado y versión → aplicar políticas → permitir o limitar acceso → revocar credenciales al retirar el dispositivo. La política debe explicar qué datos de gestión recopila la organización.
+                </div>
+                <p>Root o jailbreak pueden debilitar el aislamiento y las actualizaciones. Detectarlos no demuestra por sí solo que exista una intrusión: se evalúa el riesgo y se aplica la política acordada.</p>
+            </section>
+            <section class="slide" id="ejemplo-movil-perdido">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>7. Ejemplo: móvil corporativo perdido</h2>
+                <div class="diagram">
+                    <img src="../../assets/linkia/localizar-telefono-robo-perdida.jpg" style="max-width: 40%;" alt="Ilustración de un teléfono móvil perdido durante un desplazamiento">
+                </div>
+                <p>Una persona avisa de que ha perdido su teléfono durante un desplazamiento. El objetivo es limitar el acceso sin destruir información necesaria para entender el incidente.</p>
+                <div class="flow" aria-label="Respuesta a la pérdida de un móvil">
+                    <div class="node">
+                        Registrar aviso
+                        <small>hora, persona y equipo</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Proteger cuentas
+                        <small>revocar sesiones</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Localizar o bloquear
+                        <small>según política</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Evaluar datos
+                        <small>decidir siguientes pasos</small>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pregunta técnica</th>
+                                <th>Por qué importa</th>
+                                <th>Ejemplo de evidencia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>¿Tenía bloqueo y cifrado?</td>
+                                <td>Estima la exposición local del contenido.</td>
+                                <td>Estado de cumplimiento informado por MDM.</td>
+                            </tr>
+                            <tr>
+                                <td>¿Qué sesiones seguían activas?</td>
+                                <td>El cifrado no invalida tokens robados previamente.</td>
+                                <td>Registro de revocación en correo y aplicaciones.</td>
+                            </tr>
+                            <tr>
+                                <td>¿Era BYOD o gestionado?</td>
+                                <td>Determina qué controles y borrado son admisibles.</td>
+                                <td>Perfil laboral inscrito y política aceptada.</td>
+                            </tr>
+                            <tr>
+                                <td>¿Hay datos personales afectados?</td>
+                                <td>Activa evaluación y escalado al responsable correspondiente.</td>
+                                <td>Inventario de datos y cronología del incidente.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="warning-box">El borrado remoto es una decisión controlada: en BYOD se prefiere retirar datos del perfil laboral. Si puede haber una investigación, se preservan registros según el procedimiento autorizado.</div>
+            </section>
+            <section class="slide" id="iot-arquitectura">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>8. IoT: del sensor al servicio</h2>
+                <div class="diagram">
+                    <img src="../../assets/linkia/38-IoT.svg" style="max-width: 60%;" alt="Diagrama de la arquitectura IoT">
+                </div>
+                <p>El Internet de las Cosas conecta objetos que capturan datos, los transmiten y, en ocasiones, ejecutan acciones automáticas.</p>
+                <div class="flow" aria-label="Capas de una arquitectura IoT">
+                    <div class="node">
+                        Dispositivo
+                        <small>sensor / actuador</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Conectividad
+                        <small>BLE / Wi-Fi / LPWAN</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Gateway
+                        <small>filtra / traduce</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Plataforma
+                        <small>almacena / analiza</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Aplicación
+                        <small>visualiza / controla</small>
+                    </div>
+                </div>
+                <ul>
+                    <li>
+                        <strong>Sensor:</strong>
+                        mide temperatura, presencia, presión o consumo.
+                    </li>
+                    <li>
+                        <strong>Actuador:</strong>
+                        transforma una orden en una acción física, por ejemplo abrir una válvula.
+                    </li>
+                    <li>
+                        <strong>Gateway:</strong>
+                        puede conectar redes distintas, aplicar reglas y mantener funcionamiento local.
+                    </li>
+                    <li>
+                        <strong>Servicio:</strong>
+                        recibe datos y los presenta o los usa para automatizar decisiones.
+                    </li>
+                </ul>
+                <div class="note">
+                    <strong>Idea clave:</strong>
+                    cada salto añade un canal, una identidad y un punto que supervisar. La seguridad depende de la protección de cada capa y de la gestión de los dispositivos.
+                </div>
+                
+            </section>
+            <section class="slide" id="iot-topologias">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>9. Conectividad y protocolos IoT</h2>
+                <p>Existen protocolos de comunicación diseñados para IoT, cada uno con sus ventajas y riesgos. La elección depende de la aplicación, el consumo de energía, la latencia y la seguridad.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tecnología</th>
+                                <th>Uso habitual</th>
+                                <th>Aspecto de seguridad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>MQTT</td>
+                                <td>Mensajes publicación/suscripción a través de un broker.</td>
+                                <td>TLS, identidad de cliente y permisos por tema.</td>
+                            </tr>
+                            <tr>
+                                <td>CoAP</td>
+                                <td>Interacción ligera con recursos, a menudo sobre UDP.</td>
+                                <td>UDP no cifra por sí mismo; evaluar DTLS u OSCORE.</td>
+                            </tr>
+                            <tr>
+                                <td>BLE</td>
+                                <td>Conexiones locales de bajo consumo.</td>
+                                <td>Emparejamiento adecuado y control de operaciones de lectura/escritura.</td>
+                            </tr>
+                            <tr>
+                                <td>Zigbee</td>
+                                <td>Red mallada de sensores y domótica.</td>
+                                <td>Controlar incorporación, claves y dispositivos autorizados.</td>
+                            </tr>
+                            <tr>
+                                <td>Wi-Fi / LoRaWAN</td>
+                                <td>Red local de mayor capacidad / comunicación de largo alcance y bajo consumo.</td>
+                                <td>Proteger credenciales, cobertura, claves y gestión de dispositivos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Una topología puede ser dispositivo a dispositivo, dispositivo a gateway o gateway a plataforma. Cada salto añade una identidad, un canal y un punto que supervisar.</p>
+                <div class="diagram">
+                    <img src="../../assets/linkia/esquemaiot.png" style="max-width: 60%;" alt="Diagrama de la arquitectura IoT con seguridad">
+                </div>
+                <div class="info-box">
+                    <strong>Ejemplo MQTT:</strong>
+                    el sensor publica en
+                    <code>edificio/a/temperatura</code>
+                    ; el panel puede leer ese tema, pero no publicar órdenes. QoS 1 puede entregar duplicados: el consumidor debe tolerarlos.
+                </div>
+            </section>
+            <section class="slide" id="topologias-iot">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>10. Topologías: dónde circulan los datos</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Topología</th>
+                                <th>Flujo</th>
+                                <th>Ventaja</th>
+                                <th>Riesgo o límite</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Estrella</td>
+                                <td>Dispositivos → gateway central.</td>
+                                <td>Administración y filtrado centralizados.</td>
+                                <td>El gateway puede ser punto único de fallo.</td>
+                            </tr>
+                            <tr>
+                                <td>Malla</td>
+                                <td>Los nodos pueden retransmitir mensajes.</td>
+                                <td>Amplía cobertura y ofrece rutas alternativas.</td>
+                                <td>Más nodos y enlaces que inventariar y proteger.</td>
+                            </tr>
+                            <tr>
+                                <td>Directa</td>
+                                <td>Dispositivo ↔ dispositivo o servicio.</td>
+                                <td>Menos intermediarios y baja latencia.</td>
+                                <td>Más difícil aplicar una política central uniforme.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <figure class="diagram">
+                    <img src="../../assets/linkia/topologias de red.jpg" alt="Equipos conectados a un switch central en una topología de estrella">
+                    </figure>
+                <div class="flow" aria-label="Comparación visual de topologías IoT">
+                    <div class="node">
+                        Estrella
+                        <small>sensor A / sensor B → gateway</small>
+                    </div>
+                    <div class="node">
+                        Malla
+                        <small>nodo A ↔ nodo B ↔ nodo C</small>
+                    </div>
+                    <div class="node">
+                        Directa
+                        <small>sensor → servicio</small>
+                    </div>
+                </div>
+                
+            </section>
+            <section class="slide" id="iot-riesgos">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>11. Riesgos y requisitos de seguridad IoT</h2>
+                <div class="two-col">
+                    <div>
+                        <h3>Riesgos habituales</h3>
+                        <ul>
+                            <li>Credenciales predeterminadas o compartidas.</li>
+                            <li>Firmware antiguo, sin soporte o sin verificación.</li>
+                            <li>Servicios de administración expuestos.</li>
+                            <li>Permisos amplios y red plana.</li>
+                            <li>Recogida excesiva de datos personales.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Requisitos prácticos</h3>
+                        <ul>
+                            <li>Identificar cada equipo y limitar sus privilegios.</li>
+                            <li>Cifrar y autenticar las comunicaciones.</li>
+                            <li>Segmentar redes y supervisar el tráfico.</li>
+                            <li>Actualizar, registrar versiones y retirar equipos sin soporte.</li>
+                            <li>Diseñar la respuesta ante pérdida de conectividad.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <strong>La fiabilidad también es seguridad:</strong>
+                    en una instalación industrial, perder una lectura o aceptar una orden falsa puede tener consecuencias físicas. El control de seguridad debe respetar los requisitos de disponibilidad y operación segura.
+                </div>
+                <figure class="diagram">
+                    <img src="../../assets/linkia/seguridad-perimetro.webp" alt="Capas de defensa en profundidad desde el perímetro hasta los datos">
+                    <figcaption>Defensa en profundidad: combinar controles de red, sistema, aplicación, datos y procedimientos; una sola barrera no es suficiente.</figcaption>
+                </figure>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ejemplo de fallo</th>
+                                <th>Consecuencia</th>
+                                <th>Control que lo reduce</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Termostato publica en todos los temas MQTT.</td>
+                                <td>Puede alterar otros edificios o dispositivos.</td>
+                                <td>ACL por identidad y tema; separar entornos.</td>
+                            </tr>
+                            <tr>
+                                <td>Cámara IoT conserva contraseña de fábrica.</td>
+                                <td>Acceso no autorizado a imagen y micrófono.</td>
+                                <td>Credencial única, administración restringida y firmware soportado.</td>
+                            </tr>
+                            <tr>
+                                <td>Gateway pierde la conexión a la nube.</td>
+                                <td>Alertas tardías o automatización interrumpida.</td>
+                                <td>Reglas locales seguras, buffer y alarma de pérdida de enlace.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="slide" id="plc">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>12. Protección de PLC y redes industriales</h2>
+                <p>Un PLC controla procesos físicos. Un cambio no autorizado puede afectar a producción, calidad o seguridad de las personas; por eso no se trata como un dispositivo de oficina.</p>
+                <ol>
+                    <li>Inventariar modelo, firmware, función, responsable y dependencias.</li>
+                    <li>Cambiar credenciales iniciales y restringir la administración a una estación autorizada.</li>
+                    <li>Deshabilitar servicios innecesarios y limitar conexiones mediante segmentación y reglas de red.</li>
+                    <li>Probar cambios y parches en un entorno seguro, con ventana y plan de reversión.</li>
+                    <li>Supervisar cambios de configuración y tráfico sin interrumpir el proceso.</li>
+                </ol>
+                <div class="success-box">
+                    <strong>Ejemplo:</strong>
+                    el PLC de una cinta solo recibe órdenes desde el servidor de control. Los equipos de usuario no tienen ruta directa hacia la red de automatización; el acceso de mantenimiento queda registrado y autorizado.
+                </div>
+                <div class="diagram">
+                    <img src="../../assets/linkia/plc-cybersecurity-defense-in-depth-ot-protection.webp" style="max-width: 60%;" alt="Ilustración de un PLC industrial protegido mediante segmentación de red y control de acceso">
+                </div>
+                
+                <p>
+                    <strong>Importante:</strong>
+                    no reiniciar, escanear ni actualizar un PLC en producción sin autorización y evaluación del impacto operativo.
+                </p>
+            </section>
+            <section class="slide" id="tls-mqtt">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>13. TLS, certificados y MQTT</h2>
+                <p>Existen protocolos de seguridad que protegen la comunicación en entornos IoT:</p>
+                <ul>
+                    <li><strong>TLS (Transport Layer Security):</strong> cifra y autentica la comunicación entre dos extremos.</li>
+                    <li><strong>Certificados digitales:</strong> permiten validar la identidad de los dispositivos en la comunicación.</li>
+                    <li><strong>MQTT:</strong> protocolo de mensajería ligero para entornos IoT.</li>
+                </ul><div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Elemento</th>
+                                <th>Función</th>
+                                <th>Comprobación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Certificado del servidor</td>
+                                <td>Identifica el broker para el sensor.</td>
+                                <td>Validar cadena de confianza, nombre y vigencia.</td>
+                            </tr>
+                            <tr>
+                                <td>Certificado de cliente</td>
+                                <td>Identifica el dispositivo ante el broker (mTLS).</td>
+                                <td>Asignar identidad única y revocar al retirar el equipo.</td>
+                            </tr>
+                            <tr>
+                                <td>ACL MQTT</td>
+                                <td>Define acciones sobre temas.</td>
+                                <td>Permitir solo publicar o leer lo estrictamente necesario.</td>
+                            </tr>
+                            <tr>
+                                <td>Clave privada</td>
+                                <td>Permite probar posesión de la identidad.</td>
+                                <td>Protegerla en el dispositivo; nunca incluirla en repositorios o logs.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <pre>
+                    <code class="language-ini"># Ejemplo conceptual de un broker MQTT
+listener 8883
+allow_anonymous false
+
+# sensor-a: solo publica telemetría
+user sensor-a
+topic write edificio/a/temperatura
+
+# panel: solo consulta telemetría
+user panel
+topic read edificio/a/temperatura
+                    </code>
+                </pre>
+                <div class="note">En una red real, el broker debe exigir TLS y autenticar a los clientes. Un certificado autofirmado solo es confiable si los equipos validan una autoridad interna instalada de forma segura; desactivar la validación del certificado elimina una protección esencial.</div>
+                <div class="flow" aria-label="Validación resumida de un certificado TLS">
+                    <div class="node">
+                        Cliente conecta
+                        <small>al nombre esperado</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">Servidor presenta certificado</div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Cliente valida
+                        <small>cadena, nombre y vigencia</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Canal protegido
+                        <small>si la validación es correcta</small>
+                    </div>
+                </div>
+               
+            </section>
+            <section class="slide" id="actualizaciones-iot">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>14. Firmware y actualizaciones OTA</h2>
+                <p>OTA (over the air) permite actualizar equipos a distancia. La seguridad depende tanto de la descarga como de la verificación e instalación.</p>
+                <div class="flow" aria-label="Proceso controlado de actualización de firmware">
+                    <div class="node">
+                        Fabricante publica
+                        <small>paquete firmado</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Equipo descarga
+                        <small>canal autenticado</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Verifica firma
+                        <small>antes de instalar</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">
+                        Despliegue gradual
+                        <small>piloto y revisión</small>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Control</th>
+                                <th>Qué valida</th>
+                                <th>Qué no garantiza por sí solo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TLS en descarga</td>
+                                <td>Protege el canal y valida el servidor según la configuración.</td>
+                                <td>Que el paquete sea una versión autorizada.</td>
+                            </tr>
+                            <tr>
+                                <td>Firma digital</td>
+                                <td>Integridad y origen respecto a una clave confiable.</td>
+                                <td>Que la versión no tenga errores o vulnerabilidades.</td>
+                            </tr>
+                            <tr>
+                                <td>Secure Boot</td>
+                                <td>Componentes autorizados durante el arranque.</td>
+                                <td>Que las credenciales de la aplicación sean seguras.</td>
+                            </tr>
+                            <tr>
+                                <td>Anti-rollback</td>
+                                <td>Evita volver a una versión prohibida, si está implementado.</td>
+                                <td>La recuperación ante una actualización fallida.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="diagram">
+                    <img src="../../assets/linkia/How-do-Over-The-Air-Updates-OTA-Updates-Work-Graphic.webp" style="max-width: 60%;" alt="Ilustración de un proceso de actualización OTA seguro">
+                </div>
+                <div class="example-card">
+                    <strong>Ejemplo:</strong>
+                    actualizar primero tres sensores no críticos; comprobar versión, conexión y lecturas durante un periodo definido; después ampliar por lotes. Mantener un plan de reversión y no instalar firmware cuya firma no se valida.
+                </div>
+            </section>
+            <section class="slide" id="ciclo-vida">
+                <img src="../../assets/linkia/logo_linkia_black.png" style="max-width: 20%;" alt="LinkiaFP">
+                <h2>15. Ciclo de vida y respuesta</h2>
+                <div class="flow" aria-label="Ciclo de vida seguro de un dispositivo IoT">
+                    <div class="node">Inventariar</div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">Aprovisionar</div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">Operar y actualizar</div>
+                    <b aria-hidden="true">→</b>
+                    <div class="node">Retirar</div>
+                </div>
+                <ul>
+                    <li>Provisionar identidad única y cambiar secretos de fábrica.</li>
+                    <li>Validar firma de firmware y probar actualizaciones OTA en un grupo controlado.</li>
+                    <li>Conservar inventario, versiones, eventos y cambios relevantes.</li>
+                    <li>Al retirar, revocar certificados, borrar datos y actualizar inventario.</li>
+                </ul>
+                <p>
+                    <strong>Ante un incidente:</strong>
+                    registrar hora y activo, valorar impacto, aislar de forma autorizada, preservar logs, corregir la causa, rotar credenciales y comprobar el funcionamiento antes de reincorporar.
+                </p>
+                <div class="warning-box">TLS, firma de firmware y Secure Boot protegen aspectos distintos: el canal, el origen/integridad de la actualización y la cadena de arranque. No son controles intercambiables.</div>
+            </section>
+            
+        </div>
+        <footer class="footer">
+            <div class="bar">
+                <small>UT6 · Seguridad en dispositivos móviles e IoT · LinkiaFP</small>
+                <small>© 2026/2027 · Docente: Vicente Català Ruiz</small>
+            </div>
+        </footer>
+    </body>
+    
+</html>
